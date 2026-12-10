@@ -1,0 +1,2207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Development — Leap Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================================================== */
+        /* 1. DESIGN TOKENS & GLOBAL STYLES (LEAP PORTAL 2-TIER LAYOUT)          */
+        /* ===================================================================== */
+        :root {
+            --leap-royal: #3958c8;
+            --leap-royal-dark: #2c46a8;
+            --leap-blue: #2563eb;
+            --leap-blue-hover: #1d4ed8;
+            --leap-navy: #0f172a;
+            --leap-canvas: #f8fafc;
+            --leap-border: #e2e8f0;
+        }
+
+        html {
+            scrollbar-gutter: stable;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--leap-canvas);
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* ===================================================================== */
+        /* 2. TIER 1: TOP WHITE BRAND & PROFILE HEADER BAR                       */
+        /* ===================================================================== */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eef2f6;
+            padding: 0.72rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-top-header .dropdown-menu {
+            z-index: 1045;
+        }
+
+        .leap-brand-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 0.5rem;
+            background: linear-gradient(135deg, #172554 0%, #2563eb 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.85rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.45rem;
+            background-color: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.16s ease;
+        }
+
+        .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .notification-menu {
+            width: 320px;
+            max-width: calc(100vw - 2rem);
+        }
+
+        .notification-item {
+            white-space: normal;
+        }
+
+        .user-avatar-soft {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ===================================================================== */
+        /* 3. TIER 2: FULL-WIDTH ROYAL BLUE SECONDARY NAVBAR (#3958c8)           */
+        /* ===================================================================== */
+        .leap-blue-navbar {
+            background-color: var(--leap-royal);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .leap-blue-navbar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        /* ===================================================================== */
+        /* 4. PAGE HEADER & PORTAL CARD SYSTEM                                  */
+        /* ===================================================================== */
+        .page-header-title {
+            font-size: 1.42rem;
+            font-weight: 800;
+            color: #0f172a;
+            letter-spacing: -0.3px;
+        }
+
+        .portal-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 0.85rem;
+            box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+        }
+
+        .icon-box-soft {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            border-radius: 0.65rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .btn-leap-primary {
+            background-color: var(--leap-blue);
+            border-color: var(--leap-blue);
+            color: #ffffff;
+        }
+
+        .btn-leap-primary:hover,
+        .btn-leap-primary:focus {
+            background-color: var(--leap-blue-hover);
+            border-color: var(--leap-blue-hover);
+            color: #ffffff;
+        }
+
+        /* Keep the training form usable on short screens and inside the modal.
+           Header and footer stay visible while only the form body scrolls. */
+        #modalFormPelatihan .modal-dialog {
+            max-height: calc(100vh - 2rem);
+        }
+
+        #modalFormPelatihan .modal-content {
+            max-height: calc(100vh - 2rem);
+        }
+
+        #formPengajuanPelatihan {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        #modalFormPelatihan .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* ===================================================================== */
+        /* 5. STATUS FILTER TABS & TABLE STYLING                                 */
+        /* ===================================================================== */
+        .status-tab-pill {
+            border: 1px solid #e2e8f0;
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 0.34rem 0.85rem;
+            border-radius: 50rem;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+
+        .status-tab-pill:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .status-tab-pill.active {
+            background-color: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .status-filter-tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 0.25rem;
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .status-filter-tabs .status-tab-pill {
+            flex: 0 0 7.25rem;
+            min-width: 0;
+            text-align: center;
+        }
+
+        @media (max-width: 991.98px) {
+            .status-filter-tabs {
+                width: 100%;
+            }
+        }
+
+        .training-scenario-switcher {
+            display: inline-flex;
+            gap: 0.35rem;
+            padding: 0.35rem;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            border-radius: 50rem;
+        }
+
+        .training-scenario-btn {
+            border: 0;
+            background: transparent;
+            color: #475569;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.48rem 0.85rem;
+            border-radius: 50rem;
+        }
+
+        .training-scenario-btn.active {
+            background: #3958c8;
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(57, 88, 200, 0.22);
+        }
+
+        .table-leap thead th {
+            background-color: #f8fafc;
+            color: #64748b;
+            font-size: 0.71rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            border-top: 1px solid var(--leap-border);
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.75rem 1rem;
+            white-space: nowrap;
+        }
+
+        .table-leap tbody td {
+            padding: 0.95rem 1rem;
+            font-size: 0.84rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .table-leap tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-leap tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Soft Status & Category Badges */
+        .badge-soft-success   { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.73rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-warning   { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.73rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-primary   { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.73rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-danger    { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.73rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-secondary { background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.73rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-purple    { background-color: #f3e8ff; color: #7e22ce; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-cyan      { background-color: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+
+        .training-progress-track {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 4px;
+            width: 160px;
+            margin-top: 0.45rem;
+        }
+
+        .training-progress-track span {
+            height: 5px;
+            border-radius: 999px;
+            background-color: #e2e8f0;
+        }
+
+        .training-progress-track span.done {
+            background-color: #16a34a;
+        }
+
+        .training-progress-track span.current {
+            background-color: #2563eb;
+        }
+
+        .training-progress-track span.rejected {
+            background-color: #dc2626;
+        }
+
+        /* ===================================================================== */
+        /* 6. DETAIL MODAL 4-STAGE APPROVAL TIMELINE                             */
+        /* ===================================================================== */
+        .detail-timeline {
+            position: relative;
+            padding-left: 1.75rem;
+        }
+
+        .detail-timeline::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+
+        .detail-timeline-item {
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .detail-timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .detail-timeline-dot {
+            position: absolute;
+            left: -1.75rem;
+            top: 2px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 700;
+            background-color: #ffffff;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TIER 1: TOP WHITE BRAND & USER PROFILE HEADER BAR                  -->
+    <!-- ===================================================================== -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+            <!-- Left: Logo Leap Surabaya -->
+            <a href="index.html" class="text-decoration-none d-flex align-items-center gap-2.5">
+                <span class="leap-brand-mark">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <span class="brand-title fw-bold text-dark" style="font-size: 1.06rem; letter-spacing: -0.2px;">Leap Surabaya</span>
+            </a>
+
+            <!-- Right: Role Switcher Dropdown + User Profile ('CA' Coba Akun / Karyawan) -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu shadow border rounded-3 mt-2 py-0">
+                        <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-dark">Notifikasi</span>
+                            <span class="badge rounded-pill badge-soft-primary">2 baru</span>
+                        </div>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow text-primary mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Periode evaluasi KPI</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Self-assessment Semester 2 – 2026 sedang berlangsung.</span>
+                            </span>
+                        </a>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="sop.html">
+                            <i class="bi bi-journal-text text-success mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Dokumen terbaru</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Lihat pembaruan SOP dan dokumen perusahaan.</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Role Switcher Dropdown -->
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
+                        <i class="bi bi-person text-secondary"></i>
+                        <span>Karyawan</span>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 215px;">
+                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
+                        <li>
+                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="pelatihan.html">
+                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
+                                <i class="bi bi-check2"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
+                                <i class="bi bi-shield-check text-primary"></i>
+                                <span>Kadiv HRD</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
+                                <i class="bi bi-person-plus text-success"></i>
+                                <span>Rekrutmen &amp; Onboarding</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Profile Avatar + Name & Role Dropdown ('CA' + 'Coba Akun / Karyawan ▾') -->
+                <div class="dropdown">
+                    <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar-soft">CA</span>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">Karyawan</div>
+                        </div>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li class="px-3 py-2 border-bottom mb-1">
+                            <div class="fw-bold small text-dark">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2" href="profil.html">
+                                <i class="bi bi-person-circle text-primary me-2"></i>Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                            <a class="dropdown-item small py-2 text-danger fw-medium" href="index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TIER 2: ROYAL BLUE NAVIGATION BAR (MENU KARYAWAN DISETUJUI)        -->
+    <!-- ===================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+        <div class="container-xl px-3 px-md-4">
+            <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#leapBlueNavMenu" aria-controls="leapBlueNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="leapBlueNavMenu">
+                <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="absen.html">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perizinan.html">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Perizinan &amp; Lembur</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            <span>Penilaian KPI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="pelatihan.html">
+                            <i class="bi bi-mortarboard"></i>
+                            <span>Employee Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sop.html">
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>SOP &amp; Dokumen</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN AJUKAN PELATIHAN PAGE CONTAINER (ROLE KARYAWAN)                  -->
+    <!-- ===================================================================== -->
+    <main class="container-xl px-3 px-md-4 py-4">
+
+        <!-- ================================================================= -->
+        <!-- 3. PAGE HEADER ROW                                                -->
+        <!-- ================================================================= -->
+        <section class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <h1 class="page-header-title mb-1">Employee Development</h1>
+                <p class="text-muted small mb-0">
+                    Kelola pengajuan pelatihan untuk mendukung pengembangan kompetensi Anda.
+                </p>
+            </div>
+
+            <div>
+                <button type="button" class="btn btn-leap-primary btn-sm px-3.5 py-2 rounded-3 fw-semibold d-inline-flex align-items-center gap-2 shadow-sm" onclick="openFormPelatihanModal()">
+                    <i class="bi bi-plus-lg"></i>
+                    <span>Ajukan Pelatihan</span>
+                </button>
+            </div>
+        </section>
+
+        <div class="d-flex justify-content-start mb-3">
+            <div class="training-scenario-switcher" role="tablist" aria-label="Skenario pelatihan">
+                <button type="button" id="tabScenarioMandiri" class="training-scenario-btn active" role="tab" aria-selected="true" onclick="switchTrainingScenario('mandiri', this)">Pengajuan Mandiri</button>
+                <button type="button" id="tabScenarioHRD" class="training-scenario-btn" role="tab" aria-selected="false" onclick="switchTrainingScenario('hrd', this)">
+                    Pelatihan dari Atasan <span class="badge rounded-pill bg-danger ms-1" id="newAssignmentBadge">1 Baru</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- 4. MAIN UNIFIED CARD: DAFTAR PENGAJUAN PELATIHAN                  -->
+        <!-- ================================================================= -->
+        <div id="panelPengajuanMandiri">
+        <section class="portal-card overflow-hidden">
+            <!-- Top Header Row: Title Left + Status Filter Pills Right -->
+            <div class="p-3 p-lg-4 pb-3">
+                <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
+                    <h2 class="h6 fw-bold text-dark mb-0" style="font-size: 1rem;">Daftar Pengajuan Pelatihan</h2>
+
+                    <!-- Status Filter Pills with Live Counts -->
+                    <div class="status-filter-tabs" role="tablist" aria-label="Filter Status Pengajuan">
+                        <button type="button" class="status-tab-pill active" data-tab-status="ALL" onclick="selectStatusTab('ALL', this)" id="tabPillAll">
+                            Semua (5)
+                        </button>
+                        <button type="button" class="status-tab-pill" data-tab-status="MENUNGGU" onclick="selectStatusTab('MENUNGGU', this)" id="tabPillMenunggu">
+                            Menunggu (2)
+                        </button>
+                        <button type="button" class="status-tab-pill" data-tab-status="Disetujui" onclick="selectStatusTab('Disetujui', this)" id="tabPillDisetujui">
+                            Disetujui (1)
+                        </button>
+                        <button type="button" class="status-tab-pill" data-tab-status="Ditolak" onclick="selectStatusTab('Ditolak', this)" id="tabPillDitolak">
+                            Ditolak (1)
+                        </button>
+                        <button type="button" class="status-tab-pill" data-tab-status="Draft" onclick="selectStatusTab('Draft', this)" id="tabPillDraft">
+                            Draft (1)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter & Search Sub-Toolbar -->
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-6 col-lg-7">
+                        <div class="input-group input-group-sm">
+                            <span class="input-group-text bg-white border-end-0 text-muted rounded-start-3 ps-3">
+                                <i class="bi bi-search"></i>
+                            </span>
+                            <input type="text" id="filterSearch" class="form-control bg-white border-start-0 rounded-end-3 py-2 shadow-none" placeholder="Cari nama pelatihan atau penyelenggara..." oninput="renderTrainingTable()">
+                        </div>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3 col-lg-2.5">
+                        <select id="filterKategori" class="form-select form-select-sm rounded-3 py-2 bg-white border text-secondary fw-medium" onchange="renderTrainingTable()" aria-label="Filter Kategori">
+                            <option value="ALL" selected>Semua Kategori</option>
+                            <option value="Soft Skill">Soft Skill</option>
+                            <option value="Technical Skill">Technical Skill</option>
+                            <option value="Leadership">Leadership</option>
+                            <option value="Pedagogi & Metodologi">Pedagogi &amp; Metodologi</option>
+                            <option value="Sertifikasi Bahasa & Digital">Sertifikasi Bahasa &amp; Digital</option>
+                        </select>
+                    </div>
+
+                    <div class="col-sm-6 col-md-3 col-lg-2.5">
+                        <select id="filterPeriode" class="form-select form-select-sm rounded-3 py-2 bg-white border text-secondary fw-medium" onchange="renderTrainingTable()" aria-label="Filter Periode">
+                            <option value="ALL" selected>Semua Periode</option>
+                            <option value="November 2026">November 2026</option>
+                            <option value="Oktober 2026">Oktober 2026</option>
+                            <option value="September 2026">September 2026</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Responsive Training Table -->
+            <div class="table-responsive">
+                <table class="table table-leap align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th class="ps-4">Nama Pelatihan</th>
+                            <th>Kategori</th>
+                            <th>Jadwal Pelatihan</th>
+                            <th>Biaya</th>
+                            <th>Status</th>
+                            <th class="text-end pe-4">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainingTableBody">
+                        <!-- Rendered dynamically via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Informative Empty State -->
+            <div id="trainingEmptyState" class="text-center py-5 px-3 d-none">
+                <div class="icon-box-soft bg-light text-muted mx-auto mb-2" style="width: 48px; height: 48px; font-size: 1.35rem;">
+                    <i class="bi bi-folder2-open"></i>
+                </div>
+                <h6 class="fw-bold text-dark mb-1">Tidak Ada Pengajuan Pelatihan Ditemukan</h6>
+                <p class="small text-muted mb-3">Belum ada data pengajuan yang sesuai dengan filter status, kategori, atau kata kunci pencarian.</p>
+                <button type="button" class="btn btn-outline-secondary btn-sm rounded-3 px-3 fw-semibold" onclick="resetAllFilters()">
+                    Reset Filter
+                </button>
+            </div>
+
+            <!-- Subtle SOP Note Footer -->
+            <div class="px-4 py-2.5 bg-light border-top d-flex align-items-start gap-2 text-muted" style="font-size: 0.74rem;">
+                <i class="bi bi-info-circle text-primary mt-0.5"></i>
+                <span>
+                    <strong>Alur Persetujuan Pelatihan:</strong> Pengajuan Dikirim &rarr; Persetujuan Atasan &rarr; Persetujuan HR &rarr; Keputusan Akhir (dapat disesuaikan dengan SOP perusahaan). Klik tombol <strong>Detail</strong> pada baris pengajuan untuk memantau progres lengkap.
+                </span>
+            </div>
+        </section>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- PANEL PENUGASAN RESMI HRD                                        -->
+        <!-- ================================================================= -->
+        <div id="panelPenugasanHRD" class="d-none">
+            <section class="portal-card overflow-hidden">
+                <div class="p-3 p-lg-4 pb-3">
+                    <div class="d-flex flex-wrap align-items-center gap-1.5" id="assignmentFilterChips" aria-label="Filter penugasan HRD">
+                        <button type="button" class="status-tab-pill active" data-assignment-filter="Semua" onclick="setAssignmentFilter('Semua', this)">Semua</button>
+                        <button type="button" class="status-tab-pill" data-assignment-filter="Perlu Konfirmasi" onclick="setAssignmentFilter('Perlu Konfirmasi', this)">Perlu Konfirmasi</button>
+                        <button type="button" class="status-tab-pill" data-assignment-filter="Terjadwal" onclick="setAssignmentFilter('Terjadwal', this)">Terjadwal</button>
+                        <button type="button" class="status-tab-pill" data-assignment-filter="Menunggu Laporan" onclick="setAssignmentFilter('Menunggu Laporan', this)">Menunggu Laporan</button>
+                        <button type="button" class="status-tab-pill" data-assignment-filter="Selesai" onclick="setAssignmentFilter('Selesai', this)">Selesai</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-leap align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Nama Pelatihan</th>
+                                <th>Kategori</th>
+                                <th>Jadwal</th>
+                                <th>Status Pelaksanaan</th>
+                                <th class="text-end pe-4">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assignmentTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 6. MODAL FORM PENGAJUAN PELATIHAN (#modalFormPelatihan)               -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalFormPelatihan" tabindex="-1" aria-labelledby="modalFormPelatihanLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <h5 class="modal-title fw-bold fs-6 mb-0" id="modalFormPelatihanLabel">Form Pengajuan Pelatihan</h5>
+                            <span class="badge rounded-pill badge-soft-primary">Role Karyawan</span>
+                        </div>
+                        <small class="text-muted">Lengkapi informasi pelatihan di bawah ini untuk ditinjau oleh Atasan Divisi dan HR</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="formPengajuanPelatihan" novalidate onsubmit="handleSubmitTrainingForm(event)">
+                    <div class="modal-body p-4 small">
+                        <input type="hidden" id="editTrainingId" value="">
+
+                        <!-- Validation Alert Banner -->
+                        <div id="formValidationAlert" class="alert alert-danger py-2 px-3 rounded-3 mb-3 d-none" style="font-size: 0.79rem;">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                            <span id="formValidationMsg">Harap lengkapi seluruh field wajib sebelum mengirim pengajuan.</span>
+                        </div>
+
+                        <!-- Row 1: Nama Pelatihan & Kategori -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-7">
+                                <label for="inputNamaPelatihan" class="form-label fw-semibold">Nama Pelatihan <span class="text-danger">*</span></label>
+                                <input type="text" id="inputNamaPelatihan" class="form-control rounded-3" placeholder="Contoh: Workshop Gamifikasi & AI untuk Kelas Digital" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="inputKategoriPelatihan" class="form-label fw-semibold">Kategori Pelatihan <span class="text-danger">*</span></label>
+                                <select id="inputKategoriPelatihan" class="form-select rounded-3" required>
+                                    <option value="" selected disabled>Pilih kategori pelatihan...</option>
+                                    <option value="Technical Skill">Technical Skill</option>
+                                    <option value="Soft Skill">Soft Skill</option>
+                                    <option value="Leadership">Leadership</option>
+                                    <option value="Pedagogi & Metodologi">Pedagogi &amp; Metodologi Pengajaran</option>
+                                    <option value="Sertifikasi Bahasa & Digital">Sertifikasi Bahasa &amp; Digital</option>
+                                    <option value="Lainnya">Kategori Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Penyelenggara & Metode Pelatihan -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-7">
+                                <label for="inputPenyelenggara" class="form-label fw-semibold">Penyelenggara <span class="text-danger">*</span></label>
+                                <input type="text" id="inputPenyelenggara" class="form-control rounded-3" placeholder="Nama lembaga, institusi, atau penyedia pelatihan" required>
+                            </div>
+                            <div class="col-md-5">
+                                <label for="inputMetodePelatihan" class="form-label fw-semibold">Metode Pelatihan <span class="text-danger">*</span></label>
+                                <select id="inputMetodePelatihan" class="form-select rounded-3" required>
+                                    <option value="Online" selected>Online (Daring)</option>
+                                    <option value="Offline">Offline (Tatap Muka)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: Tanggal Pelatihan (Mulai & Selesai) & Estimasi Biaya -->
+                        <div class="row g-3 mb-3">
+                            <div class="col-sm-4">
+                                <label for="inputTanggalMulai" class="form-label fw-semibold">Tanggal Mulai <span class="text-danger">*</span></label>
+                                <input type="date" id="inputTanggalMulai" class="form-control rounded-3 mb-2" required>
+                                <label for="inputJamMulai" class="form-label fw-semibold mb-1">Jam Mulai <span class="text-danger">*</span></label>
+                                <input type="time" id="inputJamMulai" class="form-control rounded-3" required>
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="inputTanggalSelesai" class="form-label fw-semibold">Tanggal Selesai <span class="text-danger">*</span></label>
+                                <input type="date" id="inputTanggalSelesai" class="form-control rounded-3 mb-2" required>
+                                <label for="inputJamSelesai" class="form-label fw-semibold mb-1">Jam Selesai <span class="text-danger">*</span></label>
+                                <input type="time" id="inputJamSelesai" class="form-control rounded-3" required>
+                            </div>
+                            <div class="col-sm-4">
+                                <label for="inputEstimasiBiaya" class="form-label fw-semibold">Estimasi Biaya (Rp) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light rounded-start-3">Rp</span>
+                                    <input type="number" id="inputEstimasiBiaya" class="form-control rounded-end-3" min="0" step="1000" placeholder="0" required>
+                                </div>
+                                <div class="text-muted mt-1" style="font-size: 0.7rem;">Isi 0 jika pelatihan gratis</div>
+                            </div>
+                        </div>
+
+                        <!-- Row 4: Link Pelatihan -->
+                        <div class="mb-3">
+                            <label for="inputLinkPelatihan" class="form-label fw-semibold">Link Pelatihan <span class="text-muted fw-normal"></span></label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light rounded-start-3"><i class="bi bi-link-45deg"></i></span>
+                                <input type="url" id="inputLinkPelatihan" class="form-control rounded-end-3" placeholder="https://contoh-lembaga.id/silabus-pelatihan">
+                            </div>
+                        </div>
+
+                        <!-- Row 5: Alasan Pengajuan -->
+                        <div class="mb-3">
+                            <label for="inputAlasanPengajuan" class="form-label fw-semibold">Alasan Pengajuan <span class="text-danger">*</span></label>
+                            <textarea id="inputAlasanPengajuan" class="form-control rounded-3" rows="2" placeholder="Jelaskan latar belakang kebutuhan dan relevansi pelatihan dengan tugas Anda saat ini..." required></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="inputSkemaPembiayaan" class="form-label fw-semibold">Skema Pembiayaan <span class="text-danger">*</span></label>
+                            <select id="inputSkemaPembiayaan" class="form-select rounded-3" required>
+                                <option value="Mandiri" selected>Mandiri</option>
+                                <option value="Bersubsidi">Bersubsidi</option>
+                            </select>
+                        </div>
+
+                        <!-- Row 6: Manfaat Pelatihan -->
+                        <div class="mb-3">
+                            <label for="inputManfaatPelatihan" class="form-label fw-semibold">Manfaat Pelatihan <span class="text-danger">*</span></label>
+                            <textarea id="inputManfaatPelatihan" class="form-control rounded-3" rows="2" placeholder="Jelaskan dampak positif pelatihan bagi peningkatan kualitas kerja, tim, maupun siswa di LEAP..." required></textarea>
+                        </div>
+
+                        <div class="mb-0">
+                            <label for="inputRencanaPengimbasan" class="form-label fw-semibold">Rencana Pengimbasan <span class="text-danger">*</span></label>
+                            <textarea id="inputRencanaPengimbasan" class="form-control rounded-3" rows="2" placeholder="Tuliskan rencana materi dan cara pengimbasan kepada rekan kerja atau divisi..." required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer border-top bg-light rounded-bottom-4 px-4 py-3 d-flex flex-wrap justify-content-between gap-2">
+                        <button type="button" class="btn btn-light border rounded-3 px-3 small fw-semibold" data-bs-dismiss="modal">
+                            Batal
+                        </button>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline-secondary rounded-3 px-3 small fw-semibold d-inline-flex align-items-center gap-1.5" onclick="handleSaveDraftTraining()">
+                                <i class="bi bi-file-earmark"></i>
+                                <span>Simpan Draft</span>
+                            </button>
+                            <button type="submit" class="btn btn-leap-primary rounded-3 px-4 small fw-semibold d-inline-flex align-items-center gap-1.5 shadow-sm">
+                                <i class="bi bi-send"></i>
+                                <span>Kirim Pengajuan</span>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL LAPORAN PELATIHAN & UPLOAD SERTIFIKAT                           -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalLaporanPelatihan" tabindex="-1" aria-labelledby="modalLaporanPelatihanLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-1" id="modalLaporanPelatihanLabel">Lapor &amp; Sertifikat</h5>
+                        <small class="text-muted" id="laporanPelatihanName">Nama pelatihan</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="formLaporanPelatihan" onsubmit="submitLaporanPelatihan(event)">
+                    <div class="modal-body p-4 small">
+                        <input type="hidden" id="laporanTrainingId" value="">
+                        <input type="hidden" id="laporanSource" value="mandiri">
+                        <div class="mb-3" id="laporanCertificateUploadField">
+                            <label for="laporanSertifikat" class="form-label fw-semibold">Upload Sertifikat <span class="text-danger">*</span></label>
+                            <input type="file" id="laporanSertifikat" class="form-control rounded-3" accept=".pdf,.jpg,.jpeg,.png" required>
+                            <div class="text-muted mt-1" style="font-size: 0.72rem;">Format PDF, JPG, atau PNG.</div>
+                        </div>
+                        <div class="mb-3 d-none" id="laporanCertificateReadOnly">
+                            <label class="form-label fw-semibold">Sertifikat</label>
+                            <div class="p-2 rounded-3 border bg-light text-dark text-break" id="laporanCertificateFileName"></div>
+                        </div>
+                        <div>
+                            <label for="laporanRingkasan" class="form-label fw-semibold">Ringkasan Realisasi Pengimbasan <span class="text-danger" id="laporanSummaryRequiredMark">*</span></label>
+                            <textarea id="laporanRingkasan" class="form-control rounded-3" rows="4" placeholder="Ringkas hasil pelatihan, materi yang akan diimbaskan, peserta, dan rencana tindak lanjut..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light px-4 py-2.5">
+                        <button type="button" id="laporanCancelButton" class="btn btn-light border rounded-3 px-3 fw-semibold" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" id="laporanSubmitButton" class="btn btn-leap-primary rounded-3 px-4 fw-semibold">
+                            <i class="bi bi-send me-1"></i>Kirim Laporan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DETAIL PENUGASAN HRD                                            -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalDetailPenugasan" tabindex="-1" aria-labelledby="assignmentDetailTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span id="assignmentDetailCategoryBadge" class="badge rounded-pill badge-soft-purple">Kategori</span>
+                            <span id="assignmentDetailStatusBadge" class="badge rounded-pill badge-soft-warning">Status</span>
+                        </div>
+                        <h5 class="modal-title fw-bold fs-6 text-dark mb-0" id="assignmentDetailTitle">Detail Penugasan HRD</h5>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="p-3 rounded-3 bg-light border mb-3">
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <div class="text-muted" style="font-size: 0.73rem;">Ditugaskan Oleh</div>
+                                <div class="fw-semibold text-dark" id="assignmentDetailAssignedBy"></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted" style="font-size: 0.73rem;">Penyelenggara</div>
+                                <div class="fw-semibold text-dark" id="assignmentDetailOrganizer"></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted" style="font-size: 0.73rem;">Metode</div>
+                                <div class="fw-semibold text-dark" id="assignmentDetailMethod"></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted" style="font-size: 0.73rem;">Batch &amp; Divisi</div>
+                                <div class="fw-semibold text-dark"><span id="assignmentDetailBatch"></span> &bull; <span id="assignmentDetailDivision"></span></div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-muted" style="font-size: 0.73rem;">Jadwal</div>
+                                <div class="fw-semibold text-dark" id="assignmentDetailSchedule"></div>
+                            </div>
+                            <div class="col-12 pt-2 border-top">
+                                <div class="text-muted" style="font-size: 0.73rem;">Lokasi</div>
+                                <div class="fw-semibold text-dark" id="assignmentDetailLocation"></div>
+                            </div>
+                            <div class="col-12">
+                                <div class="text-muted" style="font-size: 0.73rem;">Tautan Kelas</div>
+                                <a id="assignmentDetailClassLink" class="text-primary fw-semibold text-break d-none" target="_blank" rel="noopener noreferrer"></a>
+                                <span id="assignmentDetailClassLinkUnavailable" class="text-muted"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-3 border mb-3">
+                        <div class="fw-bold text-dark mb-1"><i class="bi bi-clipboard-check text-primary me-1"></i>Instruksi Atasan / HRD</div>
+                        <p class="text-secondary mb-0" id="assignmentDetailInstructions" style="line-height: 1.55;"></p>
+                    </div>
+                    <div class="p-3 rounded-3 border bg-primary-subtle border-primary-subtle">
+                        <div class="fw-bold text-dark mb-1"><i class="bi bi-people text-primary me-1"></i>Target Pengimbasan</div>
+                        <p class="text-dark mb-0" id="assignmentDetailSharingTarget" style="line-height: 1.55;"></p>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light rounded-bottom-4 px-4 py-2.5 d-flex justify-content-between align-items-center">
+                    <div id="assignmentDetailLeftAction"></div>
+                    <button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-4 fw-semibold" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 7. MODAL DETAIL PENGAJUAN PELATIHAN (#modalDetailPelatihan)           -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalDetailPelatihan" tabindex="-1" aria-labelledby="modalDetailPelatihanLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span id="detailCategoryBadge" class="badge rounded-pill badge-soft-purple">Kategori</span>
+                            <span id="detailStatusBadge" class="badge rounded-pill badge-soft-warning">Status</span>
+                        </div>
+                        <h5 class="modal-title fw-bold fs-6 text-dark mb-0" id="modalDetailPelatihanLabel">Detail Pengajuan Pelatihan</h5>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4 small" id="modalDetailPelatihanBody">
+                    <!-- Rendered dynamically via JavaScript -->
+                </div>
+
+                <div class="modal-footer border-top bg-light rounded-bottom-4 px-4 py-2.5 d-flex justify-content-between align-items-center">
+                    <div id="detailModalLeftAction"></div>
+                    <button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-4 fw-semibold" data-bs-dismiss="modal">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 8. MODAL PROFIL KARYAWAN SAYA (#modalProfilKaryawan)                  -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalProfilKaryawan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold fs-6 mb-0">Profil &amp; Data Kepegawaian Saya</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <div>
+                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Entitas &amp; Divisi</span>
+                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Status Kontrak</span>
+                        <span class="fw-semibold text-success">PKWT Aktif (Berlaku s/d 30 Jun 2027)</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Atasan Langsung</span>
+                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 9. MODAL DIREKTORI KARYAWAN (#modalDirektoriKaryawan)                 -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="modalDirektoriKaryawan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0">Direktori Karyawan LEAP Surabaya</h5>
+                        <small class="text-muted">Informasi kontak tim lintas entitas MIM &amp; MUM</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="table-responsive border rounded-3">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3 py-2">Nama</th>
+                                    <th class="py-2">Divisi / Jabatan</th>
+                                    <th class="py-2">Entitas</th>
+                                    <th class="pe-3 py-2">Email Kantor</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3 py-2 fw-bold text-dark">Coba Akun</td>
+                                    <td>Program &amp; Digital Mentor</td>
+                                    <td><span class="badge rounded-pill badge-soft-primary">MIM</span></td>
+                                    <td class="pe-3 text-muted">coba.akun@leapsurabaya.sch.id</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3 py-2 fw-bold text-dark">Rina Wijaya</td>
+                                    <td>Kadiv Akademik &amp; Bahasa</td>
+                                    <td><span class="badge rounded-pill badge-soft-primary">MIM</span></td>
+                                    <td class="pe-3 text-muted">rina.w@leapsurabaya.sch.id</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3 py-2 fw-bold text-dark">Zumrotul Fatma Rahmayanti</td>
+                                    <td>HR &amp; General Affairs</td>
+                                    <td><span class="badge rounded-pill badge-soft-primary">MIM</span></td>
+                                    <td class="pe-3 text-muted">rahma@leapsurabaya.sch.id</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- 10. BOOTSTRAP TOAST NOTIFICATION                                      -->
+    <!-- ===================================================================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="leapToast" class="toast align-items-center border-0 rounded-4 shadow-lg text-bg-dark" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex px-2 py-1">
+                <div class="toast-body small fw-medium d-flex align-items-center gap-2" id="leapToastBody">
+                    <i class="bi bi-info-circle-fill text-info"></i>
+                    <span>Notifikasi portal</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===================================================================== */
+        /* 1. BOOTSTRAP TOAST HELPER                                             */
+        /* ===================================================================== */
+        const leapToastEl = document.getElementById('leapToast');
+        const leapToastBody = document.getElementById('leapToastBody');
+        const leapToast = new bootstrap.Toast(leapToastEl, { delay: 3800 });
+
+        function triggerToast(message, variant = 'dark') {
+            try {
+                leapToastEl.className = `toast align-items-center border-0 rounded-4 shadow-lg text-bg-${variant}`;
+                const iconMap = {
+                    success: 'bi-check-circle-fill',
+                    warning: 'bi-exclamation-triangle-fill',
+                    primary: 'bi-info-circle-fill',
+                    danger: 'bi-exclamation-octagon-fill',
+                    dark: 'bi-info-circle-fill'
+                };
+                leapToastBody.innerHTML = `<i class="bi ${iconMap[variant] || 'bi-info-circle-fill'}"></i><span>${message}</span>`;
+                leapToast.show();
+            } catch (e) {
+                console.error('Toast error:', e);
+            }
+        }
+
+        /* ===================================================================== */
+        /* 2. EMPLOYEE TRAINING REQUESTS DATASET (ROLE KARYAWAN ONLY)            */
+        /* ===================================================================== */
+        let activeTabStatus = 'ALL';
+        let activeAssignmentFilter = 'Semua';
+
+        let hrdAssignments = [
+            {
+                id: 'hrd_01',
+                name: 'Pelatihan Keselamatan & Kesiapsiagaan Kerja',
+                batch: 'Batch Q4 Akademik',
+                division: 'Seluruh Divisi MIM',
+                category: 'Soft Skill',
+                assignedRole: 'Kadiv HRD',
+                assignedBy: 'Hendra Wijaya',
+                organizer: 'PT Safety First Indonesia',
+                method: 'Offline',
+                location: 'Pusat Pelatihan K3 eksternal, Surabaya',
+                classLink: '',
+                instructions: 'Registrasi di lokasi penyelenggara 15 menit sebelum pelatihan. Bawa kartu identitas dan gunakan pakaian kerja.',
+                sharingTarget: 'Bagikan ringkasan prosedur keselamatan kepada tim atau divisi masing-masing.',
+                startDate: '2026-12-02',
+                endDate: '2026-12-02',
+                startTime: '09:00',
+                endTime: '12:00',
+                status: 'Perlu Konfirmasi'
+            },
+            {
+                id: 'hrd_02',
+                name: 'Workshop Implementasi Sistem Absensi Baru',
+                batch: 'Batch Migrasi Sistem',
+                division: 'Akademik & Digital',
+                category: 'Technical Skill',
+                assignedRole: 'Kadiv Akademik',
+                assignedBy: 'Rina Wijaya',
+                organizer: 'Mekari University',
+                method: 'Online',
+                location: 'Kelas virtual melalui Zoom',
+                classLink: '',
+                instructions: 'Pastikan perangkat dan koneksi internet siap. Tautan kelas akan dibagikan penyelenggara sebelum sesi.',
+                sharingTarget: 'Dampingi rekan satu divisi menggunakan alur absensi baru setelah sesi.',
+                startDate: '2026-11-28',
+                endDate: '2026-11-28',
+                startTime: '13:00',
+                endTime: '16:00',
+                status: 'Menunggu Laporan'
+            },
+            {
+                id: 'hrd_03',
+                name: 'Sertifikasi Pertolongan Pertama pada Kecelakaan (P3K)',
+                batch: 'Batch Sertifikasi P3K 2026',
+                division: 'Seluruh Karyawan',
+                category: 'Technical Skill',
+                assignedRole: 'Staf HRD',
+                assignedBy: 'Zumrotul Fatma Rahmayanti',
+                organizer: 'Lembaga Sertifikasi Profesi Indonesia',
+                method: 'Offline',
+                location: 'Tempat uji kompetensi mitra, Surabaya',
+                classLink: '',
+                instructions: 'Bawa identitas karyawan dan ikuti seluruh asesmen praktik pertolongan pertama.',
+                sharingTarget: 'Bagikan prosedur dasar P3K dan respons kondisi darurat kepada rekan kerja.',
+                startDate: '2026-11-10',
+                endDate: '2026-11-10',
+                startTime: '08:30',
+                endTime: '11:30',
+                status: 'Selesai',
+                certificateFileName: 'Sertifikat_P3K_2026.pdf',
+                sharingSummary: 'Prosedur dasar P3K dan respons kondisi darurat telah dibagikan kepada rekan kerja melalui sesi diskusi internal.'
+            }
+        ];
+
+        let trainingRequests = [
+            {
+                id: 'trn_01',
+                code: 'TRN-2026-019',
+                name: 'Public Speaking & Presentation Mastery',
+                category: 'Soft Skill',
+                organizer: 'Dale Carnegie Indonesia',
+                method: 'Offline',
+                startDate: '2026-12-15',
+                endDate: '2026-12-16',
+                startTime: '08:00',
+                endTime: '16:00',
+                submittedDate: '2026-11-12',
+                period: 'November 2026',
+                cost: 2500000,
+                link: 'https://dalecarnegie.id/public-speaking-mastery',
+                reason: 'Meningkatkan keterampilan komunikasi dan presentasi publik saat mengisi sesi seminar orang tua siswa dan mitra sekolah.',
+                benefit: 'Penyampaian materi yang lebih persuasif serta peningkatan kepercayaan diri dalam mempresentasikan program unggulan LEAP.',
+                fundingScheme: 'Subsidi Perusahaan 50%',
+                reimbalancePlan: 'Bagikan teknik komunikasi persuasif dalam sesi sharing internal untuk tim pengajar.',
+                reportSubmitted: false,
+                status: 'Menunggu Approval',
+                stageHint: 'Tahap 2/4: Persetujuan Atasan',
+                notes: 'Pengajuan telah dikirim dan saat ini menunggu peninjauan oleh Kadiv Akademik (Rina W.).',
+                rejectionReason: '',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '12 Nov 2026, 09:20 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu tinjauan kebutuhan & relevansi oleh Kadiv Akademik', state: 'waiting', date: 'Sedang ditinjau' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'Pemeriksaan kebijakan & pagu pelatihan oleh HR', state: 'pending', date: '-' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Penetapan status akhir pengajuan', state: 'pending', date: '-' }
+                ]
+            },
+            {
+                id: 'trn_02',
+                code: 'TRN-2026-021',
+                name: 'TOEFL ITP Instructor Bootcamp & Assessment',
+                category: 'Sertifikasi Bahasa & Digital',
+                organizer: 'ETS Official Partner Indonesia',
+                method: 'Offline',
+                startDate: '2026-12-05',
+                endDate: '2026-12-06',
+                startTime: '09:00',
+                endTime: '17:00',
+                submittedDate: '2026-11-14',
+                period: 'November 2026',
+                cost: 2400000,
+                link: 'https://ets-partner.id/toefl-instructor-bootcamp',
+                reason: 'Meningkatkan standar evaluasi skor TOEFL ITP siswa kelas persiapan studi luar negeri di divisi Akademik MIM.',
+                benefit: 'Penguasaan rubrik penilaian listening & structure terkini serta sesi sharing 90 menit bagi seluruh pengajar bahasa Inggris LEAP.',
+                fundingScheme: 'Menunggu keputusan HR',
+                reimbalancePlan: 'Adakan sesi sharing 90 menit tentang rubrik listening dan structure untuk seluruh pengajar bahasa Inggris LEAP.',
+                reportSubmitted: false,
+                status: 'Sedang Ditinjau',
+                stageHint: 'Tahap 3/4: Persetujuan HR',
+                notes: 'Disetujui oleh Kadiv Akademik (Rina W.) pada 15 Nov 2026. Saat ini sedang diperiksa oleh HR untuk skema subsidi pelatihan.',
+                rejectionReason: '',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '14 Nov 2026, 11:10 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Disetujui Kadiv Akademik (Rina W.)', state: 'done', date: '15 Nov 2026, 15:40 WIB' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'HR memeriksa kesesuaian anggaran & kebijakan ikatan dinas', state: 'current', date: 'Sedang ditinjau' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Menunggu pengesahan akhir', state: 'pending', date: '-' }
+                ]
+            },
+            {
+                id: 'trn_03',
+                code: 'TRN-2026-014',
+                name: 'Modern Web Development & AI Integration',
+                category: 'Technical Skill',
+                organizer: 'Dicoding Academy',
+                method: 'Online',
+                startDate: '2026-11-01',
+                endDate: '2026-11-03',
+                startTime: '19:00',
+                endTime: '21:00',
+                submittedDate: '2026-10-20',
+                period: 'Oktober 2026',
+                cost: 1500000,
+                link: 'https://www.dicoding.com/academies/web-ai-integration',
+                reason: 'Mendukung pengembangan modul pembelajaran digital interaktif berbasis web dan AI di kelas digital LEAP.',
+                benefit: 'Penerapan kuis interaktif berbasis web pada kelas digital serta dokumentasi panduan bagi tim pengajar.',
+                fundingScheme: 'Subsidi Perusahaan 100%',
+                reimbalancePlan: 'Dokumentasikan panduan kuis interaktif dan bagikan kepada tim pengajar.',
+                reportSubmitted: false,
+                status: 'Disetujui',
+                stageHint: 'Tahap 4/4: Selesai',
+                notes: 'Disetujui penuh oleh Kadiv Akademik dan HR (Subsidi 100%). Sertifikat kelulusan telah diverifikasi.',
+                rejectionReason: '',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '20 Okt 2026, 10:05 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Disetujui Kadiv Akademik (Rina W.)', state: 'done', date: '22 Okt 2026, 14:15 WIB' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'Disetujui HR — Skema Subsidi Penuh 100%', state: 'done', date: '25 Okt 2026, 11:30 WIB' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Pengajuan dinyatakan Disetujui', state: 'done', date: '25 Okt 2026, 11:30 WIB' }
+                ]
+            },
+            {
+                id: 'trn_04',
+                code: 'TRN-2026-009',
+                name: 'Executive Leadership & Corporate Summit',
+                category: 'Leadership',
+                organizer: 'Jakarta Leadership Forum',
+                method: 'Offline',
+                startDate: '2026-10-10',
+                endDate: '2026-10-11',
+                startTime: '08:30',
+                endTime: '15:30',
+                submittedDate: '2026-09-15',
+                period: 'September 2026',
+                cost: 4800000,
+                link: 'https://jktleadership.co.id/executive-summit',
+                reason: 'Mengembangkan kompetensi kepemimpinan tim dan koordinasi lintas divisi.',
+                benefit: 'Peningkatan efektivitas koordinasi proyek internal.',
+                fundingScheme: 'Mandiri',
+                reimbalancePlan: 'Bagikan ringkasan materi kepemimpinan dan koordinasi lintas divisi kepada tim.',
+                reportSubmitted: false,
+                status: 'Ditolak',
+                stageHint: 'Ditolak pada Tahap HR',
+                notes: 'Keputusan HR & Atasan pada 19 Sep 2026: Dialihkan ke program pelatihan internal di Surabaya.',
+                rejectionReason: 'Pelaksanaan berlangsung di luar kota (Jakarta) pada hari efektif mengajar dan melebihi pagu anggaran pelatihan triwulan ini. Karyawan disarankan mengikuti pelatihan serupa yang diselenggarakan di Surabaya atau secara Online.',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '15 Sep 2026, 13:45 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Catatan Atasan: Jadwal bentrok dengan pekan evaluasi kelas', state: 'done', date: '17 Sep 2026, 16:00 WIB' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'Ditolak oleh HR berdasarkan evaluasi anggaran & jadwal operasional', state: 'rejected', date: '19 Sep 2026, 11:20 WIB' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Pengajuan dinyatakan Ditolak', state: 'rejected', date: '19 Sep 2026, 11:20 WIB' }
+                ]
+            },
+            {
+                id: 'trn_05',
+                code: 'DRAFT-001',
+                name: 'Data Analytics Dasar untuk Monitoring Progres Belajar Siswa',
+                category: 'Technical Skill',
+                organizer: 'Dicoding Indonesia',
+                method: 'Online',
+                startDate: '2026-12-18',
+                endDate: '2026-12-20',
+                startTime: '08:00',
+                endTime: '12:00',
+                submittedDate: '-',
+                period: 'November 2026',
+                cost: 450000,
+                link: 'https://www.dicoding.com/academies/data-analytics-dasar',
+                reason: 'Membantu pengolahan rekap nilai kuis digital dan absensi siswa menjadi dashboard evaluasi yang lebih rapi.',
+                benefit: 'Efisiensi waktu penyusunan laporan evaluasi bulanan kelas digital hingga 40%.',
+                fundingScheme: 'Mandiri',
+                reimbalancePlan: 'Susun sesi berbagi tentang dashboard evaluasi dan rekap nilai untuk tim pengajar.',
+                reportSubmitted: false,
+                status: 'Draft',
+                stageHint: 'Belum dikirim (Draft)',
+                notes: 'Draft tersimpan. Klik Edit untuk melengkapi atau mengirimkan pengajuan.',
+                rejectionReason: '',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Belum dikirim (tersimpan sebagai Draft)', state: 'pending', date: '-' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu pengajuan dikirim', state: 'pending', date: '-' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'Menunggu persetujuan atasan', state: 'pending', date: '-' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Menunggu proses selesai', state: 'pending', date: '-' }
+                ]
+            }
+        ];
+
+        /* ===================================================================== */
+        /* 3. FORMATTING HELPERS                                                 */
+        /* ===================================================================== */
+        function formatRupiah(amount) {
+            const num = Number(amount) || 0;
+            if (num === 0) return 'Rp 0 (Gratis)';
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        function formatDateIndo(isoStr) {
+            if (!isoStr || isoStr === '-') return '-';
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const parts = isoStr.split('-');
+            if (parts.length !== 3) return isoStr;
+            const d = parseInt(parts[2], 10);
+            const m = months[parseInt(parts[1], 10) - 1] || parts[1];
+            return `${d} ${m} ${parts[0]}`;
+        }
+
+        function formatScheduleRange(startIso, endIso, startTime = '', endTime = '') {
+            if (!startIso) return '-';
+            const timeRange = startTime && endTime ? `, ${startTime.replace(':', '.')}-${endTime.replace(':', '.')} WIB` : '';
+            if (!endIso || startIso === endIso) return `${formatDateIndo(startIso)}${timeRange}`;
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            const sParts = startIso.split('-');
+            const eParts = endIso.split('-');
+            if (sParts.length === 3 && eParts.length === 3 && sParts[0] === eParts[0] && sParts[1] === eParts[1]) {
+                const mName = months[parseInt(sParts[1], 10) - 1];
+                return `${parseInt(sParts[2], 10)} - ${parseInt(eParts[2], 10)} ${mName} ${sParts[0]}${timeRange}`;
+            }
+            return `${formatDateIndo(startIso)} - ${formatDateIndo(endIso)}${timeRange}`;
+        }
+
+        function getTrainingProgressHtml(timeline = []) {
+            let progressStage = 0;
+            let progressClass = '';
+
+            timeline.forEach((step, index) => {
+                if (step.state === 'done') {
+                    progressStage = index + 1;
+                    progressClass = 'done';
+                } else if (step.state === 'waiting' || step.state === 'current') {
+                    progressStage = index + 1;
+                    progressClass = 'current';
+                } else if (step.state === 'rejected') {
+                    progressStage = index + 1;
+                    progressClass = 'rejected';
+                }
+            });
+
+            const segments = [1, 2, 3, 4].map(step => {
+                let stateClass = '';
+                if (step < progressStage) stateClass = 'done';
+                if (step === progressStage) stateClass = progressClass;
+                return `<span class="${stateClass}" aria-hidden="true"></span>`;
+            }).join('');
+
+            return `
+                <div class="training-progress-track" role="progressbar" aria-label="Progres persetujuan pengajuan"
+                    aria-valuemin="0" aria-valuemax="4" aria-valuenow="${progressStage}">
+                    ${segments}
+                </div>
+            `;
+        }
+
+        function getCategoryBadgeHtml(category) {
+            const softSkillCats = ['Soft Skill', 'Leadership'];
+            const cls = softSkillCats.includes(category) ? 'badge-soft-purple' : 'badge-soft-cyan';
+            return `<span class="badge rounded-pill ${cls}">${category}</span>`;
+        }
+
+        function getStatusBadgeHtml(status) {
+            const map = {
+                'Draft': 'badge-soft-secondary',
+                'Menunggu Approval': 'badge-soft-warning',
+                'Sedang Ditinjau': 'badge-soft-primary',
+                'Disetujui': 'badge-soft-success',
+                'Ditolak': 'badge-soft-danger'
+            };
+            const cls = map[status] || 'badge-soft-secondary';
+            return `<span class="badge rounded-pill ${cls}">${status}</span>`;
+        }
+
+        /* ===================================================================== */
+        /* 4. UPDATE SUMMARY METRIC CARDS & TAB PILL COUNTERS                    */
+        /* ===================================================================== */
+        function updateMetricsAndCounters() {
+            const total = trainingRequests.length;
+            const waitingCount = trainingRequests.filter(t => t.status === 'Menunggu Approval' || t.status === 'Sedang Ditinjau').length;
+            const approvedCount = trainingRequests.filter(t => t.status === 'Disetujui').length;
+            const rejectedCount = trainingRequests.filter(t => t.status === 'Ditolak').length;
+            const draftCount = trainingRequests.filter(t => t.status === 'Draft').length;
+
+            // Update Tab Pill Counters
+            document.getElementById('tabPillAll').textContent = `Semua (${total})`;
+            document.getElementById('tabPillMenunggu').textContent = `Menunggu (${waitingCount})`;
+            document.getElementById('tabPillDisetujui').textContent = `Disetujui (${approvedCount})`;
+            document.getElementById('tabPillDitolak').textContent = `Ditolak (${rejectedCount})`;
+            document.getElementById('tabPillDraft').textContent = `Draft (${draftCount})`;
+        }
+
+        /* ===================================================================== */
+        /* 5. FILTERING & RENDERING TRAINING TABLE                               */
+        /* ===================================================================== */
+        function selectStatusTab(statusKey, btnEl) {
+            activeTabStatus = statusKey;
+            document.querySelectorAll('#panelPengajuanMandiri .status-tab-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-tab-status') === statusKey);
+            });
+            renderTrainingTable();
+        }
+
+        function resetAllFilters() {
+            activeTabStatus = 'ALL';
+            document.querySelectorAll('#panelPengajuanMandiri .status-tab-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-tab-status') === 'ALL');
+            });
+            document.getElementById('filterSearch').value = '';
+            document.getElementById('filterKategori').value = 'ALL';
+            document.getElementById('filterPeriode').value = 'ALL';
+            renderTrainingTable();
+        }
+
+        function switchTrainingScenario(scenario, btnEl) {
+            document.querySelectorAll('.training-scenario-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.setAttribute('aria-selected', 'false');
+            });
+            btnEl.classList.add('active');
+            btnEl.setAttribute('aria-selected', 'true');
+            document.getElementById('panelPengajuanMandiri').classList.toggle('d-none', scenario !== 'mandiri');
+            document.getElementById('panelPenugasanHRD').classList.toggle('d-none', scenario !== 'hrd');
+            if (scenario === 'hrd') renderAssignmentTable();
+        }
+
+        function setAssignmentFilter(filter, btnEl) {
+            activeAssignmentFilter = filter;
+            document.querySelectorAll('#assignmentFilterChips .status-tab-pill').forEach(pill => {
+                pill.classList.toggle('active', pill.getAttribute('data-assignment-filter') === filter);
+            });
+            renderAssignmentTable();
+        }
+
+        function getAssignmentStatusBadge(status) {
+            const map = {
+                'Perlu Konfirmasi': 'badge-soft-warning',
+                'Terjadwal': 'badge-soft-primary',
+                'Menunggu Laporan': 'badge-soft-cyan',
+                'Selesai': 'badge-soft-success'
+            };
+            return `<span class="badge rounded-pill ${map[status] || 'badge-soft-secondary'}">${status}</span>`;
+        }
+
+        function renderAssignmentTable() {
+            const tbody = document.getElementById('assignmentTableBody');
+            if (!tbody) return;
+
+            const filtered = hrdAssignments.filter(item =>
+                activeAssignmentFilter === 'Semua' || item.status === activeAssignmentFilter
+            );
+
+            tbody.innerHTML = filtered.map(item => {
+                let actionHtml = '';
+                if (item.status === 'Perlu Konfirmasi') {
+                    actionHtml = `<button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-3 fw-semibold" onclick="confirmHRDAttendance('${item.id}')">Konfirmasi Ikut</button>`;
+                } else if (item.status === 'Terjadwal') {
+                    actionHtml = `<button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-semibold" onclick="openLaporanPelatihanModal('${item.id}', 'hrd', '${item.name}')">Lapor &amp; Sertifikat</button>`;
+                } else if (item.status === 'Menunggu Laporan') {
+                    actionHtml = `<button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-3 fw-semibold" onclick="openLaporanPelatihanModal('${item.id}', 'hrd', '${item.name}')">Lapor &amp; Sertifikat</button>`;
+                } else {
+                    actionHtml = `<button type="button" class="btn btn-light border btn-sm rounded-3 px-3 fw-semibold" onclick="openLaporanPelatihanModal('${item.id}', 'hrd', '${item.name}')">Lihat Laporan</button>`;
+                }
+
+                return `
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold text-dark mb-1">${item.name}</div>
+                            <div class="text-muted mb-1" style="font-size: 0.76rem;">${item.organizer} &bull; ${item.method}</div>
+                            <div class="d-flex flex-wrap align-items-center gap-1">
+                                <span class="badge rounded-pill badge-soft-primary">${item.batch}</span>
+                                <span class="text-muted" style="font-size: 0.72rem;">${item.division}</span>
+                                <span class="badge rounded-pill badge-soft-secondary" style="font-size: 0.68rem;">Dari: ${item.assignedRole} — ${item.assignedBy}</span>
+                            </div>
+                        </td>
+                        <td>${getCategoryBadgeHtml(item.category)}</td>
+                        <td class="text-nowrap fw-medium text-dark">${formatScheduleRange(item.startDate, item.endDate, item.startTime, item.endTime)}</td>
+                        <td>${getAssignmentStatusBadge(item.status)}</td>
+                        <td class="text-end pe-4 text-nowrap">
+                            <div class="d-inline-flex flex-wrap justify-content-end gap-2">
+                                ${actionHtml}
+                                <button type="button" class="btn btn-light border btn-sm rounded-3 px-3 fw-semibold" onclick="openAssignmentDetail('${item.id}')">Detail</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function openAssignmentDetail(assignmentId) {
+            const item = hrdAssignments.find(assignment => assignment.id === assignmentId);
+            if (!item) {
+                triggerToast('Detail penugasan tidak ditemukan.', 'danger');
+                return;
+            }
+
+            const categoryBadge = document.getElementById('assignmentDetailCategoryBadge');
+            categoryBadge.textContent = item.category;
+            categoryBadge.className = `badge rounded-pill ${['Soft Skill', 'Leadership'].includes(item.category) ? 'badge-soft-purple' : 'badge-soft-cyan'}`;
+
+            const statusClassMap = {
+                'Perlu Konfirmasi': 'badge-soft-warning',
+                'Terjadwal': 'badge-soft-primary',
+                'Menunggu Laporan': 'badge-soft-cyan',
+                'Selesai': 'badge-soft-success'
+            };
+            const statusBadge = document.getElementById('assignmentDetailStatusBadge');
+            statusBadge.textContent = item.status;
+            statusBadge.className = `badge rounded-pill ${statusClassMap[item.status] || 'badge-soft-secondary'}`;
+
+            document.getElementById('assignmentDetailTitle').textContent = item.name;
+            document.getElementById('assignmentDetailAssignedBy').textContent = `${item.assignedRole} — ${item.assignedBy}`;
+            document.getElementById('assignmentDetailOrganizer').textContent = item.organizer || 'Belum diinformasikan';
+            document.getElementById('assignmentDetailMethod').textContent = item.method || 'Belum diinformasikan';
+            document.getElementById('assignmentDetailBatch').textContent = item.batch;
+            document.getElementById('assignmentDetailDivision').textContent = item.division;
+            document.getElementById('assignmentDetailSchedule').textContent = formatScheduleRange(item.startDate, item.endDate, item.startTime, item.endTime);
+            document.getElementById('assignmentDetailLocation').textContent = item.location || 'Lokasi belum diinformasikan oleh HRD.';
+            document.getElementById('assignmentDetailInstructions').textContent = item.instructions || 'Instruksi belum diinformasikan oleh HRD.';
+            document.getElementById('assignmentDetailSharingTarget').textContent = item.sharingTarget || 'Target pengimbasan belum diinformasikan oleh HRD.';
+
+            const classLink = document.getElementById('assignmentDetailClassLink');
+            const classLinkUnavailable = document.getElementById('assignmentDetailClassLinkUnavailable');
+            if (item.classLink) {
+                classLink.href = item.classLink;
+                classLink.textContent = item.classLink;
+                classLink.classList.remove('d-none');
+                classLinkUnavailable.classList.add('d-none');
+            } else {
+                classLink.classList.add('d-none');
+                classLinkUnavailable.textContent = item.method === 'Offline'
+                    ? 'Tidak ada tautan kelas untuk pelatihan offline.'
+                    : 'Tautan kelas akan dibagikan penyelenggara atau HRD sebelum sesi.';
+                classLinkUnavailable.classList.remove('d-none');
+            }
+
+            const leftAction = document.getElementById('assignmentDetailLeftAction');
+            leftAction.innerHTML = item.status === 'Perlu Konfirmasi'
+                ? `<button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-3 fw-semibold" onclick="confirmHRDAttendanceFromDetail('${item.id}')">Konfirmasi Ikut</button>`
+                : '';
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalDetailPenugasan')).show();
+        }
+
+        function confirmHRDAttendanceFromDetail(id) {
+            const modal = bootstrap.Modal.getInstance(document.getElementById('modalDetailPenugasan'));
+            if (modal) modal.hide();
+            confirmHRDAttendance(id);
+        }
+
+        function confirmHRDAttendance(id) {
+            const item = hrdAssignments.find(a => a.id === id);
+            if (!item) return;
+            item.status = 'Terjadwal';
+            renderAssignmentTable();
+            updateAssignmentBadge();
+            triggerToast(`Konfirmasi keikutsertaan "${item.name}" berhasil disimpan.`, 'success');
+        }
+
+        function updateAssignmentBadge() {
+            const newCount = hrdAssignments.filter(item => item.status === 'Perlu Konfirmasi').length;
+            const badge = document.getElementById('newAssignmentBadge');
+            badge.textContent = newCount ? `${newCount} Baru` : '0 Baru';
+            badge.classList.toggle('d-none', newCount === 0);
+        }
+
+        function openLaporanPelatihanModal(id, source, name) {
+            const formEl = document.getElementById('formLaporanPelatihan');
+            const fileInput = document.getElementById('laporanSertifikat');
+            const summaryInput = document.getElementById('laporanRingkasan');
+            const uploadField = document.getElementById('laporanCertificateUploadField');
+            const readOnlyCertificate = document.getElementById('laporanCertificateReadOnly');
+            const submitButton = document.getElementById('laporanSubmitButton');
+            const cancelButton = document.getElementById('laporanCancelButton');
+            const modalTitle = document.getElementById('modalLaporanPelatihanLabel');
+            const requiredMark = document.getElementById('laporanSummaryRequiredMark');
+
+            formEl.reset();
+            fileInput.required = true;
+            summaryInput.readOnly = false;
+            summaryInput.required = true;
+            requiredMark.classList.remove('d-none');
+            uploadField.classList.remove('d-none');
+            readOnlyCertificate.classList.add('d-none');
+            submitButton.classList.remove('d-none');
+            cancelButton.textContent = 'Batal';
+            modalTitle.textContent = 'Lapor & Sertifikat';
+
+            document.getElementById('laporanTrainingId').value = id;
+            document.getElementById('laporanSource').value = source;
+            document.getElementById('laporanPelatihanName').textContent = name;
+
+            if (source === 'hrd') {
+                const item = hrdAssignments.find(assignment => assignment.id === id);
+                if (!item) {
+                    triggerToast('Data laporan penugasan tidak ditemukan.', 'danger');
+                    return;
+                }
+
+                if (item.status === 'Selesai') {
+                    uploadField.classList.add('d-none');
+                    readOnlyCertificate.classList.remove('d-none');
+                    document.getElementById('laporanCertificateFileName').textContent = item.certificateFileName || 'Nama file sertifikat tidak tersedia.';
+                    fileInput.required = false;
+                    summaryInput.value = item.sharingSummary || 'Ringkasan pengimbasan tidak tersedia.';
+                    summaryInput.readOnly = true;
+                    summaryInput.required = false;
+                    requiredMark.classList.add('d-none');
+                    submitButton.classList.add('d-none');
+                    cancelButton.textContent = 'Tutup';
+                    modalTitle.textContent = 'Laporan Pelatihan';
+                }
+            }
+
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalLaporanPelatihan')).show();
+        }
+
+        function submitLaporanPelatihan(event) {
+            event.preventDefault();
+            const source = document.getElementById('laporanSource').value;
+            const id = document.getElementById('laporanTrainingId').value;
+            const fileInput = document.getElementById('laporanSertifikat');
+            const summary = document.getElementById('laporanRingkasan').value.trim();
+
+            if (source === 'hrd' && hrdAssignments.some(item => item.id === id && item.status === 'Selesai')) return;
+
+            if (!fileInput.files.length || !summary) {
+                triggerToast('Lengkapi sertifikat dan ringkasan pengimbasan.', 'danger');
+                return;
+            }
+
+            if (source === 'hrd') {
+                const item = hrdAssignments.find(a => a.id === id);
+                if (!item) {
+                    triggerToast('Data penugasan tidak ditemukan.', 'danger');
+                    return;
+                }
+                item.certificateFileName = fileInput.files[0].name;
+                item.sharingSummary = summary;
+                item.status = 'Selesai';
+                renderAssignmentTable();
+            } else if (source === 'mandiri') {
+                const item = trainingRequests.find(request => request.id === id);
+                if (!item) {
+                    triggerToast('Data pengajuan tidak ditemukan.', 'danger');
+                    return;
+                }
+                item.reportSubmitted = true;
+                renderTrainingTable();
+            }
+
+            const modalInst = bootstrap.Modal.getInstance(document.getElementById('modalLaporanPelatihan'));
+            if (modalInst) modalInst.hide();
+            triggerToast('Laporan pelatihan dan sertifikat berhasil dikirim.', 'success');
+        }
+
+        function renderTrainingTable() {
+            const searchVal = document.getElementById('filterSearch').value.toLowerCase().trim();
+            const catVal = document.getElementById('filterKategori').value;
+            const periodVal = document.getElementById('filterPeriode').value;
+            const tbody = document.getElementById('trainingTableBody');
+            const emptyState = document.getElementById('trainingEmptyState');
+
+            const filtered = trainingRequests.filter(item => {
+                let matchStatus = true;
+                if (activeTabStatus === 'MENUNGGU') {
+                    matchStatus = item.status === 'Menunggu Approval' || item.status === 'Sedang Ditinjau';
+                } else if (activeTabStatus !== 'ALL') {
+                    matchStatus = item.status === activeTabStatus;
+                }
+
+                const matchCat = catVal === 'ALL' || item.category === catVal;
+                const matchPeriod = periodVal === 'ALL' || item.period === periodVal;
+                const matchQuery = !searchVal ||
+                    item.name.toLowerCase().includes(searchVal) ||
+                    item.organizer.toLowerCase().includes(searchVal) ||
+                    item.category.toLowerCase().includes(searchVal);
+
+                return matchStatus && matchCat && matchPeriod && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('d-none');
+                return;
+            }
+
+            emptyState.classList.add('d-none');
+            tbody.innerHTML = filtered.map(row => {
+                const editBtnHtml = row.status === 'Draft' ? `
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-2.5 py-1 fw-semibold" style="font-size: 0.76rem;" onclick="openFormPelatihanModal('${row.id}')">
+                        Edit
+                    </button>
+                ` : '';
+                const reportBtnHtml = row.status === 'Disetujui'
+                    ? row.reportSubmitted
+                        ? '<span class="badge rounded-pill badge-soft-success">Terkirim</span>'
+                        : `
+                            <button type="button" class="btn btn-outline-success btn-sm rounded-3 px-2.5 py-1 fw-semibold" style="font-size: 0.76rem;" onclick="openLaporanPelatihanModal('${row.id}', 'mandiri', '${row.name}')">
+                                Lapor &amp; Sertifikat
+                            </button>
+                        `
+                    : '';
+
+                const submittedSub = row.submittedDate !== '-'
+                    ? `Diajukan: ${formatDateIndo(row.submittedDate)}`
+                    : 'Belum dikirim (Draft)';
+
+                return `
+                    <tr>
+                        <td class="ps-4">
+                            <div class="fw-bold text-dark mb-0.5">${row.name}</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">${row.organizer} &bull; ${row.method}</div>
+                        </td>
+                        <td class="text-nowrap">${getCategoryBadgeHtml(row.category)}</td>
+                        <td class="text-nowrap">
+                            <div class="fw-medium text-dark">${formatScheduleRange(row.startDate, row.endDate, row.startTime, row.endTime)}</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">${submittedSub}</div>
+                        </td>
+                        <td class="text-nowrap fw-semibold text-dark">${formatRupiah(row.cost)}</td>
+                        <td class="text-nowrap">
+                            <div>${getStatusBadgeHtml(row.status)}</div>
+                            <div class="text-muted mt-1" style="font-size: 0.71rem;">${row.stageHint}</div>
+                            ${getTrainingProgressHtml(row.timeline)}
+                        </td>
+                        <td class="text-end pe-4 text-nowrap">
+                            <div class="d-inline-flex align-items-center gap-1.5">
+                                ${editBtnHtml}
+                                ${reportBtnHtml}
+                                <button type="button" class="btn btn-light border btn-sm rounded-3 px-3 py-1 fw-semibold text-dark" style="font-size: 0.76rem;" onclick="openDetailTrainingModal('${row.id}')">
+                                    Detail
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /* ===================================================================== */
+        /* 6. FORM MODAL: CREATE, SAVE DRAFT & SUBMIT PENGAJUAN                  */
+        /* ===================================================================== */
+        function openFormPelatihanModal(editId = '') {
+            const formEl = document.getElementById('formPengajuanPelatihan');
+            const alertEl = document.getElementById('formValidationAlert');
+            alertEl.classList.add('d-none');
+            document.getElementById('editTrainingId').value = editId;
+
+            if (editId) {
+                const existing = trainingRequests.find(t => t.id === editId);
+                if (existing) {
+                    document.getElementById('modalFormPelatihanLabel').textContent = 'Edit Draft Pengajuan Pelatihan';
+                    document.getElementById('inputNamaPelatihan').value = existing.name;
+                    document.getElementById('inputKategoriPelatihan').value = existing.category;
+                    document.getElementById('inputPenyelenggara').value = existing.organizer;
+                    document.getElementById('inputMetodePelatihan').value = existing.method;
+                    document.getElementById('inputTanggalMulai').value = existing.startDate;
+                    document.getElementById('inputTanggalSelesai').value = existing.endDate;
+                    document.getElementById('inputJamMulai').value = existing.startTime || '';
+                    document.getElementById('inputJamSelesai').value = existing.endTime || '';
+                    document.getElementById('inputEstimasiBiaya').value = existing.cost;
+                    document.getElementById('inputLinkPelatihan').value = existing.link === '-' ? '' : existing.link;
+                    document.getElementById('inputAlasanPengajuan').value = existing.reason;
+                    document.getElementById('inputSkemaPembiayaan').value = existing.fundingScheme || 'Mandiri';
+                    document.getElementById('inputManfaatPelatihan').value = existing.benefit;
+                    document.getElementById('inputRencanaPengimbasan').value = existing.reimbalancePlan || '';
+                }
+            } else {
+                document.getElementById('modalFormPelatihanLabel').textContent = 'Form Pengajuan Pelatihan';
+                formEl.reset();
+                document.getElementById('inputMetodePelatihan').value = 'Online';
+                document.getElementById('inputEstimasiBiaya').value = '';
+            }
+
+            const modalEl = document.getElementById('modalFormPelatihan');
+            const modalBody = modalEl.querySelector('.modal-body');
+            if (modalBody) modalBody.scrollTop = 0;
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        function collectFormValues() {
+            return {
+                editId: document.getElementById('editTrainingId').value,
+                name: document.getElementById('inputNamaPelatihan').value.trim(),
+                category: document.getElementById('inputKategoriPelatihan').value,
+                organizer: document.getElementById('inputPenyelenggara').value.trim(),
+                method: document.getElementById('inputMetodePelatihan').value,
+                startDate: document.getElementById('inputTanggalMulai').value,
+                endDate: document.getElementById('inputTanggalSelesai').value,
+                startTime: document.getElementById('inputJamMulai').value,
+                endTime: document.getElementById('inputJamSelesai').value,
+                costRaw: document.getElementById('inputEstimasiBiaya').value,
+                link: document.getElementById('inputLinkPelatihan').value.trim(),
+                reason: document.getElementById('inputAlasanPengajuan').value.trim(),
+                fundingScheme: document.getElementById('inputSkemaPembiayaan').value,
+                benefit: document.getElementById('inputManfaatPelatihan').value.trim(),
+                reimbalancePlan: document.getElementById('inputRencanaPengimbasan').value.trim()
+            };
+        }
+
+        function handleSaveDraftTraining() {
+            const vals = collectFormValues();
+            const alertEl = document.getElementById('formValidationAlert');
+            const alertMsg = document.getElementById('formValidationMsg');
+
+            if (!vals.name) {
+                alertMsg.textContent = 'Harap isi minimal Nama Pelatihan sebelum menyimpan sebagai Draft.';
+                alertEl.classList.remove('d-none');
+                document.getElementById('inputNamaPelatihan').focus();
+                return;
+            }
+
+            alertEl.classList.add('d-none');
+            const costNum = vals.costRaw !== '' ? Math.max(0, Number(vals.costRaw)) : 0;
+
+            const draftObj = {
+                id: vals.editId || ('trn_' + Date.now()),
+                code: 'DRAFT-' + Math.floor(100 + Math.random() * 900),
+                name: vals.name,
+                category: vals.category || 'Technical Skill',
+                organizer: vals.organizer || 'Belum ditentukan',
+                method: vals.method || 'Online',
+                startDate: vals.startDate || '2026-12-10',
+                endDate: vals.endDate || vals.startDate || '2026-12-10',
+                startTime: vals.startTime || '',
+                endTime: vals.endTime || '',
+                submittedDate: '-',
+                period: 'November 2026',
+                cost: costNum,
+                link: vals.link || '-',
+                reason: vals.reason || '-',
+                benefit: vals.benefit || '-',
+                fundingScheme: vals.fundingScheme || 'Mandiri',
+                reimbalancePlan: vals.reimbalancePlan || '-',
+                status: 'Draft',
+                stageHint: 'Belum dikirim (Draft)',
+                notes: 'Draft tersimpan oleh karyawan. Klik Edit untuk melengkapi atau mengirim pengajuan.',
+                rejectionReason: '',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Belum dikirim (tersimpan sebagai Draft)', state: 'pending', date: '-' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu pengajuan dikirim', state: 'pending', date: '-' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'Menunggu persetujuan atasan', state: 'pending', date: '-' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Menunggu proses selesai', state: 'pending', date: '-' }
+                ]
+            };
+
+            if (vals.editId) {
+                const idx = trainingRequests.findIndex(t => t.id === vals.editId);
+                if (idx >= 0) trainingRequests[idx] = draftObj;
+            } else {
+                trainingRequests.unshift(draftObj);
+            }
+
+            updateMetricsAndCounters();
+            renderTrainingTable();
+
+            const modalInst = bootstrap.Modal.getInstance(document.getElementById('modalFormPelatihan'));
+            if (modalInst) modalInst.hide();
+
+            triggerToast(`Draft pelatihan "${vals.name}" berhasil disimpan.`, 'primary');
+        }
+
+        function handleSubmitTrainingForm(event) {
+            event.preventDefault();
+            const vals = collectFormValues();
+            const alertEl = document.getElementById('formValidationAlert');
+            const alertMsg = document.getElementById('formValidationMsg');
+
+            if (!vals.name || !vals.category || !vals.organizer || !vals.method || !vals.startDate || !vals.startTime || !vals.endDate || !vals.endTime || vals.costRaw === '' || !vals.reason || !vals.benefit || !vals.reimbalancePlan) {
+                alertMsg.textContent = 'Mohon lengkapi semua field bertanda bintang (*) sebelum mengirim pengajuan pelatihan.';
+                alertEl.classList.remove('d-none');
+                return;
+            }
+
+            if (vals.endDate < vals.startDate) {
+                alertMsg.textContent = 'Tanggal Selesai pelatihan tidak boleh lebih awal dari Tanggal Mulai.';
+                alertEl.classList.remove('d-none');
+                document.getElementById('inputTanggalSelesai').focus();
+                return;
+            }
+
+            if (vals.startDate === vals.endDate && vals.endTime <= vals.startTime) {
+                alertMsg.textContent = 'Jam Selesai pelatihan tidak boleh lebih awal atau sama dengan Jam Mulai.';
+                alertEl.classList.remove('d-none');
+                document.getElementById('inputJamSelesai').focus();
+                return;
+            }
+
+            alertEl.classList.add('d-none');
+            const newId = vals.editId || ('trn_' + Date.now());
+            const costNum = Math.max(0, Number(vals.costRaw));
+
+            const submittedObj = {
+                id: newId,
+                code: 'TRN-2026-' + Math.floor(22 + Math.random() * 70),
+                name: vals.name,
+                category: vals.category,
+                organizer: vals.organizer,
+                method: vals.method,
+                startDate: vals.startDate,
+                endDate: vals.endDate,
+                startTime: vals.startTime,
+                endTime: vals.endTime,
+                submittedDate: '2026-11-18',
+                period: 'November 2026',
+                cost: costNum,
+                link: vals.link || '-',
+                reason: vals.reason,
+                benefit: vals.benefit,
+                fundingScheme: vals.fundingScheme,
+                reimbalancePlan: vals.reimbalancePlan,
+                status: 'Menunggu Approval',
+                stageHint: 'Tahap 2/4: Persetujuan Atasan',
+                notes: 'Pengajuan berhasil dikirim dan sedang menunggu peninjauan dari Atasan Divisi.',
+                rejectionReason: '',
+                timeline: [
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '18 Nov 2026, 15:32 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu tinjauan kebutuhan & relevansi oleh Atasan Divisi', state: 'waiting', date: 'Sedang ditinjau' },
+                    { step: 3, label: 'Persetujuan HR', desc: 'Pemeriksaan kebijakan pelatihan oleh HR', state: 'pending', date: '-' },
+                    { step: 4, label: 'Keputusan Akhir', desc: 'Penetapan status akhir pengajuan', state: 'pending', date: '-' }
+                ]
+            };
+
+            if (vals.editId) {
+                const idx = trainingRequests.findIndex(t => t.id === vals.editId);
+                if (idx >= 0) trainingRequests[idx] = submittedObj;
+            } else {
+                trainingRequests.unshift(submittedObj);
+            }
+
+            updateMetricsAndCounters();
+            renderTrainingTable();
+
+            const modalInst = bootstrap.Modal.getInstance(document.getElementById('modalFormPelatihan'));
+            if (modalInst) modalInst.hide();
+
+            triggerToast(`Pengajuan "${vals.name}" berhasil dikirim ke Atasan Divisi!`, 'success');
+        }
+
+        /* ===================================================================== */
+        /* 7. DETAIL MODAL (COMPLETE INFO, 4-STEP TIMELINE & REJECTION REASON)   */
+        /* ===================================================================== */
+        function openDetailTrainingModal(trainingId) {
+            const item = trainingRequests.find(t => t.id === trainingId);
+            if (!item) return;
+
+            document.getElementById('detailCategoryBadge').textContent = item.category;
+            const statusBadgeEl = document.getElementById('detailStatusBadge');
+            statusBadgeEl.textContent = item.status;
+            statusBadgeEl.className = `badge rounded-pill ${
+                item.status === 'Disetujui' ? 'badge-soft-success' :
+                item.status === 'Ditolak' ? 'badge-soft-danger' :
+                item.status === 'Sedang Ditinjau' ? 'badge-soft-primary' :
+                item.status === 'Draft' ? 'badge-soft-secondary' : 'badge-soft-warning'
+            }`;
+
+            document.getElementById('modalDetailPelatihanLabel').textContent = item.name;
+
+            const linkHtml = (item.link && item.link !== '-')
+                ? `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-primary fw-semibold text-decoration-none">${item.link} <i class="bi bi-box-arrow-up-right ms-1"></i></a>`
+                : `<span class="text-muted">Tidak ada tautan dilampirkan</span>`;
+
+            const rejectionBlockHtml = (item.status === 'Ditolak' && item.rejectionReason) ? `
+                <div class="alert alert-danger border-danger-subtle rounded-3 p-3 mb-3">
+                    <div class="fw-bold text-danger mb-1">
+                        <i class="bi bi-x-octagon-fill me-1"></i>Alasan Penolakan Pengajuan
+                    </div>
+                    <p class="text-dark mb-0" style="font-size: 0.81rem; line-height: 1.55;">${item.rejectionReason}</p>
+                </div>
+            ` : '';
+
+            const timelineHtml = item.timeline.map(st => {
+                let dotStyle = 'border: 2px solid #cbd5e1; color: #64748b;';
+                let iconHtml = st.step;
+                if (st.state === 'done') {
+                    dotStyle = 'background-color: #16a34a; color: #ffffff; border: 2px solid #16a34a;';
+                    iconHtml = '<i class="bi bi-check-lg"></i>';
+                } else if (st.state === 'current') {
+                    dotStyle = 'background-color: #2563eb; color: #ffffff; border: 2px solid #2563eb;';
+                } else if (st.state === 'waiting') {
+                    dotStyle = 'background-color: #f59e0b; color: #ffffff; border: 2px solid #f59e0b;';
+                } else if (st.state === 'rejected') {
+                    dotStyle = 'background-color: #dc2626; color: #ffffff; border: 2px solid #dc2626;';
+                    iconHtml = '<i class="bi bi-x-lg"></i>';
+                }
+
+                return `
+                    <div class="detail-timeline-item">
+                        <span class="detail-timeline-dot" style="${dotStyle}">${iconHtml}</span>
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-1">
+                            <span class="fw-bold text-dark">${st.label}</span>
+                            <span class="text-muted" style="font-size: 0.74rem;">${st.date}</span>
+                        </div>
+                        <div class="text-secondary mt-0.5" style="font-size: 0.78rem;">${st.desc}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('modalDetailPelatihanBody').innerHTML = `
+                ${rejectionBlockHtml}
+
+                <!-- Informasi Utama Pelatihan -->
+                <div class="p-3 rounded-3 bg-light border mb-3">
+                    <div class="row g-2">
+                        <div class="col-sm-6">
+                            <div class="text-muted" style="font-size: 0.73rem;">ID Pengajuan &amp; Tanggal Pengajuan</div>
+                            <div class="fw-bold text-dark">${item.code} &bull; ${formatDateIndo(item.submittedDate)}</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted" style="font-size: 0.73rem;">Penyelenggara</div>
+                            <div class="fw-bold text-dark">${item.organizer}</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted" style="font-size: 0.73rem;">Metode &amp; Jadwal Pelatihan</div>
+                            <div class="fw-semibold text-dark">${item.method} &bull; ${formatScheduleRange(item.startDate, item.endDate, item.startTime, item.endTime)}</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted" style="font-size: 0.73rem;">Estimasi Biaya</div>
+                            <div class="fw-bold text-primary">${formatRupiah(item.cost)}</div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="text-muted" style="font-size: 0.73rem;">Skema Pembiayaan</div>
+                            <div class="fw-semibold text-dark">${item.fundingScheme || 'Mandiri'}</div>
+                        </div>
+                        <div class="col-12 pt-1 border-top mt-2">
+                            <div class="text-muted" style="font-size: 0.73rem;">Link Informasi / Pendaftaran Pelatihan</div>
+                            <div class="text-break">${linkHtml}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Alasan & Manfaat Pelatihan -->
+                <div class="row g-3 mb-3">
+                    <div class="col-md-6">
+                        <div class="fw-bold text-dark mb-1">Alasan Pengajuan</div>
+                        <div class="p-2.5 rounded-3 border bg-white text-secondary h-100" style="line-height: 1.55;">${item.reason}</div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="fw-bold text-dark mb-1">Manfaat Pelatihan</div>
+                        <div class="p-2.5 rounded-3 border bg-white text-secondary h-100" style="line-height: 1.55;">${item.benefit}</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="fw-bold text-dark mb-1">Rencana Pengimbasan</div>
+                    <div class="p-2.5 rounded-3 border bg-white text-secondary" style="line-height: 1.55;">${item.reimbalancePlan || '-'}</div>
+                </div>
+
+                <!-- Catatan Atasan / HR -->
+                <div class="p-3 rounded-3 border bg-primary-subtle border-primary-subtle mb-3">
+                    <div class="fw-bold text-dark mb-1"><i class="bi bi-chat-left-text-fill text-primary me-1"></i>Catatan dari Atasan / HR</div>
+                    <p class="text-dark mb-0" style="font-size: 0.79rem; line-height: 1.5;">${item.notes}</p>
+                </div>
+
+                <!-- Progress Persetujuan (4 Tahap) -->
+                <div class="p-3 rounded-3 border bg-white">
+                    <div class="fw-bold text-dark mb-3"><i class="bi bi-diagram-3 text-primary me-1"></i>Progress Persetujuan Pengajuan</div>
+                    ${getTrainingProgressHtml(item.timeline)}
+                    <div class="detail-timeline">
+                        ${timelineHtml}
+                    </div>
+                </div>
+            `;
+
+            const leftActionEl = document.getElementById('detailModalLeftAction');
+            if (item.status === 'Draft') {
+                leftActionEl.innerHTML = `
+                    <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-semibold" onclick="bootstrap.Modal.getInstance(document.getElementById('modalDetailPelatihan')).hide(); openFormPelatihanModal('${item.id}');">
+                        <i class="bi bi-pencil-square me-1"></i>Edit &amp; Kirim Draft
+                    </button>
+                `;
+            } else {
+                leftActionEl.innerHTML = `<span class="text-muted" style="font-size: 0.75rem;">Status: <strong>${item.status}</strong></span>`;
+            }
+
+            const modalEl = document.getElementById('modalDetailPelatihan');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        /* ===================================================================== */
+        /* 8. INITIALIZATION ON PAGE LOAD                                        */
+        /* ===================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            updateMetricsAndCounters();
+            renderTrainingTable();
+            renderAssignmentTable();
+            updateAssignmentBadge();
+        });
+    </script>
+</body>
+</html>

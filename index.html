@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Karyawan — Leap Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================================================== */
+        /* 1. DESIGN TOKENS & GLOBAL STYLES (LEAP PORTAL 2-TIER LAYOUT)          */
+        /* ===================================================================== */
+        :root {
+            --leap-royal: #3958c8;
+            --leap-royal-dark: #2c46a8;
+            --leap-blue: #1d63ed;
+            --leap-blue-hover: #1752c7;
+            --leap-navy: #0f2557;
+            --leap-amber: #facc15;
+            --leap-amber-hover: #eab308;
+            --leap-green: #16a34a;
+            --leap-canvas: #f8fafc;
+            --leap-border: #e5e9f2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--leap-canvas);
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        .min-w-0 {
+            min-width: 0;
+        }
+
+        /* ===================================================================== */
+        /* 2. TIER 1: TOP WHITE BRAND & PROFILE HEADER BAR                       */
+        /* ===================================================================== */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eef2f6;
+            padding: 0.7rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-top-header .dropdown-menu {
+            z-index: 1045;
+        }
+
+        .leap-brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, #172554 0%, #1d63ed 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 3px 8px rgba(29, 99, 237, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.8rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.45rem;
+            background-color: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.16s ease;
+        }
+
+        .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .notification-menu {
+            width: 320px;
+            max-width: calc(100vw - 2rem);
+        }
+
+        .notification-item {
+            white-space: normal;
+        }
+
+        .user-avatar-soft {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ===================================================================== */
+        /* 3. TIER 2: FULL-WIDTH ROYAL BLUE SECONDARY NAVBAR (#3958c8)           */
+        /* ===================================================================== */
+        .leap-blue-navbar {
+            background-color: var(--leap-royal);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .leap-blue-navbar .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        /* ===================================================================== */
+        /* 4. PORTAL DASHBOARD HERO, KPI CARDS & INTERACTIVE CONTROLS            */
+        /* ===================================================================== */
+        .portal-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 0.9rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .icon-box-soft {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .btn-leap-primary {
+            background-color: var(--leap-blue);
+            border-color: var(--leap-blue);
+            color: #ffffff;
+        }
+
+        .btn-leap-primary:hover {
+            background-color: var(--leap-blue-hover);
+            border-color: var(--leap-blue-hover);
+            color: #ffffff;
+        }
+
+        .hero-portal-banner {
+            background: radial-gradient(circle at top right, #1e40af 0%, #0f2557 72%);
+            color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 12px 26px -10px rgba(15, 37, 87, 0.32);
+        }
+
+        .hero-glass-panel {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 0.85rem;
+            padding: 1rem 1.15rem;
+            backdrop-filter: blur(6px);
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.65rem;
+        }
+
+        .balance-tile {
+            min-height: 72px;
+            padding: 0.7rem 0.8rem;
+            border: 1px solid rgba(147, 197, 253, 0.24);
+            border-radius: 0.7rem;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .balance-tile.surplus {
+            color: #67e8f9;
+        }
+
+        .balance-tile.debt {
+            color: #facc15;
+        }
+
+        @media (max-width: 575.98px) {
+            .balance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .badge-status-amber {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        /* Slim Amber Lupa Clock-In Button Directly Below Clock-In */
+        .btn-lupa-amber-slim {
+            font-size: 0.77rem;
+            padding: 5px 12px;
+            background-color: rgba(245, 158, 11, 0.18);
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            color: #fcd34d;
+            font-weight: 600;
+            line-height: 1.35;
+            transition: all 0.16s ease;
+        }
+
+        .btn-lupa-amber-slim:hover {
+            background-color: rgba(245, 158, 11, 0.28);
+            border-color: rgba(251, 191, 36, 0.85);
+            color: #fef08a;
+        }
+
+        /* Soft Badges */
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.74rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.74rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.74rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.74rem; padding: 0.32rem 0.72rem; }
+
+        /* Agenda & Jadwal Kerja Resmi */
+        .agenda-item {
+            border: 1px solid var(--leap-border);
+            border-radius: 0.7rem;
+            padding: 0.65rem 0.8rem;
+            background-color: #ffffff;
+            transition: border-color 0.15s ease;
+        }
+
+        .agenda-item:hover {
+            border-color: #bfdbfe;
+        }
+
+        .agenda-date {
+            width: 46px;
+            height: 46px;
+            min-width: 46px;
+            border-radius: 0.65rem;
+            background-color: #eff6ff;
+            border: 1px solid #dbeafe;
+            color: #1d4ed8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .agenda-day {
+            font-size: 1.05rem;
+            font-weight: 800;
+        }
+
+        .agenda-month {
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-top: 3px;
+        }
+
+        /* Pengumuman Publik (Read-Only A-01) */
+        .notif-item {
+            border: 1px solid var(--leap-border);
+            border-radius: 0.75rem;
+            padding: 0.65rem 0.8rem;
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+
+        .notif-item .icon-box-soft {
+            width: 34px;
+            height: 34px;
+            min-width: 34px;
+            border-radius: 0.65rem;
+            font-size: 0.95rem;
+        }
+
+        .notif-item p {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            overflow: hidden;
+            line-height: 1.4 !important;
+            margin-top: 0.18rem;
+        }
+
+        .notif-item .flex-grow-1 > .fw-bold {
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 1;
+            overflow: hidden;
+        }
+
+        .notif-item:hover {
+            border-color: #bfdbfe;
+            background-color: #f8fafc;
+        }
+
+        .notif-item.unread {
+            background-color: #f8faff;
+            border-color: #dbeafe;
+        }
+
+        .notif-unread-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #ef4444;
+            flex-shrink: 0;
+            margin-top: 0.4rem;
+        }
+
+        .notif-item:not(.unread) .notif-unread-dot {
+            visibility: hidden;
+        }
+
+        /* Fill-in-the-Blank Interactive Sentence Box (Modul A-05) */
+        .fill-blank-box {
+            background: linear-gradient(180deg, #f8faff 0%, #eff6ff 100%);
+            border: 1.5px dashed #93c5fd;
+            border-radius: 0.85rem;
+            padding: 1.1rem 1.2rem;
+            line-height: 2.15;
+            font-size: 0.91rem;
+            color: #1e293b;
+        }
+
+        .inline-blank-input,
+        .inline-blank-select {
+            display: inline-block;
+            width: auto;
+            border: none;
+            border-bottom: 2px solid var(--leap-blue);
+            border-radius: 0.25rem 0.25rem 0 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--leap-blue);
+            font-weight: 700;
+            font-size: 0.89rem;
+            padding: 0.05rem 0.45rem;
+            margin: 0 0.2rem;
+        }
+
+        .inline-blank-reason {
+            min-width: 235px;
+            max-width: 100%;
+        }
+
+        @media (max-width: 576px) {
+            .inline-blank-reason {
+                width: 100%;
+                min-width: 100%;
+                margin-top: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TIER 1: TOP WHITE BRAND & USER PROFILE HEADER BAR                  -->
+    <!-- ===================================================================== -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+            <!-- Left: Logo Leap Surabaya -->
+            <a href="index.html" class="text-decoration-none d-flex align-items-center gap-2">
+                <span class="leap-brand-mark">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <div class="lh-1">
+                    <span class="brand-title fw-bold text-dark d-block" style="font-size: 1.05rem; letter-spacing: -0.2px;">Leap Surabaya</span>
+                    <small class="text-muted d-none d-sm-inline" style="font-size: 0.71rem;">English &amp; Digital Class &bull; HRIS</small>
+                </div>
+            </a>
+
+            <!-- Right: Notification Bell + Role Switcher Dropdown + User Profile -->
+            <div class="d-flex align-items-center gap-2 gap-sm-3">
+                <!-- Notification Bell (Notifikasi Personal Lintas Modul) -->
+                <div class="dropdown">
+                    <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu shadow border rounded-3 mt-2 py-0">
+                        <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-dark">Notifikasi Personal</span>
+                            <span class="badge rounded-pill badge-soft-primary">3 baru</span>
+                        </div>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2 border-bottom" href="#pengajuanSayaContainer">
+                            <i class="bi bi-check-circle-fill text-success mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Pengajuan Lembur Disetujui</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Lembur (+1j 40m) masuk ke Saldo Tabungan Jam Anda.</span>
+                            </span>
+                        </a>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2 border-bottom" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow text-primary mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Periode evaluasi KPI</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Self-assessment Semester 2 – 2026 sedang berlangsung.</span>
+                            </span>
+                        </a>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="sop.html">
+                            <i class="bi bi-journal-text text-info mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Dokumen terbaru</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Lihat pembaruan SOP dan dokumen perusahaan.</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Role Switcher Dropdown -->
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
+                        <i class="bi bi-person text-secondary"></i>
+                        <span>Karyawan</span>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
+                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
+                        <li>
+                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="index.html">
+                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
+                                <i class="bi bi-check2"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
+                                <i class="bi bi-shield-check text-primary"></i>
+                                <span>Kadiv HRD</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
+                                <i class="bi bi-person-plus text-success"></i>
+                                <span>Rekrutmen &amp; Onboarding</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Profile Avatar + Name & Role Dropdown ('CA' + 'Coba Akun / Karyawan ▾') -->
+                <div class="dropdown">
+                    <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar-soft">CA</span>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
+                        </div>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li class="px-3 py-2 border-bottom mb-1">
+                            <div class="fw-bold small text-dark">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2" href="profil.html">
+                                <i class="bi bi-person-circle text-primary me-2"></i>Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                            <a class="dropdown-item small py-2 text-danger fw-medium" href="#" onclick="handleUserLogout(); return false;">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TIER 2: ROYAL BLUE NAVIGATION BAR (MENU KARYAWAN DISETUJUI)        -->
+    <!-- ===================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+        <div class="container-xl px-3 px-md-4">
+            <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#leapBlueNavMenu" aria-controls="leapBlueNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="leapBlueNavMenu">
+                <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="absen.html">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perizinan.html">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Perizinan &amp; Lembur</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            <span>Penilaian KPI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pelatihan.html">
+                            <i class="bi bi-mortarboard"></i>
+                            <span>Employee Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sop.html">
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>SOP &amp; Dokumen</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN WORKSPACE CONTAINER                                           -->
+    <!-- ===================================================================== -->
+    <main class="container-xl px-3 px-md-4 py-4">
+
+        <!-- HERO PORTAL BANNER (A-01, A-04, A-05, B-09) -->
+        <section class="hero-portal-banner p-3 p-lg-4 mb-4" aria-label="Status absensi hari ini">
+            <div class="row align-items-center g-3 g-lg-4">
+                <div class="col-lg-7">
+                    <span class="badge rounded-pill bg-white bg-opacity-10 text-info border border-info border-opacity-25 px-2.5 py-1 mb-2" style="font-size: 0.72rem;">
+                        <span id="dashboardDateLabel">Jumat, 13 November 2026</span> &bull; LEAP-MIM-2026-042
+                    </span>
+                    <h1 class="h4 fw-bold text-white mb-1">Selamat datang kembali, Coba Akun</h1>
+                    <p class="text-white-50 small mb-3">
+                        Divisi Akademik &amp; Kelas Digital (MIM)
+                    </p>
+
+                    <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+                        <div class="d-flex align-items-baseline gap-1.5">
+                            <span id="dashboardClockTime" class="fs-2 fw-bold text-white lh-1">15:00</span>
+                            <span class="text-white-50 small">WIB</span>
+                        </div>
+                        <span id="dashboardAttendanceStatus" class="badge rounded-pill badge-status-amber px-2.5 py-1 d-inline-flex align-items-center gap-1.5" role="status" aria-live="polite">
+                            <span id="dashboardAttendanceStatusDot" class="hero-status-dot bg-warning"></span>
+                            <span id="dashboardAttendanceStatusText">Belum Clock-In</span>
+                        </span>
+                        <span class="text-white-50" style="font-size: 0.74rem;">
+                            <i class="bi bi-geo-alt-fill text-info me-1"></i>Surabaya &bull; GPS &amp; IP tercatat otomatis
+                        </span>
+                    </div>
+
+                    <div class="d-flex flex-column align-items-start gap-2">
+                        <button id="dashboardClockAction" type="button" class="btn btn-leap-primary btn-sm px-3.5 py-2 fw-semibold rounded-3 d-inline-flex align-items-center gap-2 shadow-sm" onclick="handleDashboardClockAction()">
+                            <i id="dashboardClockActionIcon" class="bi bi-box-arrow-in-right"></i>
+                            <span id="dashboardClockActionLabel">Clock In Sekarang</span>
+                        </button>
+                        <button type="button" class="btn btn-lupa-amber-slim rounded-pill d-inline-flex align-items-center gap-1.5" onclick="openLupaAbsenModal()">
+                            <i class="bi bi-exclamation-circle"></i>
+                            <span>Lupa Absen</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Hero Panel: 2 Kotak Akumulasi Saldo Jam 2026 -->
+                <div class="col-lg-5">
+                    <div class="hero-glass-panel">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <div class="text-white-50 fw-bold" style="font-size: 0.72rem; letter-spacing: 0.3px;">AKUMULASI SALDO JAM 2026</div>
+                        </div>
+
+                        <div class="balance-grid mb-2.5">
+                            <div class="balance-tile surplus">
+                                <div class="small text-white-50 mb-1" style="font-size: 0.68rem;">Saldo Tabungan Jam</div>
+                                <div class="fs-5 fw-bold lh-1">+8 jam 30 mnt</div>
+                                <div class="text-white-50 mt-1" style="font-size: 0.66rem;">Surplus lembur</div>
+                            </div>
+                            <div class="balance-tile debt">
+                                <div class="small text-white-50 mb-1" style="font-size: 0.68rem;">Saldo Hutang Jam</div>
+                                <div class="fs-5 fw-bold lh-1">-0 jam 15 mnt</div>
+                                <div class="text-white-50 mt-1" style="font-size: 0.66rem;">Kekurangan jam kerja</div>
+                            </div>
+                        </div>
+
+                        <p class="text-white-50 mb-2.5" style="font-size: 0.76rem;">
+                            Wajib <span class="text-danger fw-semibold">diselesaikan sebelum 31 Desember 2026</span>
+                        </p>
+                        <div class="d-flex flex-wrap gap-2 pt-2 border-top" style="border-color: rgba(255,255,255,0.14) !important;">
+                            <a href="perizinan.html" class="btn btn-light btn-sm rounded-3 fw-semibold text-dark px-2.5 text-decoration-none" style="font-size: 0.76rem;">
+                                Ajukan Izin
+                            </a>
+                            <a href="perizinan.html" class="btn btn-outline-info btn-sm rounded-3 fw-semibold px-2.5 text-decoration-none" style="font-size: 0.76rem;">
+                                + Ajukan Lembur
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION A: RINGKASAN ABSENSI BULAN INI (3 KARTU — TANPA DUPLIKAT) -->
+        <!-- ================================================================= -->
+        <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 mb-4" aria-label="Ringkasan kehadiran">
+            <div class="col">
+                <div class="portal-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-semibold mb-1">Kehadiran Bulan Ini</div>
+                        <div id="attendanceDays" class="fs-4 fw-bold text-dark mb-0">12 Hari</div>
+                        <div id="attendanceRateSummary" class="text-success" style="font-size: 0.74rem; font-weight: 600;">11 Hari Tepat Waktu</div>
+                    </div>
+                    <span class="icon-box-soft bg-primary-subtle text-primary">
+                        <i class="bi bi-calendar2-check"></i>
+                    </span>
+                </div>
+            </div>
+
+            <div class="col">
+                <div class="portal-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-semibold mb-1">Total Izin Bulan Ini</div>
+                        <div class="fs-4 fw-bold text-dark mb-0">2 Hari</div>
+                        <div class="text-warning" style="font-size: 0.74rem; font-weight: 600;">November 2026</div>
+                    </div>
+                    <span class="icon-box-soft bg-warning-subtle text-warning-emphasis">
+                        <i class="bi bi-calendar2-minus"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Ringkasan Penilaian KPI -->
+            <div class="col">
+                <div class="portal-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-muted small fw-semibold mb-1">Penilaian KPI</div>
+                        <div class="fs-4 fw-bold text-dark mb-0">Belum Diisi</div>
+                        <div class="text-muted" style="font-size: 0.74rem; font-weight: 600;">Semester 2 &ndash; 2026</div>
+                    </div>
+                    <span class="icon-box-soft bg-primary-subtle text-primary">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION B: PERLU TINDAKAN (KIRI) & STATUS PENGAJUAN (KANAN)       -->
+        <!-- ================================================================= -->
+        <section class="row g-3 mb-3 align-items-stretch">
+            <!-- Kiri: Perlu Tindakan & Konfirmasi -->
+            <div class="col-lg-6">
+                <div class="portal-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                                <i class="bi bi-exclamation-diamond-fill text-warning"></i>Perlu Tindakan &amp; Konfirmasi
+                            </h2>
+                            <p class="text-muted small mb-0">Tugas &amp; konfirmasi yang dipicu langsung dari sistem</p>
+                        </div>
+                        <span class="badge rounded-pill badge-soft-warning text-nowrap">3 Perlu Aksi</span>
+                    </div>
+
+                    <!-- SP-1 Alert Banner (Modul A-09) -->
+                    <div id="spBannerBox" class="p-3 rounded-3 mb-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2" style="background-color: #fffbeb; border: 1px solid #fde68a;">
+                        <div class="d-flex align-items-start gap-2.5">
+                            <i id="spBannerIcon" class="bi bi-exclamation-triangle-fill text-warning fs-5"></i>
+                            <div>
+                                <div id="spBannerTitle" class="fw-bold small text-dark">Surat Peringatan (SP-1) menunggu konfirmasi</div>
+                                <div id="spBannerSub" class="text-muted" style="font-size: 0.75rem;">Tinjau detail atau ajukan sanggahan tertulis (Modul A-09).</div>
+                            </div>
+                        </div>
+                        <button type="button" id="spBannerBtn" class="btn btn-leap-primary btn-sm px-3 py-2 rounded-3 fw-semibold text-nowrap" data-bs-toggle="modal" data-bs-target="#modalSP1">
+                            Lihat detail
+                        </button>
+                    </div>
+
+                    <!-- Daftar Tugas -->
+                    <div class="d-flex flex-column small mt-auto">
+                        <div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+                            <div class="d-flex align-items-center gap-2">
+                                <input class="form-check-input mt-0 flex-shrink-0" type="checkbox" id="chkTask1" onchange="toggleTaskDone(this, 'lblTask1', 'Self-Assessment KPI ditandai selesai.', 'Self-Assessment KPI dibuka kembali.')">
+                                <label class="form-check-label fw-semibold text-dark" for="chkTask1" id="lblTask1">
+                                    Isi Self-Assessment KPI Semester 2 (Modul A-08)
+                                </label>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-danger text-nowrap">Wajib</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center gap-2 py-2 border-bottom">
+                            <div class="d-flex align-items-center gap-2">
+                                <input class="form-check-input mt-0 flex-shrink-0" type="checkbox" id="chkTask2" onchange="toggleTaskDone(this, 'lblTask2', 'Tugas PIC ditandai selesai.', 'Tugas PIC dibuka kembali.')">
+                                <label class="form-check-label fw-semibold text-dark" for="chkTask2" id="lblTask2">
+                                    Tugas PIC: Input Feedback Timesheet Training (A-13)
+                                </label>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-primary text-nowrap">Tenggat 16 Nov</span>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center gap-2 pt-2">
+                            <div class="d-flex align-items-center gap-2">
+                                <input class="form-check-input mt-0 flex-shrink-0" type="checkbox" id="chkTask3" onchange="toggleTaskDone(this, 'lblTask3', 'Materi pengimbasan ditandai selesai.', 'Materi pengimbasan dibuka kembali.')">
+                                <label class="form-check-label fw-semibold text-dark" for="chkTask3" id="lblTask3">
+                                    Unggah Materi Pengimbasan Pelatihan Internal (A-10)
+                                </label>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-success text-nowrap">Opsional</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanan: Status Pengajuan -->
+            <div class="col-lg-6">
+                <div class="portal-card p-4 h-100 d-flex flex-column">
+                    <div class="mb-3">
+                        <h2 class="h6 fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                            <i class="bi bi-hourglass-split text-primary"></i>Status Pengajuan
+                        </h2>
+                        <p class="text-muted small mb-0">Pantau progres pengajuan Anda</p>
+                    </div>
+
+                    <div class="list-group list-group-flush flex-grow-1" id="pengajuanSayaContainer">
+                        <div class="list-group-item px-0 py-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 border-light">
+                            <div>
+                                <div class="fw-semibold small text-dark">Employee Development: Sertifikasi TESOL (A-10)</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">Skema Bersubsidi &bull; Disetujui Kadiv Akademik (D-07)</div>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-primary text-nowrap">Menunggu Kadiv HRD</span>
+                        </div>
+
+                        <div class="list-group-item px-0 py-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 border-light">
+                            <div>
+                                <div class="fw-semibold small text-dark">Keterangan Terlambat / Lupa Clock-In (A-05)</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">10 Nov 2026 &bull; Jam masuk asli: 08:15 WIB</div>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-warning text-nowrap">Menunggu HRD</span>
+                        </div>
+
+                        <div class="list-group-item px-0 py-3 d-flex justify-content-between align-items-center gap-2 border-light">
+                            <div>
+                                <div class="fw-semibold small text-dark">Pengajuan Lembur (+1j 40m) (A-07)</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">11 Nov 2026 &bull; Masuk Tabungan Jam (B-09)</div>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-success text-nowrap">Disetujui</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION C: AGENDA (KIRI) & PENGUMUMAN PUBLIK (KANAN) — SEJAJAR    -->
+        <!-- ================================================================= -->
+        <section class="row g-3 mb-3 align-items-stretch">
+            <!-- Kiri: Agenda & Jadwal Kerja Resmi -->
+            <div class="col-lg-6">
+                <div class="portal-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                                <i class="bi bi-calendar2-week text-primary"></i>Agenda Mendatang
+                            </h2>
+                            <p class="text-muted small mb-0">Daftar kegiatan mendatang di kalender kerja</p>
+                        </div>
+                        <span class="badge rounded-pill badge-soft-primary text-nowrap">Kalender Kerja</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2.5 flex-grow-1 justify-content-between">
+                        <div class="agenda-item d-flex align-items-center gap-3">
+                            <div class="agenda-date">
+                                <span class="agenda-day">14</span>
+                                <span class="agenda-month">NOV</span>
+                            </div>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-bold small text-dark">Kelas General English (Level Elementary &ndash; B1)</div>
+                                <div class="text-muted" style="font-size: 0.74rem;"><i class="bi bi-clock me-1"></i>09.00 &ndash; 11.00 WIB &bull; Ruang Kelas Digital 1 (MIM)</div>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-primary text-nowrap">Kelas Rutin</span>
+                        </div>
+
+                        <div class="agenda-item d-flex align-items-center gap-3">
+                            <div class="agenda-date">
+                                <span class="agenda-day">16</span>
+                                <span class="agenda-month">NOV</span>
+                            </div>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-bold small text-dark">Training Metodologi Kelas Digital &amp; Hybrid</div>
+                                <div class="text-muted" style="font-size: 0.74rem;"><i class="bi bi-clock me-1"></i>13.00 &ndash; 15.00 WIB &bull; Aula Leap Surabaya</div>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-warning text-nowrap">Wajib Tim</span>
+                        </div>
+
+                        <div class="agenda-item d-flex align-items-center gap-3">
+                            <div class="agenda-date">
+                                <span class="agenda-day">20</span>
+                                <span class="agenda-month">NOV</span>
+                            </div>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-bold small text-dark">Evaluasi Bulanan Lintas Divisi (MIM &amp; MUM)</div>
+                                <div class="text-muted" style="font-size: 0.74rem;"><i class="bi bi-people me-1"></i>15.00 &ndash; 16.30 WIB &bull; Koordinasi KPI Q4</div>
+                            </div>
+                            <span class="badge rounded-pill badge-soft-success text-nowrap">Agenda Resmi</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kanan: Pengumuman Publik (Murni Pengumuman Umum A-01 • Read-Only) -->
+            <div class="col-lg-6">
+                <div class="portal-card p-4 h-100 d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold text-dark mb-1 d-flex align-items-center gap-2">
+                                <i class="bi bi-megaphone text-primary"></i>Pengumuman
+                            </h2>
+                            <p class="text-muted small mb-0">Informasi resmi terbaru untuk seluruh karyawan</p>
+                        </div>
+                        <span id="notifUnreadBadge" class="badge rounded-pill badge-soft-primary text-nowrap">3 Baru</span>
+                    </div>
+
+                    <div class="d-flex flex-column gap-2.5 flex-grow-1 justify-content-between" id="notifList">
+                        <!-- Pengumuman 1 -->
+                        <div class="notif-item unread d-flex align-items-start gap-3"
+                            onclick="openAnnouncementItem(this, 'Batas Akhir Penyelesaian Tabungan & Hutang Jam Kerja', 'Penting • 12 Nov 2026', '1. Saldo Tabungan Jam Kerja berlaku dalam kurun waktu 1 tahun kalender (Januari – Desember 2026) dan akan hangus otomatis setelah 31 Desember 2026.\n2. Karyawan yang memiliki saldo Hutang Jam Kerja wajib melunasi kekurangan jam kerja sebelum 31 Desember 2026.\n3. Jadwal cuti bersama diatur secara terpusat oleh lembaga sesuai kalender resmi HRD.')">
+                            <span class="icon-box-soft bg-warning-subtle text-warning-emphasis"><i class="bi bi-megaphone"></i></span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="badge rounded-pill badge-soft-warning">Penting</span>
+                                    <span class="text-muted text-nowrap" style="font-size: 0.72rem;">12 Nov 2026</span>
+                                </div>
+                                <div class="fw-bold small text-dark mt-1">Batas Akhir Penyelesaian Tabungan &amp; Hutang Jam Kerja</div>
+                                <p class="text-secondary mb-0" style="font-size: 0.76rem;">
+                                    Seluruh saldo tabungan jam maupun hutang jam kerja tahun 2026 wajib diselesaikan sebelum 31 Desember 2026.
+                                </p>
+                            </div>
+                            <span class="notif-unread-dot"></span>
+                        </div>
+
+                        <!-- Pengumuman 2 -->
+                        <div class="notif-item unread d-flex align-items-start gap-3"
+                            onclick="openAnnouncementItem(this, 'Penetapan Jadwal Libur Nasional & Cuti Bersama Akhir Tahun 2026', 'Kalender Kerja • 08 Nov 2026', 'Diberitahukan kepada seluruh karyawan Leap Surabaya bahwa jadwal libur Hari Raya Natal (25 Desember 2026) serta cuti bersama akhir tahun telah disinkronkan ke dalam sistem absensi dan perizinan terpusat.')">
+                            <span class="icon-box-soft bg-primary-subtle text-primary"><i class="bi bi-calendar-event"></i></span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="badge rounded-pill badge-soft-primary">Kalender Kerja</span>
+                                    <span class="text-muted text-nowrap" style="font-size: 0.72rem;">08 Nov 2026</span>
+                                </div>
+                                <div class="fw-bold small text-dark mt-1">Jadwal Libur Nasional &amp; Cuti Bersama Akhir Tahun 2026</div>
+                                <p class="text-secondary mb-0" style="font-size: 0.76rem;">
+                                    Pembaruan tanggal libur nasional Desember 2026 telah disinkronkan ke sistem presensi dan perizinan karyawan.
+                                </p>
+                            </div>
+                            <span class="notif-unread-dot"></span>
+                        </div>
+
+                        <!-- Pengumuman 3 -->
+                        <div class="notif-item unread d-flex align-items-start gap-3"
+                            onclick="openAnnouncementItem(this, 'Pembukaan Periode Self-Assessment KPI Semester 2 – 2026', 'Evaluasi Kinerja • 02 Nov 2026', 'Seluruh karyawan diharapkan melengkapi form Self-Assessment KPI Semester 2 melalui menu Penilaian KPI paling lambat tanggal 25 November 2026 sebelum sesi evaluasi bersama Kepala Divisi masing-masing.')">
+                            <span class="icon-box-soft bg-success-subtle text-success"><i class="bi bi-clipboard2-check"></i></span>
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="d-flex justify-content-between align-items-center gap-2">
+                                    <span class="badge rounded-pill badge-soft-success">Evaluasi Kinerja</span>
+                                    <span class="text-muted text-nowrap" style="font-size: 0.72rem;">02 Nov 2026</span>
+                                </div>
+                                <div class="fw-bold small text-dark mt-1">Pembukaan Periode Self-Assessment KPI Semester 2 – 2026</div>
+                                <p class="text-secondary mb-0" style="font-size: 0.76rem;">
+                                    Pengisian self-assessment KPI Semester 2 dibuka hingga 25 November 2026 melalui menu Penilaian KPI.
+                                </p>
+                            </div>
+                            <span class="notif-unread-dot"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION D: SOP & PANDUAN KERJA                                    -->
+        <!-- ================================================================= -->
+        <section class="row g-3" id="sectionSopPanduan">
+            <div class="col-12">
+                <div class="portal-card p-4">
+                    <div class="mb-2">
+                        <h2 class="h6 fw-bold text-dark mb-0"><i class="bi bi-journal-bookmark text-primary me-2"></i>SOP &amp; Panduan Kerja</h2>
+                    </div>
+
+                    <div class="d-flex flex-column small" id="sopQuickList">
+                        <a href="sop.html" class="d-flex align-items-center justify-content-between gap-3 py-3 border-bottom text-decoration-none">
+                            <span class="d-flex align-items-start gap-3 min-w-0">
+                                <i class="bi bi-file-earmark-text text-danger fs-5 flex-shrink-0"></i>
+                                <span class="min-w-0">
+                                    <span class="d-block fw-bold text-dark">SOP Absensi, Kehadiran &amp; Keterlambatan Karyawan</span>
+                                    <span class="d-block text-muted mt-1" style="font-size: 0.73rem;">DOC-001 &bull; HR &amp; GA</span>
+                                </span>
+                            </span>
+                            <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold text-nowrap">Baca &rarr;</span>
+                        </a>
+                        <a href="sop.html" class="d-flex align-items-center justify-content-between gap-3 py-3 border-bottom text-decoration-none">
+                            <span class="d-flex align-items-start gap-3 min-w-0">
+                                <i class="bi bi-file-earmark-text text-danger fs-5 flex-shrink-0"></i>
+                                <span class="min-w-0">
+                                    <span class="d-block fw-bold text-dark">SOP Pengajuan Cuti, Izin Sakit &amp; Lembur</span>
+                                    <span class="d-block text-muted mt-1" style="font-size: 0.73rem;">DOC-003 &bull; HR &amp; GA</span>
+                                </span>
+                            </span>
+                            <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold text-nowrap">Baca &rarr;</span>
+                        </a>
+                        <a href="sop.html" class="d-flex align-items-center justify-content-between gap-3 py-3 border-bottom text-decoration-none">
+                            <span class="d-flex align-items-start gap-3 min-w-0">
+                                <i class="bi bi-file-earmark-text text-danger fs-5 flex-shrink-0"></i>
+                                <span class="min-w-0">
+                                    <span class="d-block fw-bold text-dark">SOP Penyelenggaraan Kelas Hybrid &amp; Modul Digital</span>
+                                    <span class="d-block text-muted mt-1" style="font-size: 0.73rem;">DOC-007 &bull; Akademik &amp; Digital (MIM)</span>
+                                </span>
+                            </span>
+                            <span class="badge rounded-pill bg-primary-subtle text-primary fw-semibold text-nowrap">Baca &rarr;</span>
+                        </a>
+                        <div class="d-flex justify-content-end pt-3">
+                            <a href="sop.html" class="text-primary small fw-semibold text-decoration-none">Lihat Semua Dokumen <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE MODALS                                                 -->
+    <!-- ===================================================================== -->
+
+    <!-- MODAL 1: Form Lupa Absen & Keterlambatan (Modul A-05 Fill-in-the-Blank) -->
+    <div class="modal fade" id="modalLupaAbsenA05" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <h5 class="modal-title fw-bold fs-6 mb-0">Form Lupa Absen</h5>
+                        <span class="badge rounded-pill badge-soft-primary">Fill in the Blank</span>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form onsubmit="submitLupaAbsenA05(event)">
+                    <div class="modal-body p-4">
+                        <div class="fill-blank-box mb-3">
+                            <span>"Saya</span>
+                            <select id="fbJenisKeterangan" class="inline-blank-select" onchange="handleJenisKeteranganChange()">
+                                <option value="Lupa Clock-In Pagi" selected>Lupa Clock-In Pagi</option>
+                                <option value="Lupa Clock-Out Sore">Lupa Clock-Out Sore</option>
+                            </select>
+                            <span>pada tanggal <strong id="fbDateLabel">Jumat, 13 Nov 2026</strong> pukul</span>
+                            <input type="time" id="fbJamManual" class="inline-blank-input" value="07:55" required>
+                            <span>WIB dikarenakan</span>
+                            <input type="text" id="fbAlasanLupa" class="inline-blank-input inline-blank-reason" placeholder="Langsung briefing pagi sehingga lupa membuka portal" required>
+                            <span>."</span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light border small">
+                            <div class="fw-bold text-dark mb-1">
+                                <i class="bi bi-shield-lock text-primary me-1"></i>Jejak Audit Retrospektif Otomatis
+                            </div>
+                            <p class="text-secondary mb-0" style="font-size: 0.77rem;">
+                                Sistem mencatat waktu pengajuan aktual (<strong id="auditInlineTime">15:00 WIB</strong>), koordinat GPS Surabaya, dan alamat IP perangkat secara otomatis. Apabila disetujui Staf HRD, status menjadi <strong>'Tidak Terlambat'</strong> tanpa menghapus rekaman jam asli.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light px-4 py-2.5">
+                        <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-leap-primary btn-sm px-4 fw-semibold">Kirim Keterangan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Surat Peringatan SP-1 (Modul A-09) -->
+    <div class="modal fade" id="modalSP1" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header bg-warning-subtle border-bottom-0 px-4 py-3">
+                    <h5 class="modal-title fw-bold fs-6 mb-0 text-dark">Detail Surat Peringatan SP-1 (Modul A-09)</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form onsubmit="submitSpDecision(event)">
+                    <div class="modal-body p-4 small">
+                        <div class="p-3 bg-light rounded-3 border mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span class="text-muted">Nomor Dokumen:</span>
+                                <span class="fw-bold text-dark">SP-1/HRD-LEAP/XI/2026</span>
+                            </div>
+                            <div class="d-flex justify-content-between">
+                                <span class="text-muted">Masa Berlaku:</span>
+                                <span class="fw-semibold text-dark">6 Bulan (s/d Mei 2027)</span>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Keputusan Karyawan</label>
+                            <div class="form-check mb-1">
+                                <input class="form-check-input" type="radio" name="spDecisionRadio" id="spRadioTerima" value="Terima SP" checked onchange="toggleSpSanggahanBox(false)">
+                                <label class="form-check-label fw-semibold text-success" for="spRadioTerima">Terima SP</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="spDecisionRadio" id="spRadioTolak" value="Tolak & Ajukan Sanggahan" onchange="toggleSpSanggahanBox(true)">
+                                <label class="form-check-label fw-semibold text-danger" for="spRadioTolak">Tolak &amp; Ajukan Sanggahan</label>
+                            </div>
+                        </div>
+                        <div id="spSanggahanWrapper" class="d-none">
+                            <label class="form-label fw-semibold text-danger" for="spDecisionReason">Alasan Sanggahan <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="spDecisionReason" rows="3" placeholder="Tuliskan penjelasan sanggahan SP-1 Anda..."></textarea>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light px-4 py-2">
+                        <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Tutup</button>
+                        <button type="submit" class="btn btn-leap-primary btn-sm px-4 fw-semibold">Simpan Keputusan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Detail Pengumuman Reader -->
+    <div class="modal fade" id="modalAnnouncementReader" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-1" id="annModalTitle">Judul Pengumuman</h5>
+                        <span class="badge rounded-pill badge-soft-primary" id="annModalBadge">Pengumuman Publik</span>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div id="annModalBody" class="text-secondary" style="white-space: pre-line; line-height: 1.65;"></div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-leap-primary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOOTSTRAP TOAST NOTIFICATION                                          -->
+    <!-- ===================================================================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="leapToast" class="toast align-items-center border-0 rounded-4 shadow-lg text-bg-dark" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex px-2 py-1">
+                <div class="toast-body small fw-medium d-flex align-items-center gap-2" id="leapToastBody">
+                    <i class="bi bi-info-circle-fill text-info"></i>
+                    <span>Notifikasi portal</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* ===================================================================== */
+        /* 1. BOOTSTRAP TOAST HELPER                                             */
+        /* ===================================================================== */
+        const leapToastEl = document.getElementById('leapToast');
+        const leapToastBody = document.getElementById('leapToastBody');
+        const leapToast = new bootstrap.Toast(leapToastEl, { delay: 3600 });
+
+        function triggerToast(msg, variant = 'dark') {
+            try {
+                leapToastEl.className = `toast align-items-center border-0 rounded-4 shadow-lg text-bg-${variant}`;
+                const iconMap = {
+                    success: 'bi-check-circle-fill',
+                    warning: 'bi-exclamation-triangle-fill',
+                    primary: 'bi-info-circle-fill',
+                    danger: 'bi-exclamation-octagon-fill',
+                    dark: 'bi-info-circle-fill'
+                };
+                leapToastBody.innerHTML = `<i class="bi ${iconMap[variant] || 'bi-info-circle-fill'}"></i><span>${msg}</span>`;
+                leapToast.show();
+            } catch (e) {
+                console.error('Toast error:', e);
+            }
+        }
+
+        function updateAttendancePunctuality() {
+            const onTimeDays = 11;
+            const lateDays = 1;
+            const attendanceDays = onTimeDays + lateDays;
+
+            document.getElementById('attendanceDays').textContent = `${attendanceDays} Hari`;
+            document.getElementById('attendanceRateSummary').textContent = `${onTimeDays} Hari Tepat Waktu`;
+        }
+
+        updateAttendancePunctuality();
+
+        let dashboardAttendanceState = {
+            clockIn: null,
+            clockOut: null
+        };
+
+        function getJakartaDateTime() {
+            const now = new Date();
+            return {
+                now: now,
+                date: new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    weekday: 'long',
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(now),
+                time: new Intl.DateTimeFormat('id-ID', {
+                    timeZone: 'Asia/Jakarta',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hourCycle: 'h23'
+                }).format(now)
+            };
+        }
+
+        function updateDashboardAttendanceStatus() {
+            const badge = document.getElementById('dashboardAttendanceStatus');
+            const dot = document.getElementById('dashboardAttendanceStatusDot');
+            const statusText = document.getElementById('dashboardAttendanceStatusText');
+            const actionButton = document.getElementById('dashboardClockAction');
+            const actionIcon = document.getElementById('dashboardClockActionIcon');
+            const actionLabel = document.getElementById('dashboardClockActionLabel');
+
+            badge.classList.remove('badge-status-amber', 'badge-soft-success', 'badge-soft-primary');
+            dot.classList.remove('bg-warning', 'bg-success', 'bg-primary');
+
+            if (dashboardAttendanceState.clockOut) {
+                badge.classList.add('badge-soft-primary');
+                dot.classList.add('bg-primary');
+                statusText.textContent = `Sudah Clock-Out ${dashboardAttendanceState.clockOut} WIB`;
+                actionButton.disabled = true;
+                actionLabel.textContent = 'Absensi Hari Ini Selesai';
+                actionIcon.className = 'bi bi-check2-circle';
+                return;
+            }
+
+            if (dashboardAttendanceState.clockIn) {
+                badge.classList.add('badge-soft-success');
+                dot.classList.add('bg-success');
+                statusText.textContent = `Sudah Clock-In ${dashboardAttendanceState.clockIn} WIB`;
+                actionButton.disabled = false;
+                actionLabel.textContent = 'Clock Out Sekarang';
+                actionIcon.className = 'bi bi-box-arrow-right';
+                return;
+            }
+
+            badge.classList.add('badge-status-amber');
+            dot.classList.add('bg-warning');
+            statusText.textContent = 'Belum Clock-In';
+            actionButton.disabled = false;
+            actionLabel.textContent = 'Clock In Sekarang';
+            actionIcon.className = 'bi bi-box-arrow-in-right';
+        }
+
+        function handleDashboardClockAction() {
+            const currentDateTime = getJakartaDateTime();
+            document.getElementById('dashboardClockTime').textContent = currentDateTime.time;
+
+            if (!dashboardAttendanceState.clockIn) {
+                dashboardAttendanceState.clockIn = currentDateTime.time;
+                updateDashboardAttendanceStatus();
+                triggerToast(`Clock-In berhasil pukul ${currentDateTime.time} WIB.`, 'success');
+                return;
+            }
+
+            if (!dashboardAttendanceState.clockOut) {
+                dashboardAttendanceState.clockOut = currentDateTime.time;
+                updateDashboardAttendanceStatus();
+                triggerToast(`Clock-Out berhasil pukul ${currentDateTime.time} WIB.`, 'success');
+            }
+        }
+
+        function updateDashboardDateTime() {
+            const currentDateTime = getJakartaDateTime();
+            document.getElementById('dashboardDateLabel').textContent = currentDateTime.date;
+            document.getElementById('dashboardClockTime').textContent = currentDateTime.time;
+        }
+
+        updateDashboardDateTime();
+        updateDashboardAttendanceStatus();
+
+        /* ===================================================================== */
+        /* 2. CLOCK-IN / LUPA ABSEN (MODUL A-05) & TUGAS                         */
+        /* ===================================================================== */
+        function escapeHtml(value) {
+            return String(value)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function handleJenisKeteranganChange() {
+            const jenis = document.getElementById('fbJenisKeterangan').value;
+            const jamInput = document.getElementById('fbJamManual');
+            const alasanInput = document.getElementById('fbAlasanLupa');
+
+            if (jenis === 'Lupa Clock-Out Sore') {
+                jamInput.value = '17:00';
+                alasanInput.placeholder = 'Langsung menutup kelas sore sehingga lupa clock-out';
+            } else {
+                jamInput.value = '07:55';
+                alasanInput.placeholder = 'Langsung briefing pagi sehingga lupa membuka portal';
+            }
+        }
+
+        function openLupaAbsenModal() {
+            const currentDateTime = getJakartaDateTime();
+            const dateLabel = document.getElementById('fbDateLabel');
+            const auditInlineTime = document.getElementById('auditInlineTime');
+            const alasanInput = document.getElementById('fbAlasanLupa');
+
+            if (dateLabel) dateLabel.textContent = currentDateTime.date;
+            if (auditInlineTime) auditInlineTime.textContent = `${currentDateTime.time} WIB`;
+            if (alasanInput) alasanInput.value = '';
+            handleJenisKeteranganChange();
+
+            const modalEl = document.getElementById('modalLupaAbsenA05');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        function submitLupaAbsenA05(event) {
+            event.preventDefault();
+            try {
+                const jenis = document.getElementById('fbJenisKeterangan').value;
+                const jamManual = document.getElementById('fbJamManual').value;
+                const alasan = document.getElementById('fbAlasanLupa').value.trim();
+                if (!alasan) return;
+
+                const currentDateTime = getJakartaDateTime();
+                const container = document.getElementById('pengajuanSayaContainer');
+                const submitTimeText = `${currentDateTime.time} WIB`;
+
+                const itemEl = document.createElement('div');
+                itemEl.className = 'list-group-item px-0 py-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 border-light';
+                itemEl.innerHTML = `
+                    <div>
+                        <div class="fw-semibold small text-dark">${escapeHtml(jenis)} (A-05)</div>
+                        <div class="text-muted" style="font-size: 0.74rem;">
+                            ${escapeHtml(currentDateTime.date)} &bull; Jam diklaim: ${escapeHtml(jamManual)} WIB &bull; Pengajuan: ${escapeHtml(submitTimeText)}
+                        </div>
+                        <div class="text-secondary mt-0.5" style="font-size: 0.73rem;">"${escapeHtml(alasan)}"</div>
+                    </div>
+                    <span class="badge rounded-pill badge-soft-warning text-nowrap">Menunggu HRD</span>
+                `;
+
+                container.prepend(itemEl);
+
+                const modalInst = bootstrap.Modal.getInstance(document.getElementById('modalLupaAbsenA05'));
+                if (modalInst) modalInst.hide();
+
+                triggerToast(`Pengajuan "${jenis}" berhasil dikirim ke Staf HRD.`, 'success');
+            } catch (e) {
+                console.error('Submit A-05 error:', e);
+            }
+        }
+
+        function toggleTaskDone(checkbox, labelId, doneMsg, reopenMsg) {
+            const label = document.getElementById(labelId);
+            if (!label) return;
+            label.classList.toggle('text-decoration-line-through', checkbox.checked);
+            label.classList.toggle('text-muted', checkbox.checked);
+            triggerToast(checkbox.checked ? doneMsg : reopenMsg, 'primary');
+        }
+
+        function toggleSpSanggahanBox(show) {
+            const wrapper = document.getElementById('spSanggahanWrapper');
+            const reason = document.getElementById('spDecisionReason');
+            if (!wrapper || !reason) return;
+            wrapper.classList.toggle('d-none', !show);
+            reason.required = show;
+            if (!show) reason.value = '';
+        }
+
+        function submitSpDecision(event) {
+            event.preventDefault();
+            const selected = document.querySelector('input[name="spDecisionRadio"]:checked');
+            const reason = document.getElementById('spDecisionReason').value.trim();
+            if (!selected) return;
+
+            if (selected.value !== 'Terima SP' && !reason) {
+                triggerToast('Mohon isi alasan sanggahan terlebih dahulu.', 'warning');
+                return;
+            }
+
+            const box = document.getElementById('spBannerBox');
+            const icon = document.getElementById('spBannerIcon');
+            const title = document.getElementById('spBannerTitle');
+            const sub = document.getElementById('spBannerSub');
+            const btn = document.getElementById('spBannerBtn');
+
+            if (selected.value === 'Terima SP') {
+                box.style.backgroundColor = '#f0fdf4';
+                box.style.borderColor = '#bbf7d0';
+                icon.className = 'bi bi-check-circle-fill text-success fs-5';
+                title.textContent = 'Surat Peringatan (SP-1) telah dikonfirmasi';
+                sub.textContent = 'Keputusan "Terima SP" tercatat pada sistem HRD.';
+                btn.textContent = 'Dikonfirmasi';
+                btn.disabled = true;
+            } else {
+                box.style.backgroundColor = '#eff6ff';
+                box.style.borderColor = '#bfdbfe';
+                icon.className = 'bi bi-chat-square-text-fill text-primary fs-5';
+                title.textContent = 'Sanggahan SP-1 dikirim ke HRD';
+                sub.textContent = `Menunggu peninjauan HRD: "${reason}"`;
+                btn.textContent = 'Diproses HRD';
+                btn.disabled = true;
+            }
+
+            const modalInst = bootstrap.Modal.getInstance(document.getElementById('modalSP1'));
+            if (modalInst) modalInst.hide();
+            triggerToast('Keputusan SP-1 berhasil disimpan.', 'success');
+        }
+
+        function handleUserLogout() {
+            triggerToast('Sesi simulasi portal karyawan direset.', 'primary');
+        }
+
+        /* ===================================================================== */
+        /* 3. PENGUMUMAN PUBLIK (READ-ONLY A-01)                                 */
+        /* ===================================================================== */
+        function updateNotifBadge() {
+            const unread = document.querySelectorAll('#notifList .notif-item.unread').length;
+            const badge = document.getElementById('notifUnreadBadge');
+            if (!badge) return;
+            badge.textContent = unread > 0 ? `${unread} Baru` : 'Semua dibaca';
+            badge.className = `badge rounded-pill text-nowrap ${unread > 0 ? 'badge-soft-primary' : 'badge-soft-success'}`;
+        }
+
+        function openAnnouncementItem(item, title, badgeText, bodyText) {
+            if (item && item.classList.contains('unread')) {
+                item.classList.remove('unread');
+                updateNotifBadge();
+            }
+            document.getElementById('annModalTitle').textContent = title;
+            document.getElementById('annModalBadge').textContent = badgeText;
+            document.getElementById('annModalBody').textContent = bodyText;
+            bootstrap.Modal.getOrCreateInstance(document.getElementById('modalAnnouncementReader')).show();
+        }
+
+        updateNotifBadge();
+    </script>
+</body>
+</html>

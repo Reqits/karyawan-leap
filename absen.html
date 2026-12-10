@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Absensi &amp; Kehadiran — Leap Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* 1. DESIGN TOKENS & GLOBAL STYLES */
+        :root {
+            --leap-royal: #3958c8;
+            --leap-royal-dark: #2c46a8;
+            --leap-blue: #1d63ed;
+            --leap-blue-hover: #1752c7;
+            --leap-navy: #0f2557;
+            --leap-amber: #facc15;
+            --leap-green: #16a34a;
+            --leap-canvas: #f8fafc;
+            --leap-border: #e5e9f2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--leap-canvas);
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* 2. TIER 1: TOP WHITE HEADER */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eef2f6;
+            padding: 0.7rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-top-header .dropdown-menu { z-index: 1045; }
+
+        .leap-brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, #172554 0%, #1d63ed 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 3px 8px rgba(29, 99, 237, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.8rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.45rem;
+            background-color: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.16s ease;
+        }
+
+        .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .notification-menu {
+            width: 320px;
+            max-width: calc(100vw - 2rem);
+        }
+
+        .notification-item { white-space: normal; }
+
+        .user-avatar-soft {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* 3. TIER 2: ROYAL BLUE NAVBAR (#3958c8) */
+        .leap-blue-navbar {
+            background-color: var(--leap-royal);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .leap-blue-navbar a.nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        /* 4. CARDS, TABLE & BADGES */
+        .portal-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 0.9rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .mini-stat-tile {
+            border-radius: 0.65rem;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+        }
+
+        .mini-stat-tile.blue { background-color: #eff6ff; color: #1d4ed8; border: 1px solid #dbeafe; }
+        .mini-stat-tile.amber { background-color: #fffbeb; color: #b45309; border: 1px solid #fef3c7; }
+        .mini-stat-tile.green { background-color: #f0fdf4; color: #15803d; border: 1px solid #dcfce7; }
+
+        .table-leap thead th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.7rem 0.8rem;
+            white-space: nowrap;
+        }
+
+        .table-leap tbody td {
+            padding: 0.8rem 0.8rem;
+            font-size: 0.82rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .table-leap tbody tr:hover { background-color: #f8faff; }
+
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-purple  { background-color: #f3e8ff; color: #7e22ce; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+
+        .btn-leap-primary {
+            background-color: var(--leap-blue);
+            border-color: var(--leap-blue);
+            color: #ffffff;
+        }
+
+        .btn-leap-primary:hover {
+            background-color: var(--leap-blue-hover);
+            border-color: var(--leap-blue-hover);
+            color: #ffffff;
+        }
+
+        /* Fill-in-the-Blank (Modul A-05) */
+        .fill-blank-box {
+            background: linear-gradient(180deg, #f8faff 0%, #eff6ff 100%);
+            border: 1.5px dashed #93c5fd;
+            border-radius: 0.85rem;
+            padding: 1.1rem 1.2rem;
+            line-height: 2.15;
+            font-size: 0.91rem;
+            color: #1e293b;
+        }
+
+        .inline-blank-input,
+        .inline-blank-select {
+            display: inline-block;
+            width: auto;
+            border: none;
+            border-bottom: 2px solid var(--leap-blue);
+            border-radius: 0.25rem 0.25rem 0 0;
+            background-color: rgba(255, 255, 255, 0.95);
+            color: var(--leap-blue);
+            font-weight: 700;
+            font-size: 0.89rem;
+            padding: 0.05rem 0.45rem;
+            margin: 0 0.2rem;
+        }
+
+        .inline-blank-reason {
+            min-width: 245px;
+            max-width: 100%;
+        }
+
+        @media (max-width: 576px) {
+            .inline-blank-reason {
+                width: 100%;
+                min-width: 100%;
+                margin-top: 0.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. TIER 1: TOP WHITE BRAND & USER PROFILE HEADER BAR -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+            <a href="index.html" class="text-decoration-none d-flex align-items-center gap-2">
+                <span class="leap-brand-mark">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <div class="lh-1">
+                    <span class="brand-title fw-bold text-dark d-block" style="font-size: 1.05rem; letter-spacing: -0.2px;">Leap Surabaya</span>
+                    <small class="text-muted d-none d-sm-inline" style="font-size: 0.71rem;">English &amp; Digital Class &bull; HRIS</small>
+                </div>
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <!-- Notifikasi -->
+                <div class="dropdown">
+                    <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu shadow border rounded-3 mt-2 py-0">
+                        <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-dark">Notifikasi</span>
+                            <span class="badge rounded-pill badge-soft-primary">2 baru</span>
+                        </div>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow text-primary mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Periode evaluasi KPI</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Self-assessment Semester 2 – 2026 sedang berlangsung.</span>
+                            </span>
+                        </a>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="sop.html">
+                            <i class="bi bi-journal-text text-success mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Dokumen terbaru</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Lihat pembaruan SOP dan dokumen perusahaan.</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Role Switcher Dropdown -->
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
+                        <i class="bi bi-person text-secondary"></i>
+                        <span>Karyawan</span>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
+                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
+                        <li>
+                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="absen.html">
+                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
+                                <i class="bi bi-check2"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
+                                <i class="bi bi-shield-check text-primary"></i>
+                                <span>Kadiv HRD</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
+                                <i class="bi bi-person-plus text-success"></i>
+                                <span>Rekrutmen &amp; Onboarding</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Profile Dropdown -->
+                <div class="dropdown">
+                    <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar-soft">CA</span>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
+                        </div>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li class="px-3 py-2 border-bottom mb-1">
+                            <div class="fw-bold small text-dark">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2" href="profil.html">
+                                <i class="bi bi-person-circle text-primary me-2"></i>Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                            <a class="dropdown-item small py-2 text-danger fw-medium" href="index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. TIER 2: ROYAL BLUE NAVIGATION BAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+        <div class="container-xl px-3 px-md-4">
+            <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#leapBlueNavMenu" aria-controls="leapBlueNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="leapBlueNavMenu">
+                <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="absen.html">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perizinan.html">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Perizinan &amp; Lembur</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            <span>Penilaian KPI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pelatihan.html">
+                            <i class="bi bi-mortarboard"></i>
+                            <span>Employee Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sop.html">
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>SOP &amp; Dokumen</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN ABSENSI PAGE CONTAINER -->
+    <main class="container-xl px-3 px-md-4 py-4">
+
+        <!-- RIWAYAT KEHADIRAN (Modul A-06) -->
+        <section class="row g-4 align-items-start" id="attendanceHistory">
+
+            <div class="col-12">
+                <div class="portal-card p-3 p-lg-4">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold text-dark mb-0.5">Riwayat Kehadiran</h2>
+                            <p class="text-muted small mb-0">Rekaman kehadiran harian, keterangan, dan jejak audit verifikasi HRD</p>
+                        </div>
+
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <select id="filterMonth" class="form-select form-select-sm rounded-3 bg-light border" style="width: auto;" onchange="renderHistoryTable()" aria-label="Filter Bulan">
+                                <option value="November 2026" selected>November 2026</option>
+                                <option value="Oktober 2026">Oktober 2026</option>
+                            </select>
+
+                            <select id="filterStatus" class="form-select form-select-sm rounded-3 bg-light border" style="width: auto;" onchange="renderHistoryTable()" aria-label="Filter Status">
+                                <option value="ALL" selected>Semua Status</option>
+                                <option value="Tepat Waktu">Tepat Waktu</option>
+                                <option value="Belum Tercatat">Belum Tercatat</option>
+                                <option value="Menunggu Verifikasi HRD">Menunggu Verifikasi HRD</option>
+                                <option value="Terlambat">Terlambat</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="input-group input-group-sm mb-3">
+                        <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="text" id="filterSearch" class="form-control bg-light border-start-0 rounded-end-3 shadow-none" placeholder="Cari tanggal atau keterangan kehadiran..." oninput="renderHistoryTable()">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-leap align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Masuk</th>
+                                    <th>Pulang</th>
+                                    <th>Durasi / Jam</th>
+                                    <th>Keterangan</th>
+                                    <th>Status</th>
+                                    <th class="text-end">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- Rendered dynamically by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="tableEmptyState" class="text-center py-4 d-none">
+                        <p class="small text-muted mb-0">Tidak ada data riwayat absensi yang sesuai dengan filter pencarian Anda.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RINGKASAN BULAN INI (disembunyikan, sama seperti sebelumnya) -->
+            <div class="col-lg-4 d-none">
+                <div class="portal-card p-3 p-lg-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h6 fw-bold text-dark mb-0">Ringkasan Bulan Ini</h2>
+                        <span class="text-muted small fw-medium">November 2026</span>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <div class="mini-stat-tile blue">
+                                <div class="fs-4 fw-bold lh-1 mb-1">8</div>
+                                <div class="text-muted fw-medium" style="font-size: 0.74rem;">Hadir</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="mini-stat-tile amber">
+                                <div class="fs-4 fw-bold lh-1 mb-1">2</div>
+                                <div class="text-muted fw-medium" style="font-size: 0.74rem;">Terlambat</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="mini-stat-tile green">
+                                <div class="fs-4 fw-bold lh-1 mb-1">1</div>
+                                <div class="text-muted fw-medium" style="font-size: 0.74rem;">Lupa Absen</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-top">
+                        <div class="d-flex justify-content-between align-items-center mb-2.5">
+                            <span class="text-muted small">Sisa Tabungan Jam Kerja</span>
+                            <span class="fw-bold text-dark small">8 jam 30 mnt</span>
+                        </div>
+
+                        <a href="#" class="text-primary text-decoration-none fw-semibold d-inline-flex align-items-center gap-1" style="font-size: 0.8rem;" data-bs-toggle="modal" data-bs-target="#modalMutasiJam">
+                            <span>Rincian Mutasi Jam</span>
+                            <span>&gt;</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 3. MODALS -->
+
+    <!-- MODAL 1: Form Laporan Lupa Absen (Modul A-05) -->
+    <div class="modal fade" id="modalLupaAbsenA05" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <h5 class="modal-title fw-bold fs-6 mb-0">Form Laporan Lupa Absen (Modul A-05)</h5>
+                        <span class="badge rounded-pill badge-soft-primary">Laporan saja</span>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form onsubmit="submitFormA05(event)">
+                    <div class="modal-body p-4">
+                        <input type="hidden" id="a05TargetRowId" value="">
+                        <div class="fill-blank-box mb-3">
+                            <span>"Saya</span>
+                            <select id="fbJenisA05" class="inline-blank-select">
+                                <option value="Lupa Clock-In Pagi" selected>Lupa Clock-In Pagi</option>
+                                <option value="Lupa Clock-Out Sore">Lupa Clock-Out Sore</option>
+                            </select>
+                            <span>pada tanggal <strong id="fbDateLabelA05">Jum, 13 Nov 2026</strong> dikarenakan</span>
+                            <input type="text" id="fbReasonA05" class="inline-blank-input inline-blank-reason" placeholder="Langsung mengajar sesi pagi sehingga lupa check-in" required>
+                            <span>."</span>
+                        </div>
+
+                        <div class="p-3 rounded-3 bg-light border small">
+                            <div class="fw-bold text-dark mb-1">
+                                <i class="bi bi-shield-lock text-primary me-1"></i>Jejak Audit Otomatis
+                            </div>
+                            <p class="text-secondary mb-0" style="font-size: 0.77rem;">
+                                Timestamp laporan, lokasi GPS, dan alamat IP dicatat untuk audit. Laporan ini tidak mengubah jam presensi atau status kehadiran. Check-in setelah pukul 08:15 WIB tetap berstatus <strong>Terlambat</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top bg-light px-4 py-2.5">
+                        <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-leap-primary btn-sm px-4 fw-semibold">Kirim Laporan (A-05)</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Detail Rekaman & Jejak Audit Kehadiran (Modul A-06) -->
+    <div class="modal fade" id="modalDetailAudit" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0" id="detailAuditTitle">Detail Kehadiran</h5>
+                        <small class="text-muted">Jejak Audit Sistem &amp; Lokasi Presensi</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small" id="detailAuditBody">
+                    <!-- Rendered dynamically -->
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-leap-primary btn-sm px-4 fw-semibold" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Rincian Mutasi Tabungan Jam Kerja -->
+    <div class="modal fade" id="modalMutasiJam" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0">Rincian Mutasi Tabungan Jam Kerja (2026)</h5>
+                        <small class="text-muted">Saldo aktif berlaku s/d 31 Desember 2026 (hangus otomatis akhir tahun)</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="table-responsive border rounded-3">
+                        <table class="table table-sm align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-3 py-2">Tanggal</th>
+                                    <th class="py-2">Sumber Mutasi</th>
+                                    <th class="py-2">Perubahan</th>
+                                    <th class="pe-3 py-2 text-end">Saldo Akhir</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="ps-3 py-2 fw-semibold">11 Nov 2026</td>
+                                    <td>Lembur Disetujui (Evaluasi Kelas Malam)</td>
+                                    <td class="text-success fw-bold">+1 jam 40 mnt</td>
+                                    <td class="pe-3 text-end fw-bold">8 jam 30 mnt</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3 py-2 fw-semibold">04 Nov 2026</td>
+                                    <td>Flexi Pulang Cepat (Tukar Saldo Jam)</td>
+                                    <td class="text-danger fw-bold">-1 jam 10 mnt</td>
+                                    <td class="pe-3 text-end fw-bold">6 jam 50 mnt</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3 py-2 fw-semibold">28 Okt 2026</td>
+                                    <td>Lembur Disetujui (Persiapan Event LEAP)</td>
+                                    <td class="text-success fw-bold">+3 jam 00 mnt</td>
+                                    <td class="pe-3 text-end fw-bold">8 jam 00 mnt</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Profil Karyawan Saya -->
+    <div class="modal fade" id="modalProfilKaryawan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold fs-6 mb-0">Profil &amp; Data Kepegawaian Saya</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <div>
+                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Entitas &amp; Divisi</span>
+                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Status Kontrak</span>
+                        <span class="fw-semibold text-success">PKWT Aktif (Berlaku s/d 30 Jun 2027)</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Atasan Langsung</span>
+                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BOOTSTRAP TOAST -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="leapToast" class="toast align-items-center border-0 rounded-4 shadow-lg text-bg-dark" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex px-2 py-1">
+                <div class="toast-body small fw-medium d-flex align-items-center gap-2" id="leapToastBody">
+                    <i class="bi bi-info-circle-fill text-info"></i>
+                    <span>Notifikasi portal</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* 1. TOAST HELPER */
+        const leapToastEl = document.getElementById('leapToast');
+        const leapToastBody = document.getElementById('leapToastBody');
+        const leapToast = new bootstrap.Toast(leapToastEl, { delay: 3600 });
+
+        function triggerToast(msg, variant = 'dark') {
+            try {
+                leapToastEl.className = `toast align-items-center border-0 rounded-4 shadow-lg text-bg-${variant}`;
+                const iconMap = {
+                    success: 'bi-check-circle-fill',
+                    warning: 'bi-exclamation-triangle-fill',
+                    primary: 'bi-info-circle-fill',
+                    danger: 'bi-exclamation-octagon-fill',
+                    dark: 'bi-info-circle-fill'
+                };
+                leapToastBody.innerHTML = `<i class="bi ${iconMap[variant] || 'bi-info-circle-fill'}"></i><span>${msg}</span>`;
+                leapToast.show();
+            } catch (e) {
+                console.error('Toast error:', e);
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, char => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[char]);
+        }
+
+        /* 2. STATE DATA: RIWAYAT KEHADIRAN (MODUL A-04, A-05, A-06) */
+        const CHECK_IN_CUTOFF_MINUTES = 8 * 60 + 15;
+        const simulatedPeriod = 'sore'; // 'pagi' (07:55) | 'sore' (15:00)
+
+        let attendanceRecords = [
+            {
+                id: 'att_01',
+                month: 'November 2026',
+                dateStr: 'Kam, 12 Nov 2026',
+                clockIn: '07:54',
+                clockOut: '17:05',
+                duration: '8j 11m',
+                tabunganDiff: '+11m',
+                keterangan: 'WFO Normal & Kelas Digital Pagi',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Presensi normal dalam radius GPS kantor.'
+            },
+            {
+                id: 'att_02',
+                month: 'November 2026',
+                dateStr: 'Rab, 11 Nov 2026',
+                clockIn: '08:02',
+                clockOut: '18:42',
+                duration: '9j 40m',
+                tabunganDiff: '+1j 40m',
+                keterangan: 'WFO + Lembur Evaluasi Kelas Malam',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Lembur terverifikasi & masuk Tabungan Jam Kerja.'
+            },
+            {
+                id: 'att_03',
+                month: 'November 2026',
+                dateStr: 'Sel, 10 Nov 2026',
+                clockIn: 'Tidak tercatat',
+                clockOut: '17:03',
+                duration: 'Belum dihitung',
+                tabunganDiff: '-',
+                keterangan: 'Jam masuk belum tercatat',
+                statusFilter: 'Belum Tercatat',
+                statusLabel: 'Belum Tercatat',
+                a05Reported: false,
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Jam masuk tidak tercatat. Laporan A-05 tidak mengubah waktu atau status kehadiran.'
+            },
+            {
+                id: 'att_04',
+                month: 'November 2026',
+                dateStr: 'Sen, 09 Nov 2026',
+                clockIn: '08:22',
+                clockOut: '17:25',
+                duration: '8j 03m',
+                tabunganDiff: '0m',
+                keterangan: 'WFO Normal (Terlambat 7 mnt dari batas 08:15)',
+                statusFilter: 'Terlambat',
+                statusLabel: 'Terlambat',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Clock-In melewati batas masuk pukul 08:15 WIB; status ditetapkan Terlambat.'
+            },
+            {
+                id: 'att_05',
+                month: 'November 2026',
+                dateStr: 'Jum, 06 Nov 2026',
+                clockIn: '11:05',
+                clockOut: '17:04',
+                duration: '5j 59m',
+                tabunganDiff: '-2j 01m',
+                keterangan: 'Clock-In tercatat pukul 11:05 WIB (melewati batas 08:15)',
+                statusFilter: 'Terlambat',
+                statusLabel: 'Terlambat',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Clock-In tercatat setelah pukul 08:15 WIB; status ditetapkan otomatis oleh sistem.'
+            },
+            {
+                id: 'att_06',
+                month: 'November 2026',
+                dateStr: 'Kam, 05 Nov 2026',
+                clockIn: '07:57',
+                clockOut: '17:02',
+                duration: '8j 05m',
+                tabunganDiff: '+5m',
+                keterangan: 'WFO Normal',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Presensi normal dalam radius GPS kantor.'
+            },
+            {
+                id: 'att_07',
+                month: 'November 2026',
+                dateStr: 'Rab, 04 Nov 2026',
+                clockIn: '07:58',
+                clockOut: '15:50',
+                duration: '6j 52m',
+                tabunganDiff: '-1j 08m (Flexi)',
+                keterangan: 'WFO + Tukar Saldo Tabungan Jam Pulang Cepat',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Penggunaan saldo tabungan jam kerja telah disetujui.'
+            },
+            {
+                id: 'att_08',
+                month: 'November 2026',
+                dateStr: 'Sel, 03 Nov 2026',
+                clockIn: '07:51',
+                clockOut: '17:06',
+                duration: '8j 15m',
+                tabunganDiff: '+15m',
+                keterangan: 'Dinas Luar — Kunjungan Mitra Sekolah Surabaya Barat',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2891, 112.6754 (Surat Tugas #ST-114)',
+                ip: '114.124.188.42',
+                auditNote: 'Lokasi luar kantor terhubung otomatis dengan Surat Tugas GA/HR.'
+            },
+            {
+                id: 'att_09',
+                month: 'November 2026',
+                dateStr: 'Sen, 02 Nov 2026',
+                clockIn: '07:55',
+                clockOut: '17:01',
+                duration: '8j 06m',
+                tabunganDiff: '+6m',
+                keterangan: 'WFO Normal',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Presensi normal dalam radius GPS kantor.'
+            },
+            {
+                id: 'att_10',
+                month: 'Oktober 2026',
+                dateStr: 'Jum, 30 Okt 2026',
+                clockIn: '07:56',
+                clockOut: '17:04',
+                duration: '8j 08m',
+                tabunganDiff: '+8m',
+                keterangan: 'WFO Normal',
+                statusFilter: 'Tepat Waktu',
+                statusLabel: 'Tepat Waktu',
+                gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
+                ip: '103.147.22.18',
+                auditNote: 'Presensi normal dalam radius GPS kantor.'
+            }
+        ];
+
+        /* 3. MODUL A-05 (LAPORAN LUPA ABSEN) */
+        function openModalA05(jenis, dateStr, rowId = '') {
+            document.getElementById('a05TargetRowId').value = rowId;
+            document.getElementById('fbJenisA05').value = jenis;
+            document.getElementById('fbDateLabelA05').textContent = dateStr;
+            document.getElementById('fbReasonA05').value = '';
+
+            const modalEl = document.getElementById('modalLupaAbsenA05');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        function submitFormA05(event) {
+            event.preventDefault();
+            try {
+                const targetRowId = document.getElementById('a05TargetRowId').value;
+                const jenis = document.getElementById('fbJenisA05').value;
+                const reasonVal = document.getElementById('fbReasonA05').value.trim();
+                const actualSubmitTime = simulatedPeriod === 'pagi' ? '07:55 WIB' : '15:00 WIB';
+
+                const existing = attendanceRecords.find(r => r.id === targetRowId);
+                const missingClockIn = existing && jenis === 'Lupa Clock-In Pagi' && existing.clockIn === 'Tidak tercatat';
+                const missingClockOut = existing && jenis === 'Lupa Clock-Out Sore' && existing.clockOut === 'Belum Check-out';
+                if (!existing || (!missingClockIn && !missingClockOut) || existing.a05Reported) {
+                    triggerToast('Laporan A-05 hanya tersedia untuk presensi yang belum tercatat.', 'warning');
+                    return;
+                }
+
+                existing.keterangan = `${jenis} — ${reasonVal}`;
+                if (missingClockIn) {
+                    existing.statusFilter = 'Menunggu Verifikasi HRD';
+                    existing.statusLabel = 'Menunggu Verifikasi HRD';
+                }
+                existing.reportTimestamp = actualSubmitTime;
+                existing.a05Reported = true;
+                existing.auditNote = 'Laporan A-05 diterima. Jam presensi dan status kehadiran tidak diubah.';
+
+                renderHistoryTable();
+                const modalInst = bootstrap.Modal.getInstance(document.getElementById('modalLupaAbsenA05'));
+                if (modalInst) modalInst.hide();
+
+                triggerToast('Laporan lupa absen terkirim. Jam presensi dan status kehadiran tidak berubah.', 'success');
+            } catch (e) {
+                console.error('Submit A-05 error:', e);
+            }
+        }
+
+        function getAttendanceStatus(row) {
+            if (row.clockIn === 'Tidak tercatat') {
+                return row.statusFilter || 'Belum Tercatat';
+            }
+
+            const match = String(row.clockIn).match(/^(\d{1,2}):(\d{2})$/);
+            if (!match) return row.statusFilter || 'Belum Tercatat';
+
+            const clockInMinutes = Number(match[1]) * 60 + Number(match[2]);
+            return clockInMinutes > CHECK_IN_CUTOFF_MINUTES ? 'Terlambat' : 'Tepat Waktu';
+        }
+
+        /* 4. TABLE RENDERING & AUDIT DETAIL MODAL */
+        function renderHistoryTable() {
+            try {
+                const monthVal = document.getElementById('filterMonth').value;
+                const statusVal = document.getElementById('filterStatus').value;
+                const query = document.getElementById('filterSearch').value.toLowerCase().trim();
+                const tbody = document.getElementById('historyTableBody');
+                const emptyState = document.getElementById('tableEmptyState');
+
+                const filtered = attendanceRecords.filter(row => {
+                    const matchMonth = row.month === monthVal;
+                    const rowStatus = getAttendanceStatus(row);
+                    const matchStatus = statusVal === 'ALL' || rowStatus === statusVal;
+                    const matchQuery = !query ||
+                        row.dateStr.toLowerCase().includes(query) ||
+                        row.keterangan.toLowerCase().includes(query) ||
+                        rowStatus.toLowerCase().includes(query);
+                    return matchMonth && matchStatus && matchQuery;
+                });
+
+                if (filtered.length === 0) {
+                    tbody.innerHTML = '';
+                    emptyState.classList.remove('d-none');
+                    return;
+                }
+
+                emptyState.classList.add('d-none');
+                tbody.innerHTML = filtered.map(row => {
+                    const rowStatus = getAttendanceStatus(row);
+                    let statusBadgeClass = 'badge-soft-success';
+                    if (rowStatus === 'Menunggu Verifikasi HRD' || rowStatus === 'Belum Tercatat') statusBadgeClass = 'badge-soft-warning';
+                    if (rowStatus === 'Terlambat') statusBadgeClass = 'badge-soft-danger';
+
+                    const clockInHtml = row.clockIn === 'Tidak tercatat'
+                        ? `<span class="text-muted fst-italic">${row.clockIn}</span>`
+                        : `<span class="fw-semibold text-dark">${row.clockIn}</span>`;
+
+                    const clockOutHtml = row.clockOut === 'Belum Check-out'
+                        ? `<span class="text-muted fst-italic">Belum Check-out</span>`
+                        : `<span class="fw-semibold text-dark">${row.clockOut}</span>`;
+
+                    const tabunganHtml = row.tabunganDiff.startsWith('+')
+                        ? `<span class="text-success fw-semibold">${row.tabunganDiff}</span>`
+                        : (row.tabunganDiff.startsWith('-')
+                            ? `<span class="text-danger fw-semibold">${row.tabunganDiff}</span>`
+                            : `<span class="text-muted">${row.tabunganDiff}</span>`);
+
+                    const missingPunchType = row.clockIn === 'Tidak tercatat'
+                        ? 'Lupa Clock-In Pagi'
+                        : (row.clockOut === 'Belum Check-out' ? 'Lupa Clock-Out Sore' : '');
+                    const laporLupaAbsenBtnHtml = missingPunchType && !row.a05Reported ? `
+                        <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-2 py-1 fw-semibold" style="font-size: 0.73rem;" onclick="openModalA05('${missingPunchType}', '${escapeHtml(row.dateStr)}', '${escapeHtml(row.id)}')">
+                            Lapor Lupa Absen
+                        </button>
+                    ` : '';
+
+                    return `
+                        <tr>
+                            <td class="fw-semibold text-dark text-nowrap">${escapeHtml(row.dateStr)}</td>
+                            <td class="text-nowrap">${clockInHtml}</td>
+                            <td class="text-nowrap">${clockOutHtml}</td>
+                            <td class="text-nowrap">
+                                <div class="text-secondary fw-medium">${escapeHtml(row.duration)}</div>
+                                <div style="font-size: 0.72rem;">${tabunganHtml}</div>
+                            </td>
+                            <td class="text-secondary" style="min-width: 170px;">${escapeHtml(row.keterangan)}</td>
+                            <td>
+                                <div class="d-flex flex-column align-items-start">
+                                    <span class="badge rounded-pill ${statusBadgeClass}">${escapeHtml(rowStatus)}</span>
+                                </div>
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <div class="d-inline-flex align-items-center gap-1">
+                                    ${laporLupaAbsenBtnHtml}
+                                    <button type="button" class="btn btn-light border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.74rem;" onclick="openDetailAuditById('${escapeHtml(row.id)}')">
+                                        Detail
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            } catch (e) {
+                console.error('Render table error:', e);
+            }
+        }
+
+        function openDetailAuditById(rowId) {
+            const rec = attendanceRecords.find(r => r.id === rowId);
+            if (!rec) return;
+
+            document.getElementById('detailAuditTitle').textContent = `Detail Kehadiran — ${rec.dateStr}`;
+            document.getElementById('detailAuditBody').innerHTML = `
+                <div class="p-3 rounded-3 bg-light border mb-3">
+                    <div class="d-flex justify-content-between py-1.5 border-bottom">
+                        <span class="text-muted">Jam Masuk Tercatat</span>
+                        <span class="fw-bold text-dark">${rec.clockIn === 'Tidak tercatat' ? escapeHtml(rec.clockIn) : `${escapeHtml(rec.clockIn)} WIB`}</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1.5 border-bottom">
+                        <span class="text-muted">Jam Pulang Tercatat</span>
+                        <span class="fw-bold text-dark">${escapeHtml(rec.clockOut)}</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1.5 border-bottom">
+                        <span class="text-muted">Durasi &amp; Tabungan Jam</span>
+                        <span class="fw-semibold text-primary">${escapeHtml(rec.duration)} (${escapeHtml(rec.tabunganDiff)})</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-1.5">
+                        <span class="text-muted">Status Kehadiran</span>
+                        <span class="fw-bold text-dark">${escapeHtml(getAttendanceStatus(rec))}</span>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="fw-bold text-dark mb-1">Keterangan Kehadiran</div>
+                    <div class="p-2.5 rounded-3 border bg-white text-secondary">${escapeHtml(rec.keterangan)}</div>
+                </div>
+
+                <div class="p-3 rounded-3 border bg-primary-subtle border-primary-subtle">
+                    <div class="fw-bold text-dark mb-1"><i class="bi bi-shield-lock-fill text-primary me-1"></i>Log Jejak Audit Sistem</div>
+                    <div class="text-secondary mb-1"><strong>Koordinat GPS:</strong> ${escapeHtml(rec.gps)}</div>
+                    ${rec.reportTimestamp ? `<div class="text-secondary mb-1"><strong>Timestamp Laporan A-05:</strong> ${escapeHtml(rec.reportTimestamp)}</div>` : ''}
+                    ${rec.auditNote ? `<div class="text-dark mt-2 pt-2 border-top border-primary-subtle">${escapeHtml(rec.auditNote)}</div>` : ''}
+                </div>
+            `;
+
+            const modalEl = document.getElementById('modalDetailAudit');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHistoryTable();
+        });
+    </script>
+</body>
+</html>

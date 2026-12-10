@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP &amp; Dokumen — Leap Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================================================== */
+        /* 1. DESIGN TOKENS & GLOBAL STYLES (SINKRON DENGAN PORTAL LEAP)         */
+        /* ===================================================================== */
+        :root {
+            --leap-royal: #3958c8;
+            --leap-royal-dark: #2c46a8;
+            --leap-blue: #1d63ed;
+            --leap-blue-hover: #1752c7;
+            --leap-navy: #0f2557;
+            --leap-amber: #facc15;
+            --leap-green: #16a34a;
+            --leap-canvas: #f8fafc;
+            --leap-border: #e5e9f2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--leap-canvas);
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* ===================================================================== */
+        /* 2. TIER 1: TOP WHITE BRAND & PROFILE HEADER BAR                       */
+        /* ===================================================================== */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eef2f6;
+            padding: 0.7rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-top-header .dropdown-menu {
+            z-index: 1045;
+        }
+
+        .leap-brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, #172554 0%, #1d63ed 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 3px 8px rgba(29, 99, 237, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.8rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.45rem;
+            background-color: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.16s ease;
+        }
+
+        .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .notification-menu {
+            width: 320px;
+            max-width: calc(100vw - 2rem);
+        }
+
+        .notification-item {
+            white-space: normal;
+        }
+
+        .user-avatar-soft {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ===================================================================== */
+        /* 3. TIER 2: FULL-WIDTH ROYAL BLUE SECONDARY NAVBAR (#3958c8)           */
+        /* ===================================================================== */
+        .leap-blue-navbar {
+            background-color: var(--leap-royal);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .leap-blue-navbar a.nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        /* ===================================================================== */
+        /* 4. SHARED PORTAL CARDS, ICON BOXES, BUTTONS & BADGES                  */
+        /* ===================================================================== */
+        .portal-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 0.9rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .icon-box-soft {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .btn-leap-primary {
+            background-color: var(--leap-blue);
+            border-color: var(--leap-blue);
+            color: #ffffff;
+        }
+
+        .btn-leap-primary:hover {
+            background-color: var(--leap-blue-hover);
+            border-color: var(--leap-blue-hover);
+            color: #ffffff;
+        }
+
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.7rem; padding: 0.28rem 0.62rem; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.7rem; padding: 0.28rem 0.62rem; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.7rem; padding: 0.28rem 0.62rem; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.7rem; padding: 0.28rem 0.62rem; }
+        .badge-soft-secondary { background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.7rem; padding: 0.28rem 0.62rem; }
+
+        /* ===================================================================== */
+        /* 5. FILE ICONS & FAVORITE BUTTON                                      */
+        /* ===================================================================== */
+        .file-badge-pdf  { background-color: #fee2e2; color: #dc2626; }
+        .file-badge-docx { background-color: #dbeafe; color: #2563eb; }
+        .file-badge-xlsx { background-color: #dcfce7; color: #16a34a; }
+
+        .fav-star-btn {
+            border: 1px solid transparent;
+            background: transparent;
+            color: #94a3b8;
+            width: 30px;
+            height: 30px;
+            border-radius: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .fav-star-btn:hover {
+            background-color: #fef9c3;
+            color: #ca8a04;
+        }
+
+        .fav-star-btn.is-fav {
+            color: #eab308;
+            background-color: #fefce8;
+            border-color: #fef08a;
+        }
+
+        /* ===================================================================== */
+        /* 6. TABLE, PREVIEW PAPER & VERSION TIMELINE                            */
+        /* ===================================================================== */
+        .table-leap thead th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.71rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.72rem 0.8rem;
+            white-space: nowrap;
+        }
+
+        .table-leap tbody td {
+            padding: 0.82rem 0.8rem;
+            font-size: 0.82rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .table-leap tbody tr:hover {
+            background-color: #f8faff;
+        }
+
+        .doc-preview-sheet {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.75rem;
+            padding: 1.35rem 1.5rem;
+            box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+            max-height: 360px;
+            overflow-y: auto;
+        }
+
+        .version-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .version-list li {
+            position: relative;
+            padding-left: 1.35rem;
+            padding-bottom: 0.9rem;
+        }
+
+        .version-list li:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 14px;
+            bottom: 0;
+            width: 2px;
+            background-color: #e2e8f0;
+        }
+
+        .version-list li::after {
+            content: "";
+            position: absolute;
+            left: 1px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--leap-blue);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TIER 1: TOP WHITE BRAND & USER PROFILE HEADER BAR                  -->
+    <!-- ===================================================================== -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+            <!-- Left: Logo Leap Surabaya -->
+            <a href="index.html" class="text-decoration-none d-flex align-items-center gap-2">
+                <span class="leap-brand-mark">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <div class="lh-1">
+                    <span class="brand-title fw-bold text-dark d-block" style="font-size: 1.05rem; letter-spacing: -0.2px;">Leap Surabaya</span>
+                    <small class="text-muted d-none d-sm-inline" style="font-size: 0.71rem;">English &amp; Digital Class &bull; HRIS</small>
+                </div>
+            </a>
+
+            <!-- Right: Role Switcher Dropdown + User Profile ('CA' Coba Akun / Karyawan) -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu shadow border rounded-3 mt-2 py-0">
+                        <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-dark">Notifikasi</span>
+                            <span class="badge rounded-pill badge-soft-primary">2 baru</span>
+                        </div>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow text-primary mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Periode evaluasi KPI</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Self-assessment Semester 2 – 2026 sedang berlangsung.</span>
+                            </span>
+                        </a>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="sop.html">
+                            <i class="bi bi-journal-text text-success mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Dokumen terbaru</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Lihat pembaruan SOP dan dokumen perusahaan.</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
+                        <i class="bi bi-person text-secondary"></i>
+                        <span>Karyawan</span>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
+                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
+                        <li>
+                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="sop.html">
+                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
+                                <i class="bi bi-check2"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
+                                <i class="bi bi-shield-check text-primary"></i>
+                                <span>Kadiv HRD</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
+                                <i class="bi bi-person-plus text-success"></i>
+                                <span>Rekrutmen &amp; Onboarding</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="dropdown">
+                    <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar-soft">CA</span>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
+                        </div>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li class="px-3 py-2 border-bottom mb-1">
+                            <div class="fw-bold small text-dark">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2" href="profil.html">
+                                <i class="bi bi-person-circle text-primary me-2"></i>Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                            <a class="dropdown-item small py-2 text-danger fw-medium" href="index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TIER 2: ROYAL BLUE NAVIGATION BAR (MENU KARYAWAN DISETUJUI)        -->
+    <!-- ===================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+        <div class="container-xl px-3 px-md-4">
+            <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#leapBlueNavMenu" aria-controls="leapBlueNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="leapBlueNavMenu">
+                <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="absen.html">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perizinan.html">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Perizinan &amp; Lembur</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="penilaian.html">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            <span>Penilaian KPI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pelatihan.html">
+                            <i class="bi bi-mortarboard"></i>
+                            <span>Employee Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="sop.html">
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>SOP &amp; Dokumen</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN WORKSPACE CONTAINER                                           -->
+    <!-- ===================================================================== -->
+    <main class="container-xl px-3 px-md-4 py-4">
+
+        <!-- Page Header -->
+        <section class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+            <div>
+                <div class="text-muted small mb-1">Portal Karyawan &rsaquo; <strong class="text-dark">SOP &amp; Dokumen</strong></div>
+                <h1 class="h4 fw-bold text-dark mb-1">SOP &amp; Dokumen</h1>
+                <p class="text-muted small mb-0">Temukan dan akses berbagai SOP, kebijakan, serta dokumen perusahaan yang dibutuhkan untuk mendukung pekerjaan Anda.</p>
+            </div>
+            <span class="badge bg-white text-dark border rounded-pill px-3 py-2 fw-medium shadow-sm" style="font-size: 0.78rem;">
+                <i class="bi bi-shield-lock text-primary me-1.5"></i>Akses Karyawan &bull; Divisi MIM
+            </span>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION A: 4 SUMMARY DOCUMENT KPI CARDS                           -->
+        <!-- ================================================================= -->
+        <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4" id="summaryCards"></section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION B: DOKUMEN TERBARU                                      -->
+        <!-- ================================================================= -->
+        <section class="row g-3 mb-4">
+            <!-- Dokumen Terbaru -->
+            <div class="col-12">
+                <div class="portal-card p-3 p-lg-4 h-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h2 class="h6 fw-bold text-dark mb-0.5">Dokumen Terbaru &amp; Diperbarui</h2>
+                            <p class="text-muted small mb-0">Kebijakan dan SOP yang baru ditambahkan atau direvisi.</p>
+                        </div>
+                        <span class="badge rounded-pill badge-soft-primary" id="recentBadgeCount">4 Dokumen</span>
+                    </div>
+                    <div class="d-flex flex-column gap-2" id="recentDocsList"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION D: PENCARIAN, FILTER & DAFTAR DOKUMEN PERUSAHAAN          -->
+        <!-- ================================================================= -->
+        <section class="portal-card p-3 p-lg-4" id="documentDirectorySection">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="h6 fw-bold text-dark mb-0.5" id="directoryHeading">Daftar Dokumen Perusahaan</h2>
+                    <p class="text-muted small mb-0" id="directorySubheading">Seluruh dokumen internal yang tersedia sesuai hak akses karyawan.</p>
+                </div>
+                <span class="text-muted small fw-medium" id="docResultCounter">Menampilkan 10 dokumen</span>
+            </div>
+
+            <!-- Search, Filter & Sort Toolbar -->
+            <div class="row g-2 mb-3">
+                <div class="col-12 col-lg-4">
+                    <div class="input-group input-group-sm">
+                        <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
+                            <i class="bi bi-search"></i>
+                        </span>
+                        <input type="search" id="docSearchInput" class="form-control bg-light border-start-0 rounded-end-3 shadow-none" placeholder="Cari nama dokumen atau kata kunci..." oninput="renderDocumentTable()">
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <select id="filterCategory" class="form-select form-select-sm bg-light rounded-3" aria-label="Filter Kategori" onchange="renderDocumentTable()">
+                        <option value="all">Semua Kategori</option>
+                        <option value="SOP Perusahaan">SOP Perusahaan</option>
+                        <option value="Peraturan Perusahaan">Peraturan Perusahaan</option>
+                        <option value="Panduan Kerja">Panduan Kerja</option>
+                        <option value="Formulir">Formulir</option>
+                        <option value="Dokumen HR">Dokumen HR</option>
+                        <option value="Dokumen Divisi">Dokumen Divisi</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <select id="filterDivision" class="form-select form-select-sm bg-light rounded-3" aria-label="Filter Divisi" onchange="renderDocumentTable()">
+                        <option value="all">Semua Divisi</option>
+                        <option value="Semua Divisi">Umum (Lintas Divisi)</option>
+                        <option value="Akademik & Digital (MIM)">Akademik &amp; Digital (MIM)</option>
+                        <option value="Operasional (MUM)">Operasional (MUM)</option>
+                        <option value="HR & GA">HR &amp; GA</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <select id="filterFormat" class="form-select form-select-sm bg-light rounded-3" aria-label="Filter Format" onchange="renderDocumentTable()">
+                        <option value="all">Semua Format</option>
+                        <option value="PDF">PDF</option>
+                        <option value="DOCX">DOCX</option>
+                        <option value="XLSX">XLSX</option>
+                    </select>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <select id="sortDocs" class="form-select form-select-sm bg-light rounded-3" aria-label="Urutkan Dokumen" onchange="renderDocumentTable()">
+                        <option value="newest">Terbaru Diperbarui</option>
+                        <option value="oldest">Terlama Diperbarui</option>
+                        <option value="az">Nama (A – Z)</option>
+                        <option value="za">Nama (Z – A)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Responsive Document Table -->
+            <div class="table-responsive">
+                <table class="table table-leap align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 36px;"></th>
+                            <th>Nama Dokumen</th>
+                            <th>Kategori</th>
+                            <th>Divisi Terkait</th>
+                            <th>Format</th>
+                            <th>Ukuran</th>
+                            <th>Diperbarui</th>
+                            <th>Versi</th>
+                            <th class="text-end">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE BOOTSTRAP 5 MODALS                                     -->
+    <!-- ===================================================================== -->
+
+    <!-- MODAL 1: Detail, Preview Dokumen & Riwayat Versi -->
+    <div class="modal fade" id="modalDocumentDetail" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow" id="modalDocumentContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Profil Karyawan Saya (Sinkron dengan seluruh halaman) -->
+    <div class="modal fade" id="modalProfilKaryawan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold fs-6 mb-0">Profil &amp; Data Kepegawaian Saya</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <div>
+                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Entitas &amp; Divisi</span>
+                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Status Kontrak</span>
+                        <span class="fw-semibold text-success">PKWT Aktif (Berlaku s/d 30 Jun 2027)</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Atasan Langsung</span>
+                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOOTSTRAP TOAST NOTIFICATION                                          -->
+    <!-- ===================================================================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;">
+        <div id="leapToast" class="toast align-items-center border-0 rounded-4 shadow-lg text-bg-dark" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex px-2 py-1">
+                <div class="toast-body small fw-medium d-flex align-items-center gap-2" id="leapToastBody">
+                    <i class="bi bi-info-circle-fill text-info"></i>
+                    <span>Notifikasi portal</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5.3.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =====================================================================
+           1. DATA MASTER DOKUMEN & KATEGORI PERUSAHAAN (LEAP SURABAYA)
+           ===================================================================== */
+        const DOCUMENTS = [
+            {
+                id: 'DOC-001',
+                title: 'SOP Absensi, Kehadiran & Keterlambatan Karyawan',
+                category: 'SOP Perusahaan',
+                division: 'Semua Divisi',
+                format: 'PDF',
+                size: '1,4 MB',
+                publishedAt: '2025-01-10',
+                updatedAt: '2026-11-12',
+                version: 'v2.3',
+                publisher: 'Divisi HR & General Affairs',
+                tag: 'Diperbarui',
+                description: 'Mengatur tata cara pencatatan kehadiran harian melalui portal HRIS, batas toleransi keterlambatan, ketentuan absen lapangan, serta prosedur konfirmasi lupa absen.',
+                previewSections: [
+                    { heading: '1. Tujuan & Ruang Lingkup', text: 'SOP ini menjadi pedoman resmi pencatatan kehadiran seluruh karyawan tetap maupun kontrak di lingkungan LEAP English & Digital Class Surabaya.' },
+                    { heading: '2. Jam Kerja Standar & Toleransi', text: 'Jam operasional standar berlaku Senin–Jumat pukul 08.00–17.00 WIB dengan toleransi keterlambatan maksimal 10 menit sebelum sistem menandai status Terlambat.' },
+                    { heading: '3. Prosedur Konfirmasi & Pengajuan Izin', text: 'Apabila berhalangan hadir atau terlambat karena keperluan mendesak, karyawan wajib mengajukan form Perizinan melalui portal HRIS maksimal H+1 hari kerja.' }
+                ],
+                versions: [
+                    { ver: 'v2.3', date: '12 Nov 2026', note: 'Penambahan ketentuan unggah bukti foto untuk absensi kegiatan luar kantor.' },
+                    { ver: 'v2.2', date: '14 Jul 2026', note: 'Penyesuaian jam shift kelas digital malam.' },
+                    { ver: 'v2.0', date: '10 Jan 2025', note: 'Penerbitan awal SOP berbasis portal HRIS.' }
+                ]
+            },
+            {
+                id: 'DOC-002',
+                title: 'Peraturan Perusahaan & Kode Etik Karyawan 2026',
+                category: 'Peraturan Perusahaan',
+                division: 'Semua Divisi',
+                format: 'PDF',
+                size: '2,8 MB',
+                publishedAt: '2026-01-05',
+                updatedAt: '2026-11-05',
+                version: 'v3.0',
+                publisher: 'Manajemen & HRD LEAP Surabaya',
+                tag: 'Diperbarui',
+                description: 'Buku pedoman hak dan kewajiban karyawan, tata tertib kerja, kerahasiaan data siswa/perusahaan, serta ketentuan sanksi administratif dan Surat Peringatan (SP).',
+                previewSections: [
+                    { heading: 'Pasal 1 — Etika Kerja & Kerahasiaan Data', text: 'Setiap karyawan wajib menjaga kerahasiaan data peserta didik, materi kurikulum internal, serta informasi strategis perusahaan dari pihak eksternal tanpa izin tertulis.' },
+                    { heading: 'Pasal 2 — Hak Cuti & Kesejahteraan', text: 'Karyawan yang telah melewati masa kerja 12 bulan berhak atas 12 hari cuti tahunan yang diajukan minimal H-3 sebelum tanggal pelaksanaan.' }
+                ],
+                versions: [
+                    { ver: 'v3.0', date: '05 Nov 2026', note: 'Pembaruan pasal kerahasiaan aset digital dan kebijakan pelatihan karyawan.' },
+                    { ver: 'v2.1', date: '05 Jan 2026', note: 'Rilis peraturan perusahaan tahun buku 2026.' }
+                ]
+            },
+            {
+                id: 'DOC-003',
+                title: 'SOP Pengajuan Cuti, Izin Sakit & Lembur',
+                category: 'SOP Perusahaan',
+                division: 'Semua Divisi',
+                format: 'PDF',
+                size: '980 KB',
+                publishedAt: '2025-03-18',
+                updatedAt: '2026-10-28',
+                version: 'v1.8',
+                publisher: 'Divisi HR & General Affairs',
+                tag: '',
+                description: 'Alur persetujuan berjenjang mulai dari pengajuan karyawan, verifikasi Atasan Divisi, hingga persetujuan akhir Kadiv HRD beserta syarat lampiran surat dokter.',
+                previewSections: [
+                    { heading: '1. Alur Persetujuan Berjenjang', text: 'Setiap pengajuan cuti dan lembur diperiksa oleh Kepala Divisi terkait terlebih dahulu sebelum diteruskan ke Kadiv HRD untuk persetujuan final.' },
+                    { heading: '2. Ketentuan Surat Keterangan Dokter', text: 'Pengajuan izin sakit wajib melampirkan surat keterangan dokter resmi dalam format PDF/JPG/PNG maksimal 2 hari setelah masuk kerja kembali.' }
+                ],
+                versions: [
+                    { ver: 'v1.8', date: '28 Okt 2026', note: 'Penambahan fitur input lembur multi-tanggal pada portal karyawan.' },
+                    { ver: 'v1.5', date: '18 Mar 2025', note: 'Standarisasi batas waktu pengajuan cuti H-3.' }
+                ]
+            },
+            {
+                id: 'DOC-004',
+                title: 'Panduan Pengisian Self-Assessment Penilaian KPI',
+                category: 'Panduan Kerja',
+                division: 'Semua Divisi',
+                format: 'PDF',
+                size: '1,1 MB',
+                publishedAt: '2026-11-15',
+                updatedAt: '2026-11-15',
+                version: 'v1.0',
+                publisher: 'Divisi HR & General Affairs',
+                tag: 'Baru',
+                description: 'Panduan langkah demi langkah pengisian skala penilaian mandiri 1–5, cara menyusun bukti pendukung terukur, serta jadwal kalibrasi HR Semester 2 – 2026.',
+                previewSections: [
+                    { heading: '1. Rubrik Skala Penilaian 1–5', text: 'Skor 5 (Sangat Baik) diberikan apabila pencapaian melampaui target divisi secara konsisten dengan bukti dokumentasi terverifikasi.' },
+                    { heading: '2. Penyertaan Bukti Pendukung', text: 'Cantumkan angka pencapaian, tautan laporan, atau tanggal penyelesaian tugas pada kolom catatan untuk memudahkan proses kalibrasi Kadiv dan HR.' }
+                ],
+                versions: [
+                    { ver: 'v1.0', date: '15 Nov 2026', note: 'Dokumen panduan baru untuk siklus evaluasi KPI Semester 2 – 2026.' }
+                ]
+            },
+            {
+                id: 'DOC-005',
+                title: 'Formulir Berita Acara Serah Terima Inventaris IT',
+                category: 'Formulir',
+                division: 'HR & GA',
+                format: 'DOCX',
+                size: '420 KB',
+                publishedAt: '2025-06-12',
+                updatedAt: '2026-09-14',
+                version: 'v1.4',
+                publisher: 'General Affairs & IT Support',
+                tag: '',
+                description: 'Template resmi serah terima perangkat laptop, headset kelas digital, dan aset kantor lainnya untuk karyawan baru maupun pengembalian aset.',
+                previewSections: [
+                    { heading: 'Format Isian Berita Acara', text: 'Memuat identitas penerima aset, kode inventaris perangkat, kondisi fisik & kelengkapan charger/tas, serta tanda tangan saksi GA.' }
+                ],
+                versions: [
+                    { ver: 'v1.4', date: '14 Sep 2026', note: 'Penambahan kolom spesifikasi perangkat digital kelas.' }
+                ]
+            },
+            {
+                id: 'DOC-006',
+                title: 'Template Laporan Evaluasi & Kehadiran Kelas Digital',
+                category: 'Formulir',
+                division: 'Akademik & Digital (MIM)',
+                format: 'XLSX',
+                size: '615 KB',
+                publishedAt: '2026-02-01',
+                updatedAt: '2026-11-10',
+                version: 'v2.1',
+                publisher: 'Kadiv Akademik & Digital (MIM)',
+                tag: 'Baru',
+                description: 'Spreadsheet rekapitulasi nilai evaluasi bulanan, persentase kehadiran peserta kelas, serta catatan perkembangan pembelajaran.',
+                previewSections: [
+                    { heading: 'Struktur Sheet Template', text: 'Terdiri dari 3 tab utama: Ringkasan Kelas, Rekap Kehadiran Pertemuan 1–16, dan Nilai Evaluasi Akhir dengan rumus rata-rata otomatis.' }
+                ],
+                versions: [
+                    { ver: 'v2.1', date: '10 Nov 2026', note: 'Pembaruan formula otomatis persentase kelulusan modul.' }
+                ]
+            },
+            {
+                id: 'DOC-007',
+                title: 'SOP Penyelenggaraan Kelas Hybrid & Modul Digital',
+                category: 'Dokumen Divisi',
+                division: 'Akademik & Digital (MIM)',
+                format: 'PDF',
+                size: '1,7 MB',
+                publishedAt: '2025-08-20',
+                updatedAt: '2026-10-05',
+                version: 'v2.0',
+                publisher: 'Kadiv Akademik & Digital (MIM)',
+                tag: '',
+                description: 'Standar persiapan ruang kelas, pengecekan perangkat audio-visual sebelum sesi dimulai, dan unggah rekaman materi ke LMS internal.',
+                previewSections: [
+                    { heading: '1. Persiapan H-15 Menit Sebelum Kelas', text: 'Instruktur wajib memastikan koneksi internet, kamera, mikrofon, dan slide materi siap 15 menit sebelum jadwal kelas dimulai.' }
+                ],
+                versions: [
+                    { ver: 'v2.0', date: '05 Okt 2026', note: 'Integrasi prosedur unggah modul ke portal pembelajaran.' }
+                ]
+            },
+            {
+                id: 'DOC-008',
+                title: 'Kebijakan Pengajuan Pelatihan & Ikatan Dinas Kompetensi',
+                category: 'Dokumen HR',
+                division: 'Semua Divisi',
+                format: 'PDF',
+                size: '840 KB',
+                publishedAt: '2026-04-11',
+                updatedAt: '2026-09-22',
+                version: 'v1.2',
+                publisher: 'Divisi HR & General Affairs',
+                tag: '',
+                description: 'Ketentuan plafon biaya pelatihan eksternal/sertifikasi, syarat relevansi dengan KPI divisi, dan kewajiban berbagi materi (sharing session) pasca pelatihan.',
+                previewSections: [
+                    { heading: '1. Kriteria Persetujuan Pelatihan', text: 'Pelatihan yang diajukan harus selaras dengan indikator KPI divisi atau rencana pengembangan kompetensi yang disetujui Kadiv dan HR.' }
+                ],
+                versions: [
+                    { ver: 'v1.2', date: '22 Sep 2026', note: 'Penyesuaian alur pengajuan melalui menu Ajukan Pelatihan.' }
+                ]
+            },
+            {
+                id: 'DOC-009',
+                title: 'Panduan Klaim Reimbursement Biaya Operasional & Perjalanan',
+                category: 'Dokumen HR',
+                division: 'HR & GA',
+                format: 'DOCX',
+                size: '530 KB',
+                publishedAt: '2025-09-02',
+                updatedAt: '2026-08-19',
+                version: 'v1.3',
+                publisher: 'Finance & HRGA',
+                tag: '',
+                description: 'Tata cara pengumpulan bukti kuitansi resmi, batas waktu pengajuan klaim bulanan, dan format rincian biaya operasional lapangan.',
+                previewSections: [
+                    { heading: 'Syarat Kelengkapan Bukti', text: 'Setiap klaim wajib melampirkan foto/scan struk asli bertanggal dan mencantumkan nama kegiatan operasional yang disetujui atasan.' }
+                ],
+                versions: [
+                    { ver: 'v1.3', date: '19 Agu 2026', note: 'Klarifikasi batas maksimal pengajuan setiap tanggal 25.' }
+                ]
+            },
+            {
+                id: 'DOC-010',
+                title: 'SOP Penerimaan Siswa Baru & Koordinasi Jadwal Operasional',
+                category: 'Dokumen Divisi',
+                division: 'Operasional (MUM)',
+                format: 'PDF',
+                size: '1,2 MB',
+                publishedAt: '2025-11-03',
+                updatedAt: '2026-09-30',
+                version: 'v1.6',
+                publisher: 'Kadiv Operasional (MUM)',
+                tag: '',
+                description: 'Alur koordinasi front-office, penempatan kelas siswa baru, serta sinkronisasi jadwal penggunaan ruang belajar.',
+                previewSections: [
+                    { heading: 'Alur Registrasi & Penempatan', text: 'Front-office memverifikasi data pendaftaran dan melakukan konfirmasi jadwal perdana bersama koordinator akademik.' }
+                ],
+                versions: [
+                    { ver: 'v1.6', date: '30 Sep 2026', note: 'Pembaruan alur konfirmasi jadwal kelas akhir pekan.' }
+                ]
+            }
+        ];
+
+        /* =====================================================================
+           2. STATE & HELPERS
+           ===================================================================== */
+        const FAV_STORAGE_KEY = 'leap-sop-favorites-v1';
+        let favoriteIds = loadFavorites();
+
+        const $ = (s, r) => (r || document).querySelector(s);
+
+        function esc(s) {
+            return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function fmtDate(iso) {
+            if (!iso) return '-';
+            const [y, m, d] = iso.split('-').map(Number);
+            const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+            return `${d} ${months[m - 1]} ${y}`;
+        }
+
+        function loadFavorites() {
+            try {
+                const raw = localStorage.getItem(FAV_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return ['DOC-001', 'DOC-004'];
+        }
+
+        function saveFavorites() {
+            try { localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoriteIds)); } catch (e) {}
+        }
+
+        function getFormatBadge(fmt) {
+            if (fmt === 'PDF')  return { cls: 'file-badge-pdf',  icon: 'bi-file-earmark-pdf-fill' };
+            if (fmt === 'DOCX') return { cls: 'file-badge-docx', icon: 'bi-file-earmark-word-fill' };
+            return { cls: 'file-badge-xlsx', icon: 'bi-file-earmark-excel-fill' };
+        }
+
+        const leapToastEl = $('#leapToast');
+        const leapToastBody = $('#leapToastBody');
+        const leapToast = new bootstrap.Toast(leapToastEl, { delay: 3200 });
+
+        function triggerToast(msg, variant = 'dark') {
+            leapToastEl.className = `toast align-items-center border-0 rounded-4 shadow-lg text-bg-${variant}`;
+            const iconMap = {
+                success: 'bi-check-circle-fill',
+                warning: 'bi-star-fill',
+                primary: 'bi-info-circle-fill',
+                dark: 'bi-info-circle-fill'
+            };
+            leapToastBody.innerHTML = `<i class="bi ${iconMap[variant] || 'bi-info-circle-fill'}"></i><span>${esc(msg)}</span>`;
+            leapToast.show();
+        }
+
+        const docModalEl = $('#modalDocumentDetail');
+        const docModal = new bootstrap.Modal(docModalEl);
+
+        /* =====================================================================
+           3. RENDER: 4 RINGKASAN DOKUMEN CARDS
+           ===================================================================== */
+        function renderSummaryCards() {
+            const totalDocs = DOCUMENTS.length;
+            const sopCount = DOCUMENTS.filter(d => d.category === 'SOP Perusahaan').length;
+            const policyCount = DOCUMENTS.filter(d => d.category === 'Peraturan Perusahaan').length;
+            const recentCount = DOCUMENTS.filter(d => d.tag === 'Baru' || d.tag === 'Diperbarui').length;
+
+            const cards = [
+                { label: 'Total Dokumen', value: `${totalDocs} Dokumen`, sub: 'Tersedia sesuai akses karyawan', icon: 'bi-folder2-open', tint: 'bg-primary-subtle text-primary' },
+                { label: 'SOP Perusahaan', value: `${sopCount} SOP`, sub: 'Standar operasional kerja', icon: 'bi-diagram-3-fill', tint: 'bg-info-subtle text-info-emphasis' },
+                { label: 'Dokumen Kebijakan', value: `${policyCount} Kebijakan`, sub: 'Peraturan & tata tertib aktif', icon: 'bi-shield-check', tint: 'bg-success-subtle text-success' },
+                { label: 'Dokumen Terbaru', value: `${recentCount} Dokumen`, sub: 'Baru & diperbarui bulan ini', icon: 'bi-sparkles', tint: 'bg-warning-subtle text-warning-emphasis' }
+            ];
+
+            $('#summaryCards').innerHTML = cards.map(c => `
+                <div class="col">
+                    <div class="portal-card p-3 p-lg-4 h-100 d-flex align-items-center justify-content-between gap-2">
+                        <div>
+                            <div class="text-muted small fw-semibold mb-1">${esc(c.label)}</div>
+                            <div class="fs-5 fw-bold text-dark mb-0.5">${esc(c.value)}</div>
+                            <div class="text-muted" style="font-size: 0.74rem;">${esc(c.sub)}</div>
+                        </div>
+                        <span class="icon-box-soft ${c.tint}">
+                            <i class="bi ${c.icon}"></i>
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* =====================================================================
+           4. RENDER: DOKUMEN TERBARU & DOKUMEN FAVORIT
+           ===================================================================== */
+        function renderRecentDocs() {
+            const recent = DOCUMENTS.filter(d => d.tag === 'Baru' || d.tag === 'Diperbarui');
+            $('#recentBadgeCount').textContent = `${recent.length} Dokumen`;
+
+            $('#recentDocsList').innerHTML = recent.map(d => {
+                const fmt = getFormatBadge(d.format);
+                const tagBadge = d.tag === 'Baru'
+                    ? '<span class="badge rounded-pill badge-soft-success">Baru</span>'
+                    : '<span class="badge rounded-pill badge-soft-primary">Diperbarui</span>';
+
+                return `
+                    <div class="p-2.5 px-3 rounded-3 bg-light border d-flex align-items-center justify-content-between gap-2">
+                        <div class="d-flex align-items-center gap-2.5 min-w-0">
+                            <span class="icon-box-soft ${fmt.cls}" style="width: 36px; height: 36px; min-width: 36px; font-size: 1rem;">
+                                <i class="bi ${fmt.icon}"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <div class="fw-bold text-dark small text-truncate">${esc(d.title)}</div>
+                                <div class="text-muted" style="font-size: 0.72rem;">
+                                    ${esc(d.category)} &bull; Diperbarui ${fmtDate(d.updatedAt)} &bull; <strong>${esc(d.version)}</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                            ${tagBadge}
+                            <button type="button" class="btn btn-white bg-white border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.73rem;" onclick="openDocumentDetail('${d.id}')">
+                                Lihat
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           6. RENDER: TABEL DAFTAR DOKUMEN + FILTER + SORTING
+           ===================================================================== */
+        window.renderDocumentTable = function () {
+            const query = $('#docSearchInput').value.trim().toLowerCase();
+            const catVal = $('#filterCategory').value;
+            const divVal = $('#filterDivision').value;
+            const fmtVal = $('#filterFormat').value;
+            const sortVal = $('#sortDocs').value;
+
+            let filtered = DOCUMENTS.filter(d => {
+                const matchCat = catVal === 'all' || d.category === catVal;
+                const matchDiv = divVal === 'all' || d.division === divVal;
+                const matchFmt = fmtVal === 'all' || d.format === fmtVal;
+                const matchQ = !query || `${d.title} ${d.category} ${d.division} ${d.description}`.toLowerCase().includes(query);
+                return matchCat && matchDiv && matchFmt && matchQ;
+            });
+
+            filtered.sort((a, b) => {
+                if (sortVal === 'newest') return b.updatedAt.localeCompare(a.updatedAt);
+                if (sortVal === 'oldest') return a.updatedAt.localeCompare(b.updatedAt);
+                if (sortVal === 'az') return a.title.localeCompare(b.title);
+                if (sortVal === 'za') return b.title.localeCompare(a.title);
+                return 0;
+            });
+
+            $('#directoryHeading').textContent = catVal === 'all' ? 'Daftar Dokumen Perusahaan' : `Kategori: ${catVal}`;
+            $('#docResultCounter').textContent = `Menampilkan ${filtered.length} dari ${DOCUMENTS.length} dokumen`;
+
+            const tbody = $('#documentTableBody');
+            if (!filtered.length) {
+                const emptyTitle = (catVal !== 'all' && !query && divVal === 'all' && fmtVal === 'all')
+                    ? 'Belum ada dokumen dalam kategori ini.'
+                    : 'Dokumen tidak ditemukan.';
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-center py-5">
+                            <span class="icon-box-soft bg-primary-subtle text-primary mb-2">
+                                <i class="bi bi-folder-x"></i>
+                            </span>
+                            <div class="fw-bold text-dark small mb-1">${emptyTitle}</div>
+                            <div class="text-muted small mb-3">Coba ubah kata kunci pencarian atau atur ulang filter kategori dan divisi.</div>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-semibold" onclick="resetAllFilters()">Reset Filter</button>
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(d => {
+                const fmt = getFormatBadge(d.format);
+                const isFav = favoriteIds.includes(d.id);
+                const tagHtml = d.tag === 'Baru'
+                    ? '<span class="badge rounded-pill badge-soft-success ms-1">Baru</span>'
+                    : d.tag === 'Diperbarui'
+                        ? '<span class="badge rounded-pill badge-soft-primary ms-1">Diperbarui</span>'
+                        : '';
+
+                return `
+                    <tr>
+                        <td>
+                            <button type="button" class="fav-star-btn ${isFav ? 'is-fav' : ''}" title="${isFav ? 'Hapus dari favorit' : 'Tandai favorit'}" onclick="toggleFavorite('${d.id}')">
+                                <i class="bi ${isFav ? 'bi-star-fill' : 'bi-star'}"></i>
+                            </button>
+                        </td>
+                        <td>
+                            <div class="d-flex align-items-center gap-2.5">
+                                <span class="icon-box-soft ${fmt.cls}" style="width: 34px; height: 34px; min-width: 34px; font-size: 0.95rem;">
+                                    <i class="bi ${fmt.icon}"></i>
+                                </span>
+                                <div>
+                                    <div class="fw-bold text-dark">${esc(d.title)} ${tagHtml}</div>
+                                    <div class="text-muted" style="font-size: 0.72rem;">${esc(d.publisher)}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td><span class="badge rounded-pill badge-soft-secondary">${esc(d.category)}</span></td>
+                        <td class="text-nowrap">${esc(d.division)}</td>
+                        <td><span class="fw-bold small text-dark">${esc(d.format)}</span></td>
+                        <td class="text-muted text-nowrap">${esc(d.size)}</td>
+                        <td class="text-nowrap">${fmtDate(d.updatedAt)}</td>
+                        <td><span class="badge bg-light text-dark border fw-semibold">${esc(d.version)}</span></td>
+                        <td class="text-end text-nowrap">
+                            <button type="button" class="btn btn-light border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark me-1" style="font-size: 0.74rem;" onclick="openDocumentDetail('${d.id}')">
+                                <i class="bi bi-eye me-1"></i>Lihat
+                            </button>
+                            <button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-2.5 py-1 fw-semibold" style="font-size: 0.74rem;" onclick="downloadDocument('${d.id}')">
+                                <i class="bi bi-download me-1"></i>Unduh
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.resetAllFilters = function () {
+            $('#docSearchInput').value = '';
+            $('#filterCategory').value = 'all';
+            $('#filterDivision').value = 'all';
+            $('#filterFormat').value = 'all';
+            $('#sortDocs').value = 'newest';
+            renderDocumentTable();
+        };
+
+        /* =====================================================================
+           7. FAVORITES, DOWNLOAD & DETAIL PREVIEW MODAL
+           ===================================================================== */
+        window.toggleFavorite = function (docId) {
+            const idx = favoriteIds.indexOf(docId);
+            if (idx > -1) {
+                favoriteIds.splice(idx, 1);
+                triggerToast('Dokumen dihapus dari daftar favorit.', 'dark');
+            } else {
+                favoriteIds.push(docId);
+                triggerToast('Dokumen ditambahkan ke daftar favorit.', 'warning');
+            }
+            saveFavorites();
+            renderDocumentTable();
+        };
+
+        window.downloadDocument = function (docId) {
+            const d = DOCUMENTS.find(x => x.id === docId);
+            if (!d) return;
+            triggerToast(`Mengunduh "${d.title} (${d.version}).${d.format.toLowerCase()}"...`, 'success');
+        };
+
+        window.openDocumentDetail = function (docId) {
+            const d = DOCUMENTS.find(x => x.id === docId);
+            if (!d) return;
+            const fmt = getFormatBadge(d.format);
+            const isFav = favoriteIds.includes(d.id);
+
+            $('#modalDocumentContent').innerHTML = `
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div class="d-flex align-items-center gap-2.5 min-w-0">
+                        <span class="icon-box-soft ${fmt.cls}" style="width: 38px; height: 38px; min-width: 38px; font-size: 1.05rem;">
+                            <i class="bi ${fmt.icon}"></i>
+                        </span>
+                        <div class="min-w-0">
+                            <h5 class="modal-title fw-bold fs-6 mb-0 text-truncate">${esc(d.title)}</h5>
+                            <small class="text-muted">${esc(d.category)} &bull; ${esc(d.version)} &bull; ${esc(d.format)} (${esc(d.size)})</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body p-4 small">
+                    <!-- Metadata Grid -->
+                    <div class="p-3 rounded-3 bg-light border mb-3">
+                        <div class="row g-2 mb-2">
+                            <div class="col-6 col-md-4">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">KATEGORI</span>
+                                <strong class="text-dark">${esc(d.category)}</strong>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">DIVISI TERKAIT</span>
+                                <strong class="text-dark">${esc(d.division)}</strong>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">FORMAT &amp; UKURAN</span>
+                                <strong class="text-dark">${esc(d.format)} &bull; ${esc(d.size)}</strong>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">TANGGAL PUBLIKASI</span>
+                                <strong class="text-dark">${fmtDate(d.publishedAt)}</strong>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">TERAKHIR DIPERBARUI</span>
+                                <strong class="text-dark">${fmtDate(d.updatedAt)} (${esc(d.version)})</strong>
+                            </div>
+                            <div class="col-6 col-md-4">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">PENERBIT DOKUMEN</span>
+                                <strong class="text-dark">${esc(d.publisher)}</strong>
+                            </div>
+                        </div>
+                        <div class="pt-2 border-top">
+                            <span class="text-muted d-block" style="font-size: 0.7rem;">DESKRIPSI DOKUMEN</span>
+                            <span class="text-dark">${esc(d.description)}</span>
+                        </div>
+                    </div>
+
+                    <!-- Navigation Pills: Preview Dokumen vs Riwayat Versi -->
+                    <ul class="nav nav-pills nav-fill bg-light p-1 rounded-3 border mb-3" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active small fw-semibold py-1.5 rounded-2" data-bs-toggle="pill" data-bs-target="#tabDocPreview" type="button" role="tab">
+                                <i class="bi bi-file-text me-1.5"></i>Preview Dokumen
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link small fw-semibold py-1.5 rounded-2" data-bs-toggle="pill" data-bs-target="#tabDocVersions" type="button" role="tab">
+                                <i class="bi bi-clock-history me-1.5"></i>Riwayat Versi (${d.versions.length})
+                            </button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content">
+                        <!-- Tab 1: Preview Dokumen -->
+                        <div class="tab-pane fade show active" id="tabDocPreview" role="tabpanel">
+                            <div class="doc-preview-sheet">
+                                <div class="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom">
+                                    <div>
+                                        <div class="fw-bold text-dark" style="font-size: 0.88rem;">LEAP ENGLISH &amp; DIGITAL CLASS SURABAYA</div>
+                                        <div class="text-muted" style="font-size: 0.72rem;">Dokumen Internal Resmi &bull; ${esc(d.id)}</div>
+                                    </div>
+                                    <span class="badge bg-primary-subtle text-primary">${esc(d.version)}</span>
+                                </div>
+                                <h6 class="fw-bold text-dark mb-3">${esc(d.title)}</h6>
+                                ${d.previewSections.map(sec => `
+                                    <div class="mb-3">
+                                        <div class="fw-bold text-dark small mb-1">${esc(sec.heading)}</div>
+                                        <p class="text-secondary small mb-0" style="line-height: 1.6;">${esc(sec.text)}</p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Tab 2: Riwayat Versi -->
+                        <div class="tab-pane fade" id="tabDocVersions" role="tabpanel">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <ul class="version-list">
+                                    ${d.versions.map((v, i) => `
+                                        <li>
+                                            <div class="d-flex align-items-center gap-2 mb-0.5">
+                                                <strong class="text-dark">${esc(v.ver)}</strong>
+                                                ${i === 0 ? '<span class="badge rounded-pill badge-soft-success">Versi Aktif</span>' : ''}
+                                                <span class="text-muted" style="font-size: 0.73rem;">&bull; ${esc(v.date)}</span>
+                                            </div>
+                                            <div class="text-secondary small">${esc(v.note)}</div>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer border-top bg-light px-4 py-2 d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-warning text-dark btn-sm px-3 fw-semibold" onclick="toggleFavorite('${d.id}'); openDocumentDetail('${d.id}');">
+                        <i class="bi ${isFav ? 'bi-star-fill text-warning' : 'bi-star'} me-1"></i>${isFav ? 'Tersimpan di Favorit' : 'Tandai Favorit'}
+                    </button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-leap-primary btn-sm px-4 fw-semibold" onclick="downloadDocument('${d.id}')">
+                            <i class="bi bi-download me-1.5"></i>Unduh Dokumen
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            docModal.show();
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSummaryCards();
+            renderRecentDocs();
+            renderDocumentTable();
+        });
+    })();
+    </script>
+</body>
+</html>

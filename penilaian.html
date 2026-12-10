@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penilaian KPI — Leap Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===================================================================== */
+        /* 1. DESIGN TOKENS & GLOBAL STYLES (SINKRON DENGAN INDEX, ABSEN & IZIN) */
+        /* ===================================================================== */
+        :root {
+            --leap-royal: #3958c8;
+            --leap-royal-dark: #2c46a8;
+            --leap-blue: #1d63ed;
+            --leap-blue-hover: #1752c7;
+            --leap-navy: #0f2557;
+            --leap-amber: #facc15;
+            --leap-green: #16a34a;
+            --leap-canvas: #f8fafc;
+            --leap-border: #e5e9f2;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--leap-canvas);
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .brand-title {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+
+        /* ===================================================================== */
+        /* 2. TIER 1: TOP WHITE BRAND & PROFILE HEADER BAR                       */
+        /* ===================================================================== */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid #eef2f6;
+            padding: 0.7rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-top-header .dropdown-menu {
+            z-index: 1045;
+        }
+
+        .leap-brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, #172554 0%, #1d63ed 100%);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 3px 8px rgba(29, 99, 237, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.8rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.45rem;
+            background-color: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.16s ease;
+        }
+
+        .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .notification-menu {
+            width: 320px;
+            max-width: calc(100vw - 2rem);
+        }
+
+        .notification-item {
+            white-space: normal;
+        }
+
+        .user-avatar-soft {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* ===================================================================== */
+        /* 3. TIER 2: FULL-WIDTH ROYAL BLUE SECONDARY NAVBAR (#3958c8)           */
+        /* ===================================================================== */
+        .leap-blue-navbar {
+            background-color: var(--leap-royal);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .leap-blue-navbar a.nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        /* ===================================================================== */
+        /* 4. SHARED PORTAL CARDS, ICON BOXES, BUTTONS & BADGES                  */
+        /* ===================================================================== */
+        .portal-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 0.9rem;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+        }
+
+        .icon-box-soft {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+        }
+
+        .btn-leap-primary {
+            background-color: var(--leap-blue);
+            border-color: var(--leap-blue);
+            color: #ffffff;
+        }
+
+        .btn-leap-primary:hover {
+            background-color: var(--leap-blue-hover);
+            border-color: var(--leap-blue-hover);
+            color: #ffffff;
+        }
+
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-secondary { background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+
+        /* ===================================================================== */
+        /* 5. KPI PROGRESS STEPPER (HORIZONTAL DESKTOP / VERTICAL MOBILE)        */
+        /* ===================================================================== */
+        .kpi-stepper {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .kpi-step {
+            position: relative;
+            padding-right: 0.75rem;
+        }
+
+        .kpi-step::after {
+            content: "";
+            position: absolute;
+            top: 17px;
+            left: 44px;
+            right: 4px;
+            height: 2px;
+            border-radius: 2px;
+            background-color: #e2e8f0;
+        }
+
+        .kpi-step:last-child::after {
+            display: none;
+        }
+
+        .kpi-step.done::after {
+            background-color: #86efac;
+        }
+
+        .kpi-step-dot {
+            position: relative;
+            z-index: 1;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid #cbd5e1;
+            background-color: #ffffff;
+            color: #64748b;
+        }
+
+        .kpi-step.done .kpi-step-dot {
+            background-color: #16a34a;
+            border-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .kpi-step.active .kpi-step-dot {
+            background-color: var(--leap-blue);
+            border-color: var(--leap-blue);
+            color: #ffffff;
+            box-shadow: 0 0 0 4px #dbeafe;
+        }
+
+        .kpi-step.todo .kpi-step-dot {
+            border-color: var(--leap-blue);
+            color: var(--leap-blue);
+        }
+
+        @media (max-width: 767.98px) {
+            .kpi-stepper {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .kpi-step {
+                display: grid;
+                grid-template-columns: 36px 1fr;
+                column-gap: 0.85rem;
+                padding: 0 0 1.25rem 0;
+            }
+            .kpi-step:last-child {
+                padding-bottom: 0;
+            }
+            .kpi-step::after {
+                top: 40px;
+                bottom: 4px;
+                left: 17px;
+                right: auto;
+                width: 2px;
+                height: auto;
+            }
+        }
+
+        /* ===================================================================== */
+        /* 6. SELF-ASSESSMENT INDICATOR CARDS & 1-5 SCORE SELECTOR               */
+        /* ===================================================================== */
+        .kpi-ind-card {
+            border: 1px solid var(--leap-border);
+            border-radius: 0.85rem;
+            padding: 1.15rem 1.25rem;
+            background-color: #ffffff;
+            transition: border-color 0.16s ease, background-color 0.16s ease;
+        }
+
+        .kpi-ind-card.has-error {
+            border-color: #f87171;
+            background-color: #fef2f2;
+        }
+
+        .kpi-ind-num {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 50%;
+            background-color: #eff6ff;
+            color: var(--leap-blue);
+            font-weight: 700;
+            font-size: 0.82rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+
+        .score-option {
+            position: relative;
+            display: block;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .score-option input {
+            position: absolute;
+            opacity: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            cursor: pointer;
+        }
+
+        .score-option-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.6rem 0.35rem;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 0.7rem;
+            background-color: #ffffff;
+            text-align: center;
+            transition: all 0.15s ease;
+        }
+
+        .score-option-box .num {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .score-option-box .lbl {
+            font-size: 0.68rem;
+            color: #64748b;
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+        .score-option:hover .score-option-box {
+            border-color: #93c5fd;
+            background-color: #f8faff;
+        }
+
+        .score-option input:checked + .score-option-box {
+            border-color: var(--leap-blue);
+            background-color: #eff6ff;
+            color: var(--leap-blue-hover);
+            box-shadow: 0 0 0 3px rgba(29, 99, 237, 0.12);
+        }
+
+        .score-option input:checked + .score-option-box .lbl {
+            color: var(--leap-blue-hover);
+            font-weight: 700;
+        }
+
+        .score-option input:focus-visible + .score-option-box {
+            outline: 2px solid var(--leap-blue);
+            outline-offset: 2px;
+        }
+
+        .locked-list .score-option,
+        .locked-list .score-option input {
+            cursor: default;
+        }
+
+        .locked-list .score-option:hover .score-option-box {
+            border-color: #e2e8f0;
+            background-color: #ffffff;
+        }
+
+        .locked-list .score-option input:not(:checked) + .score-option-box {
+            opacity: 0.48;
+        }
+
+        .locked-list .score-option input:checked + .score-option-box {
+            background-color: #eef2ff;
+            border-color: #a5b4fc;
+            color: #3730a3;
+            box-shadow: none;
+        }
+
+        /* ===================================================================== */
+        /* 7. HASIL PENILAIAN TILES & TABLE                                      */
+        /* ===================================================================== */
+        .result-tile-final {
+            background: linear-gradient(135deg, #0f2557 0%, #1d63ed 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 0.85rem;
+        }
+
+        .table-leap thead th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.72rem 0.85rem;
+            white-space: nowrap;
+        }
+
+        .table-leap tbody td {
+            padding: 0.82rem 0.85rem;
+            font-size: 0.83rem;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        .table-leap tbody tr:hover {
+            background-color: #f8faff;
+        }
+
+        /* ===================================================================== */
+        /* 8. MOCKUP PREVIEW FLOATING PANEL (KHUSUS PREVIEW STATE)               */
+        /* ===================================================================== */
+        .mockup-drawer {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            z-index: 1050;
+        }
+
+        .mockup-drawer summary {
+            list-style: none;
+            cursor: pointer;
+            background-color: #0f172a;
+            color: #ffffff;
+            border-radius: 50rem;
+            padding: 0.5rem 0.95rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
+        }
+
+        .mockup-drawer summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .mockup-drawer-body {
+            margin-top: 0.5rem;
+            width: min(285px, calc(100vw - 2rem));
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 0.85rem;
+            padding: 0.95rem;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- 1. TIER 1: TOP WHITE BRAND & USER PROFILE HEADER BAR                  -->
+    <!-- ===================================================================== -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+            <!-- Left: Logo Leap Surabaya (Identik dengan index.html, absen.html & perizinan.html) -->
+            <a href="index.html" class="text-decoration-none d-flex align-items-center gap-2">
+                <span class="leap-brand-mark">
+                    <i class="bi bi-book-half"></i>
+                </span>
+                <div class="lh-1">
+                    <span class="brand-title fw-bold text-dark d-block" style="font-size: 1.05rem; letter-spacing: -0.2px;">Leap Surabaya</span>
+                    <small class="text-muted d-none d-sm-inline" style="font-size: 0.71rem;">English &amp; Digital Class &bull; HRIS</small>
+                </div>
+            </a>
+
+            <!-- Right: Role Switcher Dropdown + User Profile ('CA' Coba Akun / Karyawan) -->
+            <div class="d-flex align-items-center gap-3">
+                <div class="dropdown">
+                    <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-dot" aria-hidden="true"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end notification-menu shadow border rounded-3 mt-2 py-0">
+                        <div class="px-3 py-2 border-bottom d-flex align-items-center justify-content-between">
+                            <span class="fw-bold small text-dark">Notifikasi</span>
+                            <span class="badge rounded-pill badge-soft-primary">2 baru</span>
+                        </div>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow text-primary mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Periode evaluasi KPI</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Self-assessment Semester 2 – 2026 sedang berlangsung.</span>
+                            </span>
+                        </a>
+                        <a class="dropdown-item notification-item px-3 py-2 d-flex align-items-start gap-2" href="sop.html">
+                            <i class="bi bi-journal-text text-success mt-1"></i>
+                            <span>
+                                <span class="d-block fw-semibold small text-dark">Dokumen terbaru</span>
+                                <span class="d-block text-muted" style="font-size: 0.72rem;">Lihat pembaruan SOP dan dokumen perusahaan.</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <!-- Role Switcher Dropdown -->
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
+                        <i class="bi bi-person text-secondary"></i>
+                        <span>Karyawan</span>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
+                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
+                        <li>
+                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="Penilaian.html">
+                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
+                                <i class="bi bi-check2"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
+                                <i class="bi bi-shield-check text-primary"></i>
+                                <span>Kadiv HRD</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
+                                <i class="bi bi-person-plus text-success"></i>
+                                <span>Rekrutmen &amp; Onboarding</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- User Profile Avatar + Name & Role Dropdown ('CA' + 'Coba Akun / Karyawan ▾') -->
+                <div class="dropdown">
+                    <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+                        <span class="user-avatar-soft">CA</span>
+                        <div class="lh-sm d-none d-sm-block">
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
+                        </div>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                    </button>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li class="px-3 py-2 border-bottom mb-1">
+                            <div class="fw-bold small text-dark">Coba Akun</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                        </li>
+                        <li>
+                            <a class="dropdown-item small py-2" href="profil.html">
+                                <i class="bi bi-person-circle text-primary me-2"></i>Profil Saya
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider my-1"></li>
+                        <li>
+                            <a class="dropdown-item small py-2 text-danger fw-medium" href="index.html">
+                                <i class="bi bi-box-arrow-right me-2"></i>Logout
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. TIER 2: ROYAL BLUE NAVIGATION BAR (MENU KARYAWAN DISETUJUI)        -->
+    <!-- ===================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+        <div class="container-xl px-3 px-md-4">
+            <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#leapBlueNavMenu" aria-controls="leapBlueNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="leapBlueNavMenu">
+                <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">
+                            <i class="bi bi-grid-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="absen.html">
+                            <i class="bi bi-calendar2-check"></i>
+                            <span>Absensi</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="perizinan.html">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Perizinan &amp; Lembur</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="Penilaian.html">
+                            <i class="bi bi-graph-up-arrow"></i>
+                            <span>Penilaian KPI</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pelatihan.html">
+                            <i class="bi bi-mortarboard"></i>
+                            <span>Employee Development</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="sop.html">
+                            <i class="bi bi-journal-bookmark"></i>
+                            <span>SOP &amp; Dokumen</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- 3. MAIN WORKSPACE CONTAINER                                           -->
+    <!-- ===================================================================== -->
+    <main class="container-xl px-3 px-md-4 py-4">
+
+        <!-- Page Header -->
+        <section class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4" aria-labelledby="ttl">
+            <div>
+                <div class="text-muted small mb-1">Portal Karyawan &rsaquo; <strong class="text-dark">Penilaian KPI</strong></div>
+                <h1 class="h4 fw-bold text-dark mb-1" id="ttl">Penilaian KPI</h1>
+                <p class="text-muted small mb-0">Kelola penilaian kinerja dan pantau hasil evaluasi KPI Anda.</p>
+            </div>
+            <div class="bg-white border rounded-4 px-3 py-2.5 shadow-sm d-inline-flex align-items-center gap-3">
+                <span class="icon-box-soft bg-primary-subtle text-primary" style="width: 36px; height: 36px; min-width: 36px; font-size: 1rem;">
+                    <i class="bi bi-calendar-range"></i>
+                </span>
+                <div class="lh-sm">
+                    <small class="text-muted d-block fw-semibold" style="font-size: 0.7rem;">Periode evaluasi aktif</small>
+                    <strong class="text-dark small" id="head-period">Semester 2 – 2026</strong>
+                </div>
+                <span class="badge rounded-pill badge-soft-success">Aktif</span>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION A: PROGRESS PENILAIAN (3-STEP TIMELINE)                   -->
+        <!-- ================================================================= -->
+        <section class="portal-card p-3 p-lg-4 mb-4" id="progress" aria-labelledby="h-progress">
+            <div class="mb-4">
+                <h2 class="h6 fw-bold text-dark mb-0.5" id="h-progress">Progress Penilaian</h2>
+                <p class="text-muted small mb-0">Tahapan proses penilaian KPI Anda pada periode ini.</p>
+            </div>
+            <ol class="kpi-stepper" id="stepper"></ol>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION B: FORM SELF-ASSESSMENT                                   -->
+        <!-- ================================================================= -->
+        <section class="portal-card p-3 p-lg-4 mb-4" id="assessment" aria-labelledby="h-self">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
+                <div>
+                    <h2 class="h6 fw-bold text-dark mb-0.5" id="h-self">Self-Assessment</h2>
+                    <p class="text-muted small mb-0">Nilai pencapaian Anda sendiri pada setiap indikator KPI divisi.</p>
+                </div>
+                <div style="min-width: 230px;" id="prog-wrap">
+                    <div class="text-muted small mb-1">
+                        <strong class="text-dark" id="prog-count">0/0</strong> indikator dinilai &bull; skor terbobot <strong class="text-primary" id="prog-avg">&ndash;</strong>
+                    </div>
+                    <div class="progress" style="height: 8px; border-radius: 50rem; background-color: #f1f5f9;">
+                        <div class="progress-bar" id="prog-bar" role="progressbar" style="width: 0%; background-color: var(--leap-blue);"></div>
+                    </div>
+                </div>
+            </div>
+            <div id="assessment-body"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION C: HASIL PENILAIAN AKHIR                                 -->
+        <!-- ================================================================= -->
+        <section class="portal-card p-3 p-lg-4 mb-4" id="result" aria-labelledby="h-result">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                <div>
+                    <h2 class="h6 fw-bold text-dark mb-0.5" id="h-result">Hasil Penilaian Akhir</h2>
+                    <p class="text-muted small mb-0">Hasil evaluasi KPI resmi setelah seluruh tahapan selesai.</p>
+                </div>
+                <span id="result-badge"></span>
+            </div>
+            <div id="result-body"></div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- SECTION D: RIWAYAT PENILAIAN                                     -->
+        <!-- ================================================================= -->
+        <section class="portal-card p-3 p-lg-4" id="history" aria-labelledby="h-hist">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <div>
+                    <h2 class="h6 fw-bold text-dark mb-0.5" id="h-hist">Riwayat Penilaian</h2>
+                    <p class="text-muted small mb-0">Hasil evaluasi KPI dari periode sebelumnya.</p>
+                </div>
+                <div>
+                    <label class="visually-hidden" for="hist-filter">Filter tahun periode</label>
+                    <select class="form-select form-select-sm rounded-3 bg-light border fw-medium" id="hist-filter" style="min-width: 155px;">
+                        <option value="all">Semua Tahun</option>
+                        <option value="2026">2026</option>
+                        <option value="2025">2025</option>
+                    </select>
+                </div>
+            </div>
+            <div id="hist-body"></div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 4. INTERACTIVE BOOTSTRAP 5 MODALS                                     -->
+    <!-- ===================================================================== -->
+
+    <!-- MODAL 1: Detail Evaluasi KPI & Konfirmasi Pengiriman -->
+    <div class="modal fade" id="modalKpiDialog" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow" id="modalKpiContent"></div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Profil Karyawan Saya (Sinkron dengan index.html, absen.html & perizinan.html) -->
+    <div class="modal fade" id="modalProfilKaryawan" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold fs-6 mb-0">Profil &amp; Data Kepegawaian Saya</h5>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <div>
+                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                        </div>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Entitas &amp; Divisi</span>
+                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2 border-bottom">
+                        <span class="text-muted">Status Kontrak</span>
+                        <span class="fw-semibold text-success">PKWT Aktif (Berlaku s/d 30 Jun 2027)</span>
+                    </div>
+                    <div class="d-flex justify-content-between py-2">
+                        <span class="text-muted">Atasan Langsung</span>
+                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-secondary btn-sm px-4" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOOTSTRAP TOAST NOTIFICATION                                          -->
+    <!-- ===================================================================== -->
+    <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1090;">
+        <div id="leapToast" class="toast align-items-center border-0 rounded-4 shadow-lg text-bg-dark" role="alert" aria-live="assertive" aria-atomic="true">
+            <div class="d-flex px-2 py-1">
+                <div class="toast-body small fw-medium d-flex align-items-center gap-2" id="leapToastBody">
+                    <i class="bi bi-info-circle-fill text-info"></i>
+                    <span>Notifikasi portal</span>
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto shadow-none" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel pratinjau state: KHUSUS MOCKUP, hapus blok ini di versi produksi -->
+    <details class="mockup-drawer">
+        <summary><i class="bi bi-sliders"></i><span>Pratinjau state (mockup)</span></summary>
+        <div class="mockup-drawer-body small">
+            <div class="mb-2">
+                <label class="form-label fw-semibold text-dark mb-1" style="font-size: 0.75rem;" for="demo-stage">Tahap penilaian</label>
+                <select class="form-select form-select-sm rounded-3" id="demo-stage">
+                    <option value="not_started">Self-assessment belum dimulai</option>
+                    <option value="draft">Draft tersimpan</option>
+                    <option value="submitted">Terkirim, menunggu atasan</option>
+                    <option value="published">Hasil akhir terbit</option>
+                </select>
+            </div>
+            <div class="mb-2">
+                <label class="form-label fw-semibold text-dark mb-1" style="font-size: 0.75rem;" for="demo-division">Divisi karyawan</label>
+                <select class="form-select form-select-sm rounded-3" id="demo-division"></select>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="checkbox" id="demo-empty">
+                <label class="form-check-label fw-medium text-dark" style="font-size: 0.76rem;" for="demo-empty">Riwayat kosong</label>
+            </div>
+            <button type="button" class="btn btn-outline-secondary btn-sm w-100 rounded-3 fw-semibold mb-2" id="demo-reset">Reset data mockup</button>
+            <p class="text-muted mb-0" style="font-size: 0.68rem;">Panel ini hanya untuk melihat tampilan tiap kondisi. Di sistem asli, status diubah oleh atasan.</p>
+        </div>
+    </details>
+
+    <!-- Bootstrap 5.3.3 JS Bundle CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    (function () {
+        'use strict';
+
+        /* =====================================================================
+           1. DATA & KONFIGURASI KPI PER DIVISI
+           ===================================================================== */
+        const CONFIG = {
+            period: { label: 'Semester 2 – 2026', range: '1 Jul – 31 Des 2026', deadline: '30 Nov 2026' },
+            divisions: {
+                MIM: {
+                    name: 'Akademik & Kelas Digital (MIM)',
+                    short: 'MIM',
+                    indicators: [
+                        { id: 'disiplin',  name: 'Kedisiplinan',       desc: 'Ketepatan waktu hadir, kepatuhan pada jadwal kelas, dan ketaatan terhadap SOP yang berlaku.', weight: 20, target: 'Kehadiran tepat waktu minimal 95% dan tidak ada kelas terlambat dibuka.', sample: 'Hadir tepat waktu 22 dari 24 hari kerja di bulan terakhir, tidak ada kelas yang terlambat dibuka, dan selalu mengikuti briefing akademik pagi.' },
+                        { id: 'kualitas',  name: 'Kualitas Pekerjaan', desc: 'Ketelitian dan kesesuaian materi, laporan, serta administrasi kelas dengan standar akademik.', weight: 20, target: 'Minimal 95% materi dan laporan sesuai standar tanpa revisi mayor.', sample: 'Materi dan laporan kelas digital selesai sesuai template akademik. Revisi dari koordinator turun dari 6 menjadi 2 per bulan.' },
+                        { id: 'produktif', name: 'Produktivitas',      desc: 'Penyelesaian target kerja dan tugas tepat waktu sesuai beban kerja yang ditetapkan.', weight: 20, target: 'Selesaikan 100% target tugas dan modul sesuai tenggat.', sample: 'Seluruh jadwal kelas semester ini terpenuhi dan 14 modul digital baru dirilis sebelum tenggat.' },
+                        { id: 'tim',       name: 'Kerja Sama Tim',     desc: 'Kemampuan berkolaborasi, berkomunikasi, dan mendukung rekan lintas divisi.', weight: 20, target: 'Berpartisipasi aktif dalam minimal 2 kolaborasi lintas tim per periode.', sample: 'Aktif menggantikan kelas saat rekan berhalangan dan ikut menyusun rubrik penilaian bersama tim akademik.' },
+                        { id: 'tanggung',  name: 'Tanggung Jawab',     desc: 'Kepemilikan atas tugas, inisiatif menyelesaikan masalah, dan konsistensi tindak lanjut.', weight: 20, target: 'Selesaikan 100% tindak lanjut tugas sesuai tenggat tanpa pengingat.', sample: 'Menyelesaikan evaluasi kelas malam dan laporan kehadiran siswa tanpa perlu diingatkan.' }
+                    ]
+                },
+                MKT: {
+                    name: 'Marketing & Admisi',
+                    short: 'MKT',
+                    indicators: [
+                        { id: 'disiplin', name: 'Kedisiplinan', desc: 'Ketepatan waktu hadir dan kepatuhan pada jadwal kerja serta SOP admisi.', weight: 15, target: 'Kehadiran tepat waktu minimal 95% dan mengikuti seluruh rapat tim.', sample: 'Hadir tepat waktu dan selalu mengikuti rapat mingguan tim admisi.' },
+                        { id: 'leads',    name: 'Pencapaian Target Leads', desc: 'Jumlah calon siswa baru yang masuk dibandingkan target bulanan dan kuartalan.', weight: 25, target: 'Capai minimal 100% target leads bulanan dan kuartalan.', sample: 'Target leads kuartal ini tercapai 108% dari 240 calon siswa.' },
+                        { id: 'followup', name: 'Kualitas Follow-up', desc: 'Kecepatan respons dan ketepatan informasi kepada calon siswa dan orang tua.', weight: 20, target: 'Rata-rata respons pesan masuk di bawah 15 menit pada jam kerja.', sample: 'Rata-rata respons pesan masuk di bawah 15 menit pada jam kerja.' },
+                        { id: 'konten',   name: 'Kualitas Konten & Kampanye', desc: 'Kesesuaian konten dan kampanye dengan brand guideline serta hasil konversinya.', weight: 20, target: 'Jalankan minimal 3 kampanye sesuai brand guideline dan target konversi.', sample: 'Tiga kampanye promo semester berjalan sesuai jadwal dengan konversi di atas rata-rata.' },
+                        { id: 'tim',      name: 'Kerja Sama Tim', desc: 'Kolaborasi dengan divisi akademik dan tim marketing lain.', weight: 10, target: 'Sinkronkan jadwal kelas dengan tim akademik sebelum setiap promosi.', sample: 'Rutin menyinkronkan jadwal kelas baru dengan tim akademik sebelum promosi.' },
+                        { id: 'tanggung', name: 'Tanggung Jawab', desc: 'Kepemilikan atas tugas dan konsistensi tindak lanjut.', weight: 10, target: 'Kirim 100% laporan mingguan tepat waktu.', sample: 'Seluruh laporan mingguan terkirim tepat waktu.' }
+                    ]
+                },
+                HRGA: {
+                    name: 'HR & General Affairs',
+                    short: 'HR/GA',
+                    indicators: [
+                        { id: 'disiplin', name: 'Kedisiplinan', desc: 'Ketepatan waktu hadir dan kepatuhan pada SOP internal.', weight: 20, target: 'Kehadiran tepat waktu minimal 95% dan patuhi seluruh SOP internal.', sample: 'Hadir tepat waktu dan selalu menyiapkan ruang rapat sebelum jam mulai.' },
+                        { id: 'admin',    name: 'Ketepatan Administrasi', desc: 'Akurasi dan ketepatan waktu pengelolaan data karyawan, kontrak, dan inventaris.', weight: 30, target: 'Selesaikan rekap bulanan sebelum tanggal 3 dengan akurasi minimal 98%.', sample: 'Rekap absensi bulanan selesai sebelum tanggal 3 tanpa selisih data.' },
+                        { id: 'layanan',  name: 'Layanan kepada Karyawan', desc: 'Kecepatan dan kualitas respons terhadap permintaan karyawan.', weight: 25, target: 'Selesaikan minimal 90% permintaan karyawan dalam 1 hari kerja.', sample: 'Rata-rata permintaan karyawan diselesaikan dalam 1 hari kerja.' },
+                        { id: 'tanggung', name: 'Tanggung Jawab', desc: 'Kepemilikan atas tugas dan konsistensi tindak lanjut.', weight: 25, target: 'Selesaikan 100% tindak lanjut rapat HR/GA sesuai tenggat.', sample: 'Seluruh tindak lanjut rapat HR/GA selesai sesuai tenggat.' }
+                    ]
+                }
+            }
+        };
+
+        const SCALE = [
+            { v: 1, l: 'Sangat Kurang' },
+            { v: 2, l: 'Kurang' },
+            { v: 3, l: 'Cukup' },
+            { v: 4, l: 'Baik' },
+            { v: 5, l: 'Sangat Baik' }
+        ];
+
+        const PUBLISHED = {
+            atasan: 4.5,
+            fbAtasan: 'Kedisiplinan dan tanggung jawab sangat baik sepanjang semester. Pertahankan kualitas materi kelas digital dan mulai ambil peran lebih besar dalam mendampingi rekan baru.'
+        };
+
+        const HISTORY = [
+            {
+                id: '2026-S1', period: 'Semester 1 – 2026', year: 2026, date: '2026-07-20', score: 4.8, status: 'Selesai',
+                rows: [['Kedisiplinan', 5, 5], ['Kualitas Pekerjaan', 5, 5], ['Produktivitas', 4, 5], ['Kerja Sama Tim', 5, 4], ['Tanggung Jawab', 5, 5]],
+                fbAtasan: 'Kinerja konsisten dan sangat disiplin. Kualitas materi kelas digital meningkat jelas dibanding semester sebelumnya.'
+            },
+            {
+                id: '2025-S2', period: 'Semester 2 – 2025', year: 2025, date: '2026-01-22', score: 4.6, status: 'Selesai',
+                rows: [['Kedisiplinan', 5, 5], ['Kualitas Pekerjaan', 4, 5], ['Produktivitas', 4, 4], ['Kerja Sama Tim', 4, 4], ['Tanggung Jawab', 5, 5]],
+                fbAtasan: 'Tanggung jawab dan kedisiplinan menonjol. Produktivitas bisa ditingkatkan lewat perencanaan jadwal yang lebih awal.'
+            },
+            {
+                id: '2025-S1', period: 'Semester 1 – 2025', year: 2025, date: '2025-07-18', score: 4.2, status: 'Selesai',
+                rows: [['Kedisiplinan', 4, 4], ['Kualitas Pekerjaan', 4, 4], ['Produktivitas', 4, 4], ['Kerja Sama Tim', 5, 5], ['Tanggung Jawab', 4, 4]],
+                fbAtasan: 'Kerja sama tim sangat baik. Perlu meningkatkan ketelitian laporan kelas.'
+            }
+        ];
+
+        /* =====================================================================
+           2. UTILITIES & BOOTSTRAP TOAST / MODAL HELPERS
+           ===================================================================== */
+        const STORAGE_KEY = 'leap-kpi-karyawan-mockup-v1';
+        const $ = (s, r) => (r || document).querySelector(s);
+
+        function esc(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function f1(n) { return n.toFixed(1); }
+
+        function fmtDate(iso) {
+            if (!iso) return '–';
+            return new Date(iso).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+        }
+
+        function fmtDateTime(iso) {
+            return new Date(iso).toLocaleString('id-ID', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        }
+
+        function category(s) {
+            if (s >= 4.5) return { label: 'Sangat Baik', cls: 'badge-soft-success' };
+            if (s >= 3.5) return { label: 'Baik', cls: 'badge-soft-primary' };
+            if (s >= 2.5) return { label: 'Cukup', cls: 'badge-soft-warning' };
+            return { label: 'Perlu Perbaikan', cls: 'badge-soft-danger' };
+        }
+
+        function smoothScrollBehavior() {
+            return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        }
+
+        const leapToastEl = $('#leapToast');
+        const leapToastBody = $('#leapToastBody');
+        const leapToast = new bootstrap.Toast(leapToastEl, { delay: 3600 });
+
+        function triggerToast(msg, variant = 'dark') {
+            leapToastEl.className = `toast align-items-center border-0 rounded-4 shadow-lg text-bg-${variant}`;
+            const iconMap = {
+                success: 'bi-check-circle-fill',
+                warning: 'bi-exclamation-triangle-fill',
+                primary: 'bi-info-circle-fill',
+                danger: 'bi-exclamation-octagon-fill',
+                dark: 'bi-info-circle-fill'
+            };
+            leapToastBody.innerHTML = `<i class="bi ${iconMap[variant] || 'bi-info-circle-fill'}"></i><span>${esc(msg)}</span>`;
+            leapToast.show();
+        }
+
+        const kpiModalEl = $('#modalKpiDialog');
+        const kpiModal = new bootstrap.Modal(kpiModalEl);
+
+        function openKpiModal(html) {
+            $('#modalKpiContent').innerHTML = html;
+            kpiModal.show();
+        }
+
+        /* =====================================================================
+           3. STATE MANAGEMENT
+           ===================================================================== */
+        function sampleAnswers(div, full) {
+            const pat = [5, 4, 4, 5, 4, 4];
+            const out = {};
+            div.indicators.forEach((it, i) => {
+                if (full || i < Math.ceil(div.indicators.length / 2)) {
+                    out[it.id] = { score: pat[i % pat.length], note: it.sample };
+                }
+            });
+            return out;
+        }
+
+        function defaultState() {
+            const div = CONFIG.divisions.MIM;
+            return {
+                stage: 'draft',
+                divisionKey: 'MIM',
+                answers: sampleAnswers(div, false),
+                savedAt: new Date(Date.now() - 5 * 3600 * 1000).toISOString(),
+                submittedAt: null,
+                historyEmpty: false
+            };
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const s = JSON.parse(raw);
+                    if (s && s.stage && CONFIG.divisions[s.divisionKey]) {
+                        if (['calibration', 'revision'].includes(s.stage)) s.stage = 'submitted';
+                        if (['not_started', 'draft', 'submitted', 'published'].includes(s.stage)) return s;
+                    }
+                }
+            } catch (e) {}
+            return null;
+        }
+
+        function saveState() {
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+        }
+
+        let state = loadState() || defaultState();
+        let histFilter = 'all';
+
+        const division = () => CONFIG.divisions[state.divisionKey];
+        const inds = () => division().indicators;
+        const isEditable = () => ['not_started', 'draft'].includes(state.stage);
+        const submittedLike = () => ['submitted', 'published'].includes(state.stage);
+        const answeredList = () => inds().filter(i => state.answers[i.id] && state.answers[i.id].score);
+        const avgScore = () => {
+            const a = answeredList();
+            if (!a.length) return null;
+            const totalWeight = a.reduce((sum, i) => sum + i.weight, 0);
+            if (!totalWeight) return null;
+            return a.reduce((sum, i) => sum + state.answers[i.id].score * i.weight, 0) / totalWeight;
+        };
+        const hasAnyInput = () => inds().some(i => {
+            const a = state.answers[i.id];
+            return a && (a.score || (a.note && a.note.trim()));
+        });
+
+        function renderHeaderPeriod() {
+            $('#head-period').textContent = CONFIG.period.label;
+        }
+
+        /* =====================================================================
+           5. RENDER: PROGRESS PENILAIAN (3-STEP TIMELINE)
+           ===================================================================== */
+        const STEPS = [
+            { t: 'Self-Assessment', d: 'Karyawan mengisi penilaian mandiri berdasarkan indikator KPI divisinya.' },
+            { t: 'Penilaian Atasan', d: 'Atasan divisi melakukan penilaian terhadap karyawan.' },
+            { t: 'Hasil Akhir', d: 'Hasil evaluasi akhir diterbitkan oleh atasan dan dapat dilihat oleh karyawan.' }
+        ];
+
+        function getStepStates() {
+            return {
+                not_started: ['todo', 'pending', 'pending'],
+                draft:       ['active', 'pending', 'pending'],
+                submitted:   ['done', 'active', 'pending'],
+                published:   ['done', 'done', 'done']
+            }[state.stage];
+        }
+
+        function renderStepper() {
+            const st = getStepStates();
+            $('#stepper').innerHTML = STEPS.map((s, i) => {
+                const k = st[i];
+                let badgeHtml, dotHtml;
+                if (k === 'done') {
+                    badgeHtml = '<span class="badge rounded-pill badge-soft-success">Selesai</span>';
+                    dotHtml = '<i class="bi bi-check-lg"></i>';
+                } else if (k === 'active') {
+                    badgeHtml = '<span class="badge rounded-pill badge-soft-primary">Sedang Berlangsung</span>';
+                    dotHtml = i + 1;
+                } else {
+                    badgeHtml = '<span class="badge rounded-pill badge-soft-secondary">Belum Dimulai</span>';
+                    dotHtml = i + 1;
+                }
+
+                let metaHtml = '';
+                if (i === 0) {
+                    metaHtml = submittedLike()
+                        ? `<div class="text-muted mt-2" style="font-size: 0.74rem;"><i class="bi bi-clock me-1"></i>Dikirim ${fmtDate(state.submittedAt)}</div>`
+                        : `<div class="text-primary fw-semibold mt-2" style="font-size: 0.74rem;"><i class="bi bi-person-fill me-1"></i>Giliran Anda &bull; batas ${CONFIG.period.deadline}</div>`;
+                }
+
+                return `
+                    <li class="kpi-step ${k}" ${k === 'active' ? 'aria-current="step"' : ''}>
+                        <span class="kpi-step-dot">${dotHtml}</span>
+                        <div>
+                            <h3 class="fw-bold text-dark mt-1 mt-md-2 mb-1" style="font-size: 0.9rem;">${esc(s.t)}</h3>
+                            <p class="text-muted mb-2" style="font-size: 0.77rem;">${esc(s.d)}</p>
+                            ${badgeHtml}
+                            ${metaHtml}
+                        </div>
+                    </li>
+                `;
+            }).join('');
+        }
+
+        /* =====================================================================
+           6. RENDER: FORM SELF-ASSESSMENT
+           ===================================================================== */
+        function renderAssessment() {
+            const div = division();
+            const ed = isEditable();
+            const st = state.stage;
+            let html = '';
+
+            // 3 Info Meta Boxes
+            html += `
+                <div class="row g-2 g-md-3 mb-3">
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="text-muted fw-semibold mb-1" style="font-size: 0.73rem;"><i class="bi bi-calendar3 me-1.5"></i>Periode Evaluasi</div>
+                            <div class="fw-bold text-dark small">${esc(CONFIG.period.label)}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="text-muted fw-semibold mb-1" style="font-size: 0.73rem;"><i class="bi bi-building me-1.5"></i>Divisi Karyawan</div>
+                            <div class="fw-bold text-dark small">${esc(div.name)}</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="p-3 rounded-3 bg-light border h-100">
+                            <div class="text-muted fw-semibold mb-1" style="font-size: 0.73rem;"><i class="bi bi-clock-history me-1.5"></i>Batas Pengisian</div>
+                            <div class="fw-bold text-dark small">${esc(CONFIG.period.deadline)}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Status / Locked Alert Banner
+            if (!ed) {
+                html += `
+                    <div class="alert alert-secondary border rounded-3 py-2.5 px-3 mb-3 small d-flex gap-2 align-items-start" role="status">
+                        <i class="bi bi-lock-fill fs-6 mt-0.5"></i>
+                        <div>
+                            <strong class="d-block">Self-assessment sudah dikirim pada ${fmtDate(state.submittedAt)}</strong>
+                            <span>Penilaian tidak dapat diubah setelah dikirim.</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Instructions Banner when editable
+            if (ed) {
+                html += `
+                    <div class="alert alert-primary border-primary-subtle bg-primary-subtle text-primary-emphasis rounded-3 py-3 px-3 mb-3 small d-flex gap-2 align-items-start">
+                        <i class="bi bi-info-circle-fill fs-6 mt-0.5"></i>
+                        <div>
+                            <strong class="d-block mb-1">Petunjuk pengisian penilaian</strong>
+                            <ol class="ps-3 mb-2">
+                                <li>Beri skor 1–5 pada setiap indikator berdasarkan pencapaian nyata selama periode ini.</li>
+                                <li>Isi catatan atau bukti pendukung (angka, tanggal, atau tautan dokumen) agar atasan mudah memahami penilaian Anda.</li>
+                                <li>Gunakan <strong>Simpan Draft</strong> jika belum selesai. Penilaian baru terkirim setelah Anda menekan <strong>Kirim Penilaian</strong>.</li>
+                                <li>Setelah dikirim, penilaian tidak dapat diubah.</li>
+                            </ol>
+                            <div class="d-flex flex-wrap gap-2 pt-1 border-top border-primary-subtle" style="font-size: 0.74rem;">
+                                ${SCALE.map(s => `<span class="badge bg-white text-primary-emphasis border border-primary-subtle fw-medium"><strong>${s.v}</strong> = ${s.l}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Indicator Cards List
+            html += `<div class="d-flex flex-column gap-3 ${ed ? '' : 'locked-list'}">`;
+            html += div.indicators.map((it, i) => {
+                const a = state.answers[it.id] || {};
+                const name = `score-${it.id}`;
+                const note = a.note || '';
+
+                const optsHtml = SCALE.map(s => `
+                    <label class="score-option">
+                        <input type="radio" name="${name}" value="${s.v}" ${a.score === s.v ? 'checked' : ''} ${ed ? '' : 'disabled'}>
+                        <span class="score-option-box">
+                            <span class="num">${s.v}</span>
+                            <span class="lbl">${s.l}</span>
+                        </span>
+                    </label>
+                `).join('');
+
+                return `
+                    <article class="kpi-ind-card" data-id="${it.id}">
+                        <div class="d-flex align-items-start gap-2.5 mb-3">
+                            <span class="kpi-ind-num">${i + 1}</span>
+                            <div class="flex-grow-1">
+                                <h3 class="fw-bold text-dark mb-1" style="font-size: 0.94rem;">${esc(it.name)}</h3>
+                                <p class="text-muted small mb-0">${esc(it.desc)}</p>
+                                <p class="small text-dark mt-2 mb-0"><strong>Target:</strong> ${esc(it.target)}</p>
+                            </div>
+                        </div>
+
+                        <fieldset class="mb-3">
+                            <legend class="form-label small fw-semibold text-muted mb-2">Skor penilaian mandiri</legend>
+                            <div class="score-grid">${optsHtml}</div>
+                            <div class="text-danger fw-semibold small mt-2 err-msg" hidden>
+                                <i class="bi bi-exclamation-circle-fill me-1"></i>Pilih skor 1–5 untuk indikator ini.
+                            </div>
+                        </fieldset>
+
+                        <div class="note-field">
+                            <label class="form-label small fw-semibold text-muted" for="note-${it.id}">Catatan / bukti pendukung</label>
+                            <textarea class="form-control form-control-sm rounded-3" id="note-${it.id}" rows="2" maxlength="500" ${ed ? '' : 'readonly'} placeholder="${ed ? 'Jelaskan pencapaian Anda, mis. angka, tanggal, atau tautan bukti pendukung.' : 'Tidak ada catatan.'}">${esc(note)}</textarea>
+                            ${ed ? `<div class="text-end text-muted mt-1 count-label" style="font-size: 0.72rem;">${note.length}/500</div>` : ''}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            html += `</div>`;
+
+            // Form Action Footer
+            if (ed) {
+                html += `
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4 pt-3 border-top">
+                        <div class="text-muted small" id="saved-text"></div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="button" class="btn btn-outline-secondary btn-sm px-3 py-2 rounded-3 fw-semibold d-inline-flex align-items-center gap-2" data-action="save">
+                                <i class="bi bi-floppy"></i>
+                                <span>Simpan Draft</span>
+                            </button>
+                            <button type="button" class="btn btn-leap-primary btn-sm px-4 py-2 rounded-3 fw-semibold d-inline-flex align-items-center gap-2" data-action="submit">
+                                <i class="bi bi-send"></i>
+                                <span>Kirim Penilaian</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="mt-4 pt-3 border-top text-muted small d-flex align-items-center gap-2">
+                        <i class="bi bi-lock-fill"></i>
+                        <span>Penilaian terkunci sejak ${fmtDateTime(state.submittedAt)}</span>
+                    </div>
+                `;
+            }
+
+            $('#assessment-body').innerHTML = html;
+            updateSavedText();
+            updateProgressBar();
+        }
+
+        function updateSavedText() {
+            const el = $('#saved-text');
+            if (!el) return;
+            el.innerHTML = state.savedAt
+                ? `<i class="bi bi-check-circle-fill text-success me-1.5"></i>Draft terakhir disimpan ${fmtDateTime(state.savedAt)}`
+                : `<i class="bi bi-info-circle me-1.5"></i>Belum ada draft tersimpan`;
+        }
+
+        function updateProgressBar() {
+            const n = inds().length;
+            const c = answeredList().length;
+            const a = avgScore();
+            $('#prog-count').textContent = `${c}/${n}`;
+            $('#prog-avg').textContent = a === null ? '–' : f1(a);
+            $('#prog-bar').style.width = `${n ? Math.round((c / n) * 100) : 0}%`;
+        }
+
+        /* =====================================================================
+           7. RENDER: HASIL PENILAIAN AKHIR
+           ===================================================================== */
+        function renderResult() {
+            const st = state.stage;
+            const pub = st === 'published';
+            const a = avgScore();
+            const n = inds().length;
+
+            $('#result-badge').innerHTML = pub
+                ? '<span class="badge rounded-pill badge-soft-success"><i class="bi bi-shield-check me-1"></i>Resmi Terbit</span>'
+                : '<span class="badge rounded-pill badge-soft-secondary"><i class="bi bi-lock-fill me-1"></i>Belum Terbit</span>';
+
+            const waitBanner = {
+                not_started: ['Menunggu Self-Assessment', 'Selesaikan dan kirim self-assessment Anda agar atasan dapat melanjutkan penilaian.'],
+                draft:       ['Menunggu Self-Assessment', 'Selesaikan dan kirim self-assessment Anda agar atasan dapat melanjutkan penilaian.'],
+                submitted:   ['Menunggu Penilaian Atasan', 'Self-assessment Anda sudah diterima. Atasan divisi akan memberikan penilaian.']
+            }[st];
+
+            let html = '';
+            if (!pub) {
+                html += `
+                    <div class="alert alert-primary border-primary-subtle bg-primary-subtle text-primary-emphasis rounded-3 py-2.5 px-3 mb-3 small d-flex gap-2 align-items-start" role="status">
+                        <i class="bi bi-clock-fill fs-6 mt-0.5"></i>
+                        <div>
+                            <strong class="d-block">${waitBanner[0]}</strong>
+                            <span>${waitBanner[1]} Skor akhir dan feedback tampil setelah atasan menerbitkan hasil evaluasi.</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const buildLockedTile = (label, biIcon, txt, sub) => `
+                <div class="col">
+                    <div class="p-3 rounded-4 border bg-white h-100">
+                        <div class="text-muted small fw-semibold mb-2"><i class="bi ${biIcon} me-1.5"></i>${esc(label)}</div>
+                        <div class="fw-bold text-secondary fs-6 my-2"><i class="bi bi-lock-fill me-1.5"></i>${esc(txt)}</div>
+                        <div class="text-muted" style="font-size: 0.74rem;">${esc(sub)}</div>
+                    </div>
+                </div>
+            `;
+
+            const buildScoreTile = (label, biIcon, val, sub) => `
+                <div class="col">
+                    <div class="p-3 rounded-4 border bg-white h-100">
+                        <div class="text-muted small fw-semibold mb-1"><i class="bi ${biIcon} me-1.5"></i>${esc(label)}</div>
+                        <div class="fs-3 fw-bold text-dark my-1">${f1(val)} <small class="fs-6 text-muted fw-normal">/ 5.0</small></div>
+                        <div class="text-muted" style="font-size: 0.74rem;">${esc(sub)}</div>
+                    </div>
+                </div>
+            `;
+
+            const selfTile = (submittedLike() && a !== null)
+                ? buildScoreTile('Skor Self-Assessment', 'bi-person-check', a, `Skor terbobot dari ${n} indikator`)
+                : buildLockedTile('Skor Self-Assessment', 'bi-person-check', 'Belum dikirim', 'Kirim self-assessment Anda');
+
+            let mgrTile, finTile;
+            if (pub) {
+                const cat = category(PUBLISHED.atasan);
+                mgrTile = buildScoreTile('Skor Penilaian Atasan', 'bi-person-badge', PUBLISHED.atasan, 'Penilaian atasan divisi');
+                finTile = `
+                    <div class="col">
+                        <div class="p-3 result-tile-final h-100 shadow-sm">
+                            <div class="small fw-semibold opacity-75 mb-1"><i class="bi bi-award-fill me-1.5"></i>Skor Akhir KPI</div>
+                            <div class="fs-3 fw-bold my-1">${f1(PUBLISHED.atasan)} <small class="fs-6 opacity-75 fw-normal">/ 5.0</small></div>
+                            <span class="badge rounded-pill bg-white bg-opacity-25 text-white mb-1">${cat.label}</span>
+                            <div class="opacity-75" style="font-size: 0.73rem;">Diambil langsung dari skor penilaian atasan</div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                mgrTile = buildLockedTile('Skor Penilaian Atasan', 'bi-person-badge', 'Menunggu', 'Skor tampil setelah atasan menerbitkan hasil');
+                finTile = `
+                    <div class="col">
+                        <div class="p-3 result-tile-final h-100 shadow-sm">
+                            <div class="small fw-semibold opacity-75 mb-2"><i class="bi bi-award-fill me-1.5"></i>Skor Akhir KPI</div>
+                            <div class="fw-bold fs-6 my-2"><i class="bi bi-lock-fill me-1.5"></i>Belum terbit</div>
+                            <div class="opacity-75" style="font-size: 0.74rem;">Kategori hasil akan muncul di sini</div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            html += `<div class="row row-cols-1 row-cols-md-3 g-3 mb-3">${selfTile}${mgrTile}${finTile}</div>`;
+
+            if (pub) {
+                html += `
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <div class="p-3 rounded-4 bg-light border h-100">
+                                <div class="d-flex align-items-center gap-2.5 mb-2">
+                                    <span class="icon-box-soft bg-primary-subtle text-primary" style="width: 34px; height: 34px; min-width: 34px; font-size: 0.95rem;">
+                                        <i class="bi bi-chat-left-text"></i>
+                                    </span>
+                                    <div class="lh-sm">
+                                        <strong class="d-block small text-dark">Feedback Atasan</strong>
+                                        <small class="text-muted" style="font-size: 0.72rem;">Atasan divisi</small>
+                                    </div>
+                                </div>
+                                <p class="small text-secondary mb-0">${esc(PUBLISHED.fbAtasan)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                html += `
+                    <div class="p-3 rounded-4 bg-light border border-secondary-subtle d-flex align-items-center gap-3 small text-muted" style="border-style: dashed !important;">
+                        <i class="bi bi-lock-fill fs-5 text-secondary"></i>
+                        <div>
+                            <strong class="d-block text-dark">Catatan &amp; feedback belum tersedia</strong>
+                            <span>Feedback dari atasan ditampilkan setelah hasil evaluasi diterbitkan.</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            $('#result-body').innerHTML = html;
+        }
+
+        /* =====================================================================
+           8. RENDER: RIWAYAT PENILAIAN
+           ===================================================================== */
+        function renderHistory() {
+            const sel = $('#hist-filter');
+            sel.disabled = state.historyEmpty;
+            const list = state.historyEmpty ? [] : HISTORY.filter(h => histFilter === 'all' || String(h.year) === histFilter);
+            const container = $('#hist-body');
+
+            if (!list.length) {
+                const isNone = state.historyEmpty;
+                container.innerHTML = `
+                    <div class="text-center py-5 px-3 border rounded-4 bg-light">
+                        <span class="icon-box-soft bg-primary-subtle text-primary mb-2" style="width: 48px; height: 48px; font-size: 1.35rem;">
+                            <i class="bi ${isNone ? 'bi-clock-history' : 'bi-inbox'}"></i>
+                        </span>
+                        <h3 class="h6 fw-bold text-dark mb-1">${isNone ? 'Belum ada riwayat penilaian' : 'Tidak ada riwayat untuk filter ini'}</h3>
+                        <p class="text-muted small mx-auto mb-0" style="max-width: 420px;">
+                            ${isNone ? 'Hasil evaluasi KPI akan muncul di sini setelah periode penilaian pertama Anda selesai dan diterbitkan oleh atasan.' : 'Coba pilih tahun lain untuk melihat riwayat evaluasi Anda.'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="table-responsive">
+                    <table class="table table-leap align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Periode Evaluasi</th>
+                                <th>Tanggal Evaluasi</th>
+                                <th>Skor Akhir</th>
+                                <th>Kategori Hasil</th>
+                                <th>Status</th>
+                                <th class="text-end">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${list.map(h => {
+                                const cat = category(h.score);
+                                return `
+                                    <tr>
+                                        <td class="fw-bold text-dark">${esc(h.period)}</td>
+                                        <td class="text-nowrap">${fmtDate(h.date)}</td>
+                                        <td class="text-nowrap"><strong class="text-dark">${f1(h.score)}</strong> <span class="text-muted">/ 5.0</span></td>
+                                        <td><span class="badge rounded-pill ${cat.cls}">${cat.label}</span></td>
+                                        <td><span class="badge rounded-pill badge-soft-success">${esc(h.status)}</span></td>
+                                        <td class="text-end">
+                                            <button type="button" class="btn btn-light border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.75rem;" data-action="detail" data-id="${h.id}">
+                                                Lihat Detail
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `;
+                            }).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           9. ACTIONS: SAVE DRAFT, SUBMIT & VIEW DETAIL MODAL
+           ===================================================================== */
+        function saveDraft() {
+            if (!hasAnyInput()) {
+                triggerToast('Isi minimal satu skor atau catatan sebelum menyimpan draft.', 'danger');
+                return;
+            }
+            if (state.stage === 'not_started') state.stage = 'draft';
+            state.savedAt = new Date().toISOString();
+            saveState();
+            renderHeaderPeriod();
+            renderStepper();
+            updateSavedText();
+            triggerToast('Draft tersimpan. Anda bisa melanjutkan nanti.', 'success');
+        }
+
+        function trySubmit() {
+            const missing = inds().filter(i => !(state.answers[i.id] && state.answers[i.id].score));
+            if (missing.length) {
+                missing.forEach(i => {
+                    const card = $(`.kpi-ind-card[data-id="${i.id}"]`);
+                    card.classList.add('has-error');
+                    $('.err-msg', card).hidden = false;
+                });
+                $(`.kpi-ind-card[data-id="${missing[0].id}"]`).scrollIntoView({ behavior: smoothScrollBehavior(), block: 'center' });
+                triggerToast(`Masih ada ${missing.length} indikator yang belum diberi skor.`, 'danger');
+                return;
+            }
+
+            openKpiModal(`
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0">Kirim penilaian ke atasan?</h5>
+                        <small class="text-muted">${inds().length} indikator &bull; skor terbobot ${f1(avgScore())}</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="alert alert-warning border-warning-subtle rounded-3 mb-0 d-flex gap-2 align-items-start">
+                        <i class="bi bi-exclamation-triangle-fill fs-6 mt-0.5"></i>
+                        <div>
+                            <strong class="d-block">Penilaian tidak dapat diubah</strong>
+                            <span>Setelah dikirim, skor dan catatan tidak dapat diubah.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-outline-secondary btn-sm px-3 fw-semibold" data-bs-dismiss="modal">Periksa Lagi</button>
+                    <button type="button" class="btn btn-leap-primary btn-sm px-4 fw-semibold d-inline-flex align-items-center gap-2" data-action="confirm-submit">
+                        <i class="bi bi-send"></i>
+                        <span>Ya, Kirim Penilaian</span>
+                    </button>
+                </div>
+            `);
+        }
+
+        function doSubmit() {
+            state.stage = 'submitted';
+            state.submittedAt = new Date().toISOString();
+            saveState();
+            kpiModal.hide();
+            renderAll();
+            triggerToast('Self-assessment berhasil dikirim kepada atasan.', 'success');
+            $('#progress').scrollIntoView({ behavior: smoothScrollBehavior(), block: 'start' });
+        }
+
+        function openDetailModal(id) {
+            const h = HISTORY.find(x => x.id === id);
+            if (!h) return;
+            const cat = category(h.score);
+
+            openKpiModal(`
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <h5 class="modal-title fw-bold fs-6 mb-0">Detail Evaluasi KPI</h5>
+                        <small class="text-muted">${esc(h.period)} &bull; dievaluasi ${fmtDate(h.date)}</small>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4 small">
+                    <div class="row g-2 mb-3">
+                        <div class="col-4">
+                            <div class="p-2.5 px-3 rounded-3 bg-light border">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">SKOR AKHIR</span>
+                                <strong class="fs-6 text-dark">${f1(h.score)} / 5.0</strong>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2.5 px-3 rounded-3 bg-light border">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">KATEGORI</span>
+                                <span class="badge rounded-pill ${cat.cls} mt-1">${cat.label}</span>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="p-2.5 px-3 rounded-3 bg-light border">
+                                <span class="text-muted d-block" style="font-size: 0.7rem;">STATUS</span>
+                                <strong class="text-success d-block mt-1">${esc(h.status)}</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive border rounded-3 mb-3">
+                        <table class="table table-leap align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Indikator</th>
+                                    <th class="text-center">Skor Self</th>
+                                    <th class="text-center">Skor Akhir (Atasan)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${h.rows.map(r => `
+                                    <tr>
+                                        <td class="fw-medium text-dark">${esc(r[0])}</td>
+                                        <td class="text-center">${r[1]}</td>
+                                        <td class="text-center fw-bold text-primary">${r[2]}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="row g-2">
+                        <div class="col-12">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <strong class="d-block text-dark mb-1">Feedback Atasan</strong>
+                                <span class="text-secondary">${esc(h.fbAtasan)}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top bg-light px-4 py-2">
+                    <button type="button" class="btn btn-leap-primary btn-sm px-4 fw-semibold" data-bs-dismiss="modal">Tutup</button>
+                </div>
+            `);
+        }
+
+        /* =====================================================================
+           10. MOCKUP PREVIEW STATE SWITCHER & EVENT LISTENERS
+           ===================================================================== */
+        function applyStage(stage) {
+            const div = division();
+            state.stage = stage;
+            if (stage === 'not_started') {
+                state.answers = {};
+                state.submittedAt = null;
+                state.savedAt = null;
+            } else if (['submitted', 'published'].includes(stage)) {
+                if (answeredList().length < div.indicators.length) state.answers = sampleAnswers(div, true);
+                state.submittedAt = state.submittedAt || new Date().toISOString();
+            } else {
+                if (!hasAnyInput()) state.answers = sampleAnswers(div, false);
+                state.savedAt = state.savedAt || new Date().toISOString();
+            }
+            saveState();
+            renderAll();
+        }
+
+        document.addEventListener('change', e => {
+            const t = e.target;
+            if (t.matches('.score-option input')) {
+                const card = t.closest('.kpi-ind-card');
+                const id = card.dataset.id;
+                (state.answers[id] = state.answers[id] || {}).score = Number(t.value);
+                card.classList.remove('has-error');
+                $('.err-msg', card).hidden = true;
+                updateProgressBar();
+            } else if (t.id === 'hist-filter') {
+                histFilter = t.value;
+                renderHistory();
+            } else if (t.id === 'demo-stage') {
+                applyStage(t.value);
+            } else if (t.id === 'demo-division') {
+                state.divisionKey = t.value;
+                state.answers = {};
+                state.submittedAt = null;
+                applyStage(state.stage);
+            } else if (t.id === 'demo-empty') {
+                state.historyEmpty = t.checked;
+                saveState();
+                renderHistory();
+            }
+        });
+
+        document.addEventListener('input', e => {
+            const t = e.target;
+            if (t.matches('.note-field textarea')) {
+                const id = t.closest('.kpi-ind-card').dataset.id;
+                (state.answers[id] = state.answers[id] || {}).note = t.value;
+                const countEl = $('.count-label', t.closest('.note-field'));
+                if (countEl) countEl.textContent = `${t.value.length}/500`;
+            }
+        });
+
+        document.addEventListener('click', e => {
+            const btn = e.target.closest('[data-action]');
+            if (!btn) return;
+            const act = btn.dataset.action;
+            if (act === 'save') saveDraft();
+            else if (act === 'submit') trySubmit();
+            else if (act === 'detail') openDetailModal(btn.dataset.id);
+            else if (act === 'confirm-submit') doSubmit();
+        });
+
+        $('#demo-reset').addEventListener('click', () => {
+            try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+            state = defaultState();
+            histFilter = 'all';
+            $('#hist-filter').value = 'all';
+            renderAll();
+            triggerToast('Data mockup dikembalikan ke kondisi awal.', 'primary');
+        });
+
+        function renderAll() {
+            renderHeaderPeriod();
+            renderStepper();
+            renderAssessment();
+            renderResult();
+            renderHistory();
+            $('#demo-stage').value = state.stage;
+            $('#demo-division').value = state.divisionKey;
+            $('#demo-empty').checked = state.historyEmpty;
+        }
+
+        $('#demo-division').innerHTML = Object.keys(CONFIG.divisions)
+            .map(k => `<option value="${k}">${esc(CONFIG.divisions[k].name)} (${CONFIG.divisions[k].indicators.length} indikator)</option>`)
+            .join('');
+
+        renderAll();
+    })();
+    </script>
+</body>
+</html>

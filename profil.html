@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya — Portal Karyawan LEAP Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons 1.11.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --leap-primary: #3958c8;
+            --leap-primary-dark: #2842a3;
+            --leap-navy: #162a78;
+            --leap-primary-soft: #eef2ff;
+            --leap-bg: #f8fafc;
+            --leap-border: #e2e8f0;
+            --leap-text-main: #0f172a;
+            --leap-text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--leap-bg);
+            color: var(--leap-text-main);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, .font-jakarta {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* =========================================================
+           1. TOP HEADER & HORIZONTAL BLUE NAVBAR (KONSISTEN PORTAL LEAP)
+           ========================================================= */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.7rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, #172554 0%, #1d63ed 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 3px 8px rgba(29, 99, 237, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.8rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.45rem;
+            background-color: #ffffff;
+            color: #475569;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.16s ease;
+        }
+
+        .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .leap-avatar-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .leap-avatar-sm img,
+        .profile-avatar-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Account Dropdown Styling */
+        .leap-account-dropdown {
+            min-width: 245px;
+            border: 1px solid var(--leap-border);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14);
+            padding: 0;
+            overflow: hidden;
+            margin-top: 10px !important;
+        }
+
+        .leap-account-dropdown .dropdown-item {
+            padding: 0.65rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .leap-account-dropdown .dropdown-item.active-profile-item {
+            background-color: #eff6ff;
+            color: var(--leap-primary);
+            font-weight: 600;
+        }
+
+        .leap-blue-navbar {
+            background-color: var(--leap-primary);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            text-decoration: none;
+            transition: background-color 0.16s ease, color 0.16s ease;
+        }
+
+        .leap-blue-navbar a.nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        .self-service-edit-form {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .self-service-edit-form .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        /* =========================================================
+           2. CARDS, HERO BANNER & PROFILE TABS
+           ========================================================= */
+        .leap-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03), 0 1px 2px rgba(15, 23, 42, 0.02);
+        }
+
+        .profile-hero-full {
+            background: linear-gradient(125deg, var(--leap-navy) 0%, #2443b3 55%, var(--leap-primary) 100%);
+            border-radius: 16px;
+            color: #ffffff;
+            box-shadow: 0 10px 24px -8px rgba(22, 42, 120, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-avatar-lg {
+            width: 92px;
+            height: 92px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border: 3px solid rgba(255, 255, 255, 0.45);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .btn-leap-primary {
+            background-color: var(--leap-primary);
+            border-color: var(--leap-primary);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.835rem;
+            border-radius: 10px;
+            padding: 0.55rem 1.05rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-leap-primary:hover {
+            background-color: var(--leap-primary-dark);
+            border-color: var(--leap-primary-dark);
+            color: #ffffff;
+        }
+
+        .btn-leap-outline {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.835rem;
+            border-radius: 10px;
+            padding: 0.55rem 1.05rem;
+            transition: all 0.15s ease;
+        }
+
+        .btn-leap-outline:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            color: var(--leap-primary);
+        }
+
+        /* Read-Only Field Display Box */
+        .readonly-field-box {
+            background-color: #f8fafc;
+            border: 1px solid #edf2f7;
+            border-radius: 12px;
+            padding: 0.75rem 0.95rem;
+            height: 100%;
+        }
+
+        .readonly-label {
+            font-size: 0.735rem;
+            font-weight: 500;
+            color: var(--leap-text-muted);
+            margin-bottom: 0.2rem;
+            display: block;
+        }
+
+        .readonly-value {
+            font-size: 0.885rem;
+            font-weight: 600;
+            color: var(--leap-text-main);
+            margin-bottom: 0;
+            word-break: break-word;
+        }
+
+        /* Status Badges */
+        .badge-soft-success {
+            background-color: #dcfce7;
+            color: #15803d;
+            font-weight: 600;
+        }
+
+        .badge-soft-primary {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .badge-soft-warning {
+            background-color: #fef3c7;
+            color: #b45309;
+            font-weight: 600;
+        }
+
+        .badge-soft-danger {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            font-weight: 600;
+        }
+
+        .badge-soft-secondary {
+            background-color: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+        }
+
+        /* Table Styling */
+        .leap-table thead th {
+            background-color: #f8fafc;
+            color: #475569;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.85rem 1rem;
+            white-space: nowrap;
+        }
+
+        .leap-table tbody td {
+            font-size: 0.845rem;
+            vertical-align: middle;
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .leap-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Document Preview Sheet inside Modal */
+        .doc-preview-sheet {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+        }
+
+        /* Empty State Box */
+        .empty-state-box {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 14px;
+        }
+
+        .empty-state-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            background-color: #eef2ff;
+            color: var(--leap-primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. HEADER PUTIH & NAVBAR BIRU UTAMA (TANPA MENU PROFIL DI NAVBAR)
+         ===================================================================== -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+                
+                <!-- Brand Logo Leap Surabaya -->
+                <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+                    <div class="leap-brand-icon">
+                        <i class="bi bi-book-half"></i>
+                    </div>
+                    <div>
+                        <div class="fw-bold text-dark lh-sm" style="font-size: 1.05rem; letter-spacing: -0.2px;">Leap Surabaya</div>
+                        <div class="text-muted lh-sm d-none d-sm-block" style="font-size: 0.71rem;">English &amp; Digital Class &bull; HRIS</div>
+                    </div>
+                </a>
+
+                <!-- Right Header Controls: Notifikasi, Role Switcher, & Dropdown Akun -->
+                <div class="d-flex align-items-center gap-3">
+                    
+                    <!-- Notification Bell Dropdown -->
+                    <div class="dropdown">
+                        <button class="notification-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" title="Notifikasi" id="notifDropdownTrigger" aria-label="Notifikasi">
+                            <i class="bi bi-bell"></i>
+                            <span id="notifBellDot" class="notification-dot" aria-hidden="true"></span>
+                        </button>
+                        <div class="dropdown-menu dropdown-menu-end leap-account-dropdown" style="width: 330px;">
+                            <div class="px-3 py-2.5 border-bottom d-flex justify-content-between align-items-center bg-light">
+                                <span class="fw-bold small text-dark">Notifikasi HRIS</span>
+                                <span id="notifCountBadge" class="badge rounded-pill badge-soft-primary" style="font-size: 0.68rem;">1 Baru</span>
+                            </div>
+                            <div id="notifListContainer" style="max-height: 290px; overflow-y: auto;">
+                                <!-- Dirender dinamis via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Role Switcher (Karyawan) -->
+                    <div class="dropdown d-none d-sm-block">
+                        <button class="role-switcher-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
+                            <i class="bi bi-person text-secondary"></i>
+                            <span>Karyawan</span>
+                            <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3" style="font-size: 0.82rem;">
+                            <li>
+                                <span class="dropdown-item active bg-primary bg-opacity-10 text-primary fw-semibold d-flex justify-content-between align-items-center">
+                                    Karyawan <i class="bi bi-check2"></i>
+                                </span>
+                            </li>
+                            <li>
+                                <button class="dropdown-item text-muted" type="button" onclick="showToast('Halaman ini dikhususkan untuk role Karyawan.', 'info')">
+                                    Supervisor / PIC
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- User Account Trigger (SATU-SATUNYA JALUR MENUJU PROFIL SAYA) -->
+                    <div class="dropdown">
+                        <button class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="accountDropdownBtn">
+                            <div class="leap-avatar-sm" id="headerAvatarSm">CA</div>
+                            <div class="d-none d-sm-block lh-sm">
+                                <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                                <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
+                            </div>
+                            <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                        </button>
+
+                        <!-- Dropdown Akun Konsisten -->
+                        <ul class="dropdown-menu dropdown-menu-end leap-account-dropdown" aria-labelledby="accountDropdownBtn">
+                            <li class="px-3.5 py-3 border-bottom bg-white">
+                                <div class="fw-bold text-dark" style="font-size: 0.9rem;">Coba Akun</div>
+                                <div class="text-muted mt-0.5" style="font-size: 0.75rem; line-height: 1.35;">
+                                    LEAP-MIM-2026-042 •<br>Karyawan
+                                </div>
+                            </li>
+                            <li class="py-1 border-bottom">
+                                <a class="dropdown-item active-profile-item" href="profil.html">
+                                    <i class="bi bi-person-circle fs-6 text-primary"></i>
+                                    <span>Profil Saya</span>
+                                    <span class="badge rounded-pill badge-soft-primary ms-auto" style="font-size: 0.65rem;">Aktif</span>
+                                </a>
+                            </li>
+                            <li class="py-1">
+                                <button class="dropdown-item text-danger" type="button" data-bs-toggle="modal" data-bs-target="#logoutModal">
+                                    <i class="bi bi-box-arrow-right fs-6"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+            <div class="container-xl px-3 px-md-4">
+                <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+                <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#leapBlueNavMenu" aria-controls="leapBlueNavMenu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="bi bi-list fs-5"></i>
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-center" id="leapBlueNavMenu">
+                    <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="bi bi-grid-fill"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="absen.html">
+                                <i class="bi bi-calendar2-check"></i>
+                                <span>Absensi</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="perizinan.html">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span>Perizinan &amp; Lembur</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="Penilaian.html">
+                                <i class="bi bi-graph-up-arrow"></i>
+                                <span>Penilaian KPI</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="pelatihan.html">
+                                <i class="bi bi-mortarboard"></i>
+                                <span>Employee Development</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="sop.html">
+                                <i class="bi bi-journal-bookmark"></i>
+                                <span>SOP &amp; Dokumen</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+    </nav>
+
+    <!-- =====================================================================
+         2. MAIN CONTENT CONTAINER
+         ===================================================================== -->
+    <main class="container-xl py-4 px-3 px-md-4 flex-grow-1">
+
+        <!-- Breadcrumb & Header Title -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-4">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-1" style="font-size: 0.78rem;">
+                        <li class="breadcrumb-item">
+                            <a href="index.html" class="text-decoration-none text-muted">Portal Karyawan</a>
+                        </li>
+                        <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">Profil Saya</li>
+                    </ol>
+                </nav>
+                <h1 class="h3 fw-bold text-dark mb-1">Profil Karyawan</h1>
+                <p class="text-muted mb-0" style="font-size: 0.85rem;">Kelola dan pantau informasi kepegawaian, kontak darurat, dokumen resmi, serta riwayat pengajuan perubahan data Anda.</p>
+            </div>
+
+            <!-- Badge Akses Karyawan (Seragam dengan Halaman SOP & Dokumen) -->
+            <div class="align-self-start align-self-md-end">
+                <span class="d-inline-flex align-items-center gap-2 px-3 py-2 bg-white border rounded-pill shadow-xs fw-semibold text-dark" style="font-size: 0.76rem;">
+                    <i class="bi bi-shield-check text-primary"></i>
+                    <span>Akses Karyawan • Divisi MIM</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- =================================================================
+             3. HEADER PROFIL KARYAWAN (FULL BIRU SAMPAI BAWAH, TANPA TOMBOL)
+             ================================================================= -->
+        <section class="profile-hero-full p-4 p-md-4.5 mb-4">
+            <!-- Baris Atas Badge ID & Entitas -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3.5 pb-3 border-bottom border-white border-opacity-15">
+                <span class="badge rounded-pill bg-white bg-opacity-15 text-white border border-white border-opacity-25 px-3 py-1.5" style="font-size: 0.73rem;">
+                    <i class="bi bi-circle-fill text-success me-1.5" style="font-size: 0.5rem;"></i>
+                    LEAP-MIM-2026-042
+                </span>
+                <span class="text-white text-opacity-85 fw-medium" style="font-size: 0.76rem;">
+                    Entitas: Mitra Inovasi Mandiri (MIM)
+                </span>
+            </div>
+
+            <!-- Baris Utama Identitas Karyawan -->
+            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3.5">
+                <div class="profile-avatar-lg" id="heroAvatarLg">CA</div>
+                <div>
+                    <div class="d-flex flex-wrap align-items-center gap-2">
+                        <h2 class="h4 fw-bold text-white mb-0">Coba Akun</h2>
+                        <span class="text-white text-opacity-75 fw-medium" style="font-size: 0.85rem;">(Panggilan: <strong class="text-white">Coba</strong>)</span>
+                        <span class="badge rounded-pill bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1" style="font-size: 0.73rem;">
+                            <i class="bi bi-patch-check-fill me-1 text-info"></i>PKWT Aktif
+                        </span>
+                    </div>
+                    <p class="text-white text-opacity-90 fw-semibold mb-2.5 mt-1" style="font-size: 0.9rem;">
+                        Program &amp; Digital Mentor — <span class="text-warning">Divisi Akademik &amp; Digital (MIM)</span>
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 text-white text-opacity-80" style="font-size: 0.79rem;">
+                        <span><i class="bi bi-upc-scan me-1 text-info"></i>ID: <strong class="text-white">LEAP-MIM-2026-042</strong></span>
+                        <span><i class="bi bi-building me-1 text-info"></i>Entitas: <strong class="text-white">MIM</strong></span>
+                        <span><i class="bi bi-geo-alt me-1 text-info"></i>Surabaya Pusat</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             4. KONTEN PROFIL KARYAWAN (SESUAI FLOWCHART A-03 EDIT DATA DIRI MANDIRI)
+             ================================================================= -->
+
+        <!-- BAGIAN 1: INFORMASI PRIBADI (READ-ONLY + ALUR UBAH DATA MANDIRI) -->
+        <section id="sec-pribadi" class="leap-card p-4 mb-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 pb-3 mb-3 border-bottom">
+                <div>
+                    <h3 class="h6 fw-bold text-dark mb-1">Informasi Pribadi Karyawan</h3>
+                    <p class="text-muted mb-0" style="font-size: 0.8rem;">Data identitas, kontak WhatsApp, riwayat pendidikan, pekerjaan, dan sertifikat pelatihan karyawan.</p>
+                </div>
+                <button type="button" class="btn btn-leap-primary align-self-start align-self-sm-center d-inline-flex align-items-center gap-2" onclick="openSelfServiceEditModal()">
+                    <i class="bi bi-pencil-square"></i>
+                    <span>Ubah Data</span>
+                </button>
+            </div>
+
+            <!-- Alert Revisi jika ada pengajuan yang berkas/datanya belum lengkap -->
+            <div id="revisionAlertContainer"></div>
+
+            <!-- Container Data Pribadi (Dirender via JS) -->
+            <div id="pribadiContentContainer"></div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FOOTER & PENGALIH PRATINJAU EMPTY STATE
+         ===================================================================== -->
+    <footer class="border-top bg-white py-3 mt-auto">
+        <div class="container-xl px-3 px-md-4 d-flex flex-column sm-flex-row flex-sm-row justify-content-between align-items-center gap-2" style="font-size: 0.76rem;">
+            <span class="text-muted">© 2026 LEAP English &amp; Digital Class Surabaya • Sistem Informasi HRIS</span>
+            <div class="d-flex align-items-center gap-2">
+                <span class="text-muted">Pratinjau Kondisi Data:</span>
+                <button type="button" id="toggleEmptyStateBtn" class="btn btn-sm btn-outline-secondary rounded-pill py-0.5 px-2.5" style="font-size: 0.72rem;" onclick="toggleEmptyStateSimulation()">
+                    Mode Data Lengkap
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL 1: FORM UBAH DATA DIRI MANDIRI (FLOWCHART A-03)
+         ===================================================================== -->
+    <div class="modal fade" id="selfServiceEditModal" tabindex="-1" aria-labelledby="selfServiceEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <div>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge rounded-pill badge-soft-primary" style="font-size: 0.68rem;">A-03 • Edit Data Diri Mandiri</span>
+                        </div>
+                        <h5 class="modal-title fw-bold text-dark mt-1" id="selfServiceEditModalLabel">Pembaruan Data Pribadi &amp; Kompetensi</h5>
+                        <p class="text-muted mb-0" style="font-size: 0.78rem;">Isi data yang ingin diperbarui. Sistem akan memvalidasi format data dan kelengkapan berkas sebelum menyimpan ke Master Data.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+
+                <form id="selfServiceEditForm" class="self-service-edit-form" novalidate onsubmit="handleSelfServiceSubmit(event)">
+                    <div class="modal-body p-4">
+                        <div class="row g-3.5">
+
+                            <!-- 1. Foto Profil -->
+                            <div class="col-12">
+                                <label class="form-label small fw-semibold text-dark">1. Foto Profil <span class="text-muted fw-normal">(JPG / PNG, Maks. 2MB)</span></label>
+                                <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 p-3 rounded-3 border bg-light">
+                                    <div class="profile-avatar-lg" id="modalPhotoPreview" style="width: 64px; height: 64px; font-size: 1.25rem; background-color: #dbeafe; color: var(--leap-primary); border-color: #ffffff;">CA</div>
+                                    <div class="flex-grow-1">
+                                        <input class="form-control form-control-sm rounded-3" type="file" id="editPhotoInput" accept=".jpg,.jpeg,.png" onchange="previewModalPhoto(event)">
+                                        <div class="form-text mt-1" style="font-size: 0.73rem;">Kosongkan jika tidak ingin mengganti foto profil saat ini.</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 2. Nomor WhatsApp -->
+                            <div class="col-md-6">
+                                <label for="editWhatsappInput" class="form-label small fw-semibold text-dark">2. Nomor WhatsApp Aktif <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control rounded-3" id="editWhatsappInput" placeholder="Contoh: +62 812-3456-7890" required>
+                                <div class="invalid-feedback">Masukkan nomor WhatsApp yang valid (minimal 10 digit angka).</div>
+                            </div>
+
+                            <!-- 3. Riwayat Pendidikan -->
+                            <div class="col-md-6">
+                                <label for="editEducationInput" class="form-label small fw-semibold text-dark">3. Riwayat Pendidikan Terakhir <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editEducationInput" placeholder="Jenjang, Jurusan, Institusi & Tahun Lulus" required>
+                                <div class="invalid-feedback">Riwayat pendidikan wajib diisi.</div>
+                            </div>
+
+                            <!-- 4. Riwayat Pekerjaan -->
+                            <div class="col-12">
+                                <label for="editWorkInput" class="form-label small fw-semibold text-dark">4. Riwayat Pekerjaan <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editWorkInput" placeholder="Posisi, Nama Instansi/Perusahaan & Periode" required>
+                                <div class="invalid-feedback">Riwayat pekerjaan wajib diisi.</div>
+                            </div>
+
+                            <!-- 5. Sertifikat Kursus / Pelatihan Baru -->
+                            <div class="col-md-7">
+                                <label for="editCertificateInput" class="form-label small fw-semibold text-dark">5. Sertifikat Kursus / Pelatihan Baru <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editCertificateInput" placeholder="Nama Sertifikasi / Pelatihan & Tahun" required>
+                                <div class="invalid-feedback">Nama sertifikat kursus/pelatihan wajib diisi.</div>
+                            </div>
+
+                            <div class="col-md-5">
+                                <label for="editCertificateFile" class="form-label small fw-semibold text-dark">Berkas Sertifikat <span class="text-muted fw-normal">(PDF/JPG/PNG)</span></label>
+                                <input class="form-control rounded-3" type="file" id="editCertificateFile" accept=".pdf,.jpg,.jpeg,.png">
+                                <div class="form-text" id="currentCertFileLabel" style="font-size: 0.72rem;"></div>
+                            </div>
+
+                            <!-- Simulasi Hasil Validasi Sistem / Verifikasi HR (Sesuai Decision Diamond Flowchart A-03) -->
+                            <div class="col-12 pt-2">
+                                <div class="p-3 rounded-3 border bg-light">
+                                    <div class="fw-semibold text-dark mb-1.5" style="font-size: 0.78rem;">
+                                        <i class="bi bi-diagram-3 text-primary me-1"></i>Simulasi Hasil Validasi Sistem (Flowchart A-03):
+                                    </div>
+                                    <div class="d-flex flex-column flex-sm-row gap-2.5" style="font-size: 0.78rem;">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="validationSimMode" id="simValidOption" value="valid" checked>
+                                            <label class="form-check-label text-dark fw-medium" for="simValidOption">
+                                                <span class="text-success fw-semibold">[Ya]</span> Format &amp; Berkas Valid (ACC &amp; Auto-Update)
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="validationSimMode" id="simRevisiOption" value="revisi">
+                                            <label class="form-check-label text-dark fw-medium" for="simRevisiOption">
+                                                <span class="text-danger fw-semibold">[Tidak]</span> Berkas Kurang / Perlu Revisi (Kirim Notif)
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                        <button type="button" class="btn btn-leap-outline" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-leap-primary d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-send-check"></i>
+                            <span>Ajukan Perubahan Data</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 2: KONFIRMASI LOGOUT
+         ===================================================================== -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg text-center p-3">
+                <div class="modal-body">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger" style="width: 52px; height: 52px;">
+                        <i class="bi bi-box-arrow-right fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Logout dari Portal?</h5>
+                    <p class="text-muted small mb-4">Anda akan keluar dari akun <strong>Coba Akun</strong> (LEAP-MIM-2026-042).</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-leap-outline w-50" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-danger rounded-3 fw-semibold w-50" data-bs-dismiss="modal" onclick="showToast('Sesi berhasil diakhiri. Mengarahkan ke halaman login...', 'info')">
+                            Ya, Logout
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION CONTAINER
+         ===================================================================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;" id="leapToastContainer"></div>
+
+    <!-- Bootstrap 5.3.3 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* =====================================================================
+           DATA DUMMY KARYAWAN (SESUAI FLOWCHART A-03 EDIT DATA DIRI MANDIRI)
+           ===================================================================== */
+        let isEmptyStateMode = false;
+        let pendingPhotoDataUrl = null;
+        let revisionNote = null;
+
+        const employeeData = {
+            pribadi: {
+                photoUrl: null,
+                initials: "CA",
+                namaLengkap: "Coba Akun",
+                namaPanggilan: "Coba",
+                tempatLahir: "Surabaya",
+                tanggalLahir: "15 Agustus 1998",
+                jenisKelamin: "Laki-laki",
+                whatsapp: "+62 812-3456-7890",
+                emailPribadi: "cobaakun.sby@gmail.com",
+                alamatTinggal: "Jl. Rungkut Asri Tengah No. 24, Kec. Rungkut, Kota Surabaya, Jawa Timur 60293",
+                riwayatPendidikan: "S1 Pendidikan Bahasa Inggris — Universitas Negeri Surabaya (2021)",
+                riwayatPekerjaan: "Digital Content & English Tutor — EduTech Surabaya (2022–2025)",
+                sertifikatPelatihan: "Google Certified Educator Level 2 & Digital Pedagogy (2026)",
+                berkasSertifikat: "Sertifikat_Google_Educator_L2.pdf",
+                expertise: "Digital Pedagogy, English Curriculum, EdTech Facilitation"
+            }
+        };
+
+        const notificationsData = [
+            {
+                id: 1,
+                title: "Master Data Profil Aktif",
+                desc: "Data diri karyawan terverifikasi pada sistem HRIS Leap Surabaya.",
+                type: "info",
+                actionable: false
+            }
+        ];
+
+        /* =====================================================================
+           RENDER FUNCTIONS (DATA PRIBADI, AVATAR, & NOTIFIKASI)
+           ===================================================================== */
+        function renderAllSections() {
+            renderAvatars();
+            renderNotifications();
+            renderRevisionAlert();
+            renderPribadiSection();
+        }
+
+        function renderAvatars() {
+            const p = employeeData.pribadi;
+            const headerAvatar = document.getElementById("headerAvatarSm");
+            const heroAvatar = document.getElementById("heroAvatarLg");
+
+            if (p.photoUrl) {
+                headerAvatar.innerHTML = `<img src="${p.photoUrl}" alt="Foto Profil">`;
+                heroAvatar.innerHTML = `<img src="${p.photoUrl}" alt="Foto Profil">`;
+            } else {
+                headerAvatar.textContent = p.initials;
+                heroAvatar.textContent = p.initials;
+            }
+        }
+
+        function renderNotifications() {
+            const listContainer = document.getElementById("notifListContainer");
+            const countBadge = document.getElementById("notifCountBadge");
+            const bellDot = document.getElementById("notifBellDot");
+
+            countBadge.textContent = `${notificationsData.length} Info`;
+            if (revisionNote) {
+                countBadge.className = "badge rounded-pill badge-soft-danger";
+                countBadge.textContent = "Perlu Revisi!";
+                bellDot.classList.remove("d-none");
+            } else {
+                countBadge.className = "badge rounded-pill badge-soft-primary";
+            }
+
+            listContainer.innerHTML = notificationsData.map((n, index) => {
+                const borderClass = index < notificationsData.length - 1 ? "border-bottom" : "";
+                const badgeHtml = n.type === "revisi"
+                    ? `<span class="badge rounded-pill badge-soft-danger mb-1" style="font-size: 0.65rem;">Perlu Dilengkapi</span>`
+                    : n.type === "success"
+                        ? `<span class="badge rounded-pill badge-soft-success mb-1" style="font-size: 0.65rem;">Disetujui &amp; Tersimpan</span>`
+                        : "";
+                const clickAttr = n.actionable ? `onclick="openSelfServiceEditModal()" style="cursor: pointer;"` : "";
+
+                return `
+                    <div class="p-2.5 ${borderClass} ${n.actionable ? 'bg-danger bg-opacity-10' : ''}" ${clickAttr}>
+                        ${badgeHtml}
+                        <div class="fw-semibold text-dark" style="font-size: 0.78rem;">${n.title}</div>
+                        <div class="text-muted mt-0.5" style="font-size: 0.72rem; line-height: 1.4;">${n.desc}</div>
+                        ${n.actionable ? `<div class="text-danger fw-semibold mt-1" style="font-size: 0.71rem;"><i class="bi bi-arrow-right-circle me-1"></i>Klik untuk melengkapi data</div>` : ""}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function renderRevisionAlert() {
+            const container = document.getElementById("revisionAlertContainer");
+            if (!revisionNote) {
+                container.innerHTML = "";
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="alert alert-warning border-warning-subtle rounded-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3.5" role="alert">
+                    <div class="d-flex align-items-start gap-2.5">
+                        <i class="bi bi-exclamation-triangle-fill text-warning fs-5 mt-0.5"></i>
+                        <div>
+                            <div class="fw-bold text-dark" style="font-size: 0.84rem;">Pengajuan Perubahan Data Perlu Dilengkapi / Direvisi</div>
+                            <div class="text-dark text-opacity-75 mt-0.5" style="font-size: 0.78rem;">${revisionNote}</div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-warning fw-semibold rounded-3 text-nowrap align-self-start align-self-md-center" onclick="openSelfServiceEditModal()">
+                        <i class="bi bi-pencil-fill me-1"></i>Lengkapi Data
+                    </button>
+                </div>
+            `;
+        }
+
+        function renderPribadiSection() {
+            const container = document.getElementById("pribadiContentContainer");
+            if (isEmptyStateMode) {
+                container.innerHTML = `
+                    <div class="empty-state-box">
+                        <div class="empty-state-icon"><i class="bi bi-person-exclamation"></i></div>
+                        <h5 class="fw-bold text-dark fs-6 mb-1">Data Profil Belum Lengkap</h5>
+                        <p class="text-muted small mx-auto mb-3" style="max-width: 440px;">
+                            Beberapa informasi pribadi, riwayat pendidikan, atau sertifikat pelatihan Anda belum dilengkapi. Silakan klik tombol di bawah untuk melengkapi data diri.
+                        </p>
+                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openSelfServiceEditModal()">
+                            <i class="bi bi-plus-circle me-1"></i>Lengkapi Data Pribadi
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const p = employeeData.pribadi;
+            container.innerHTML = `
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Nama Lengkap</span>
+                            <p class="readonly-value">${p.namaLengkap}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Nama Panggilan</span>
+                            <p class="readonly-value">${p.namaPanggilan}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Tempat, Tanggal Lahir</span>
+                            <p class="readonly-value">${p.tempatLahir}, ${p.tanggalLahir}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Jenis Kelamin</span>
+                            <p class="readonly-value">${p.jenisKelamin}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Nomor WhatsApp</span>
+                            <p class="readonly-value"><i class="bi bi-whatsapp text-success me-1.5"></i>${p.whatsapp}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Email Pribadi</span>
+                            <p class="readonly-value">${p.emailPribadi}</p>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Alamat Tempat Tinggal</span>
+                            <p class="readonly-value">${p.alamatTinggal}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Riwayat Pendidikan</span>
+                            <p class="readonly-value">${p.riwayatPendidikan}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Riwayat Pekerjaan</span>
+                            <p class="readonly-value">${p.riwayatPekerjaan}</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Sertifikat Kursus / Pelatihan Terbaru</span>
+                            <p class="readonly-value">${p.sertifikatPelatihan}</p>
+                            <span class="d-inline-flex align-items-center gap-1 text-primary mt-1" style="font-size: 0.74rem; font-weight: 500;">
+                                <i class="bi bi-paperclip"></i>${p.berkasSertifikat}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="readonly-field-box" style="background-color: #eef2ff; border-color: #dbeafe;">
+                            <span class="readonly-label text-primary fw-semibold">Expertise / Keahlian (Auto-Update Sistem)</span>
+                            <p class="readonly-value text-dark">${p.expertise}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           ALUR UBAH DATA DIRI MANDIRI (FLOWCHART A-03)
+           ===================================================================== */
+        let selfServiceModalInstance = null;
+        let draftSelfServiceData = null;
+
+        function openSelfServiceEditModal() {
+            const form = document.getElementById("selfServiceEditForm");
+            form.classList.remove("was-validated");
+
+            const source = draftSelfServiceData || employeeData.pribadi;
+            pendingPhotoDataUrl = source.photoUrl || null;
+
+            // Pratinjau foto profil di modal
+            const modalPreview = document.getElementById("modalPhotoPreview");
+            if (pendingPhotoDataUrl) {
+                modalPreview.innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Pratinjau Foto">`;
+            } else {
+                modalPreview.textContent = employeeData.pribadi.initials;
+            }
+
+            document.getElementById("editPhotoInput").value = "";
+            document.getElementById("editWhatsappInput").value = source.whatsapp;
+            document.getElementById("editEducationInput").value = source.riwayatPendidikan;
+            document.getElementById("editWorkInput").value = source.riwayatPekerjaan;
+            document.getElementById("editCertificateInput").value = source.sertifikatPelatihan;
+            document.getElementById("editCertificateFile").value = "";
+            document.getElementById("currentCertFileLabel").textContent = `Berkas saat ini: ${source.berkasSertifikat}`;
+
+            if (!selfServiceModalInstance) {
+                selfServiceModalInstance = new bootstrap.Modal(document.getElementById("selfServiceEditModal"));
+            }
+            selfServiceModalInstance.show();
+        }
+
+        function previewModalPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!file.type.startsWith("image/")) {
+                showToast("Format foto profil harus berupa gambar (JPG/PNG).", "info");
+                event.target.value = "";
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                pendingPhotoDataUrl = e.target.result;
+                document.getElementById("modalPhotoPreview").innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Pratinjau Foto">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function generateAutoExpertise(education, work, certificate) {
+            const combined = `${education} ${work} ${certificate}`.toLowerCase();
+            const tags = ["Digital Pedagogy", "English Curriculum"];
+            if (combined.includes("google") || combined.includes("digital") || combined.includes("tech")) {
+                tags.push("EdTech & Digital Tools");
+            }
+            if (combined.includes("manajemen") || combined.includes("lead") || combined.includes("koordinator")) {
+                tags.push("Academic Coordination");
+            }
+            if (combined.includes("data") || combined.includes("ai") || combined.includes("web")) {
+                tags.push("Digital Literacy & AI");
+            }
+            return [...new Set(tags)].join(", ");
+        }
+
+        function handleSelfServiceSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+
+            const waInput = document.getElementById("editWhatsappInput");
+            const cleanDigits = waInput.value.replace(/\D/g, "");
+            if (cleanDigits.length < 10) {
+                waInput.setCustomValidity("Invalid");
+            } else {
+                waInput.setCustomValidity("");
+            }
+
+            if (!form.checkValidity()) {
+                form.classList.add("was-validated");
+                return;
+            }
+
+            const updatedValues = {
+                photoUrl: pendingPhotoDataUrl,
+                whatsapp: waInput.value.trim(),
+                riwayatPendidikan: document.getElementById("editEducationInput").value.trim(),
+                riwayatPekerjaan: document.getElementById("editWorkInput").value.trim(),
+                sertifikatPelatihan: document.getElementById("editCertificateInput").value.trim(),
+                berkasSertifikat: document.getElementById("editCertificateFile").files[0]
+                    ? document.getElementById("editCertificateFile").files[0].name
+                    : employeeData.pribadi.berkasSertifikat
+            };
+
+            const simMode = document.querySelector('input[name="validationSimMode"]:checked').value;
+
+            // Cabang Decision Diamond Flowchart A-03: "Format & berkas valid?" -> TIDAK
+            if (simMode === "revisi") {
+                draftSelfServiceData = updatedValues;
+                revisionNote = "Sistem mendeteksi berkas lampiran sertifikat kursus/pelatihan terbaru belum diunggah atau resolusi kurang jelas. Silakan lengkapi berkas pendukung dan ajukan kembali.";
+
+                notificationsData.unshift({
+                    id: Date.now(),
+                    title: "Revisi Pengajuan Data Diri (A-03)",
+                    desc: revisionNote,
+                    type: "revisi",
+                    actionable: true
+                });
+
+                selfServiceModalInstance.hide();
+                renderAllSections();
+                showToast("Data belum lengkap / perlu revisi. Cek notifikasi lonceng di atas untuk melengkapi.", "info");
+                return;
+            }
+
+            // Cabang Decision Diamond Flowchart A-03: "Format & berkas valid?" -> YA
+            // Sistem memperbarui Master Data Karyawan dan auto-update Expertise
+            Object.assign(employeeData.pribadi, updatedValues);
+            employeeData.pribadi.expertise = generateAutoExpertise(
+                updatedValues.riwayatPendidikan,
+                updatedValues.riwayatPekerjaan,
+                updatedValues.sertifikatPelatihan
+            );
+
+            draftSelfServiceData = null;
+            revisionNote = null;
+
+            if (isEmptyStateMode) {
+                isEmptyStateMode = false;
+                const toggleBtn = document.getElementById("toggleEmptyStateBtn");
+                toggleBtn.textContent = "Mode Data Lengkap";
+                toggleBtn.classList.replace("btn-warning", "btn-outline-secondary");
+            }
+
+            notificationsData.unshift({
+                id: Date.now(),
+                title: "Perubahan Data Diri Disetujui & Tersimpan",
+                desc: "Master Data Karyawan dan Expertise berhasil diperbarui secara otomatis.",
+                type: "success",
+                actionable: false
+            });
+
+            selfServiceModalInstance.hide();
+            renderAllSections();
+            showToast("Data sesuai & disetujui! Master Data Karyawan dan Expertise berhasil diperbarui.", "success");
+        }
+
+        /* =====================================================================
+           SIMULASI EMPTY STATE & HELPER NAVIGASI / TOAST
+           ===================================================================== */
+        function toggleEmptyStateSimulation() {
+            isEmptyStateMode = !isEmptyStateMode;
+            const btn = document.getElementById("toggleEmptyStateBtn");
+            if (isEmptyStateMode) {
+                btn.textContent = "Mode Empty State Aktif";
+                btn.classList.replace("btn-outline-secondary", "btn-warning");
+                showToast("Menampilkan simulasi kondisi Empty State pada informasi pribadi.", "info");
+            } else {
+                btn.textContent = "Mode Data Lengkap";
+                btn.classList.replace("btn-warning", "btn-outline-secondary");
+                showToast("Kembali ke tampilan data lengkap karyawan.", "info");
+            }
+            renderAllSections();
+        }
+
+        function showToast(message, type = "success") {
+            const container = document.getElementById("leapToastContainer");
+            const toastEl = document.createElement("div");
+
+            const iconClass = type === "success" ? "bi-check-circle-fill text-success" : "bi-info-circle-fill text-primary";
+
+            toastEl.className = "toast align-items-center bg-white border shadow-sm rounded-3 mb-2";
+            toastEl.setAttribute("role", "alert");
+            toastEl.setAttribute("aria-live", "assertive");
+            toastEl.setAttribute("aria-atomic", "true");
+
+            toastEl.innerHTML = `
+                <div class="d-flex align-items-center p-2.5">
+                    <i class="bi ${iconClass} fs-5 me-2.5 ms-1"></i>
+                    <div class="toast-body p-0 fw-semibold text-dark" style="font-size: 0.81rem;">
+                        ${message}
+                    </div>
+                    <button type="button" class="btn-close ms-3 me-1" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                </div>
+            `;
+
+            container.appendChild(toastEl);
+            const toast = new bootstrap.Toast(toastEl, { delay: 3200 });
+            toast.show();
+
+            toastEl.addEventListener("hidden.bs.toast", () => toastEl.remove());
+        }
+
+        // Inisialisasi halaman saat dimuat
+        document.addEventListener("DOMContentLoaded", () => {
+            renderAllSections();
+        });
+    </script>
+</body>
+</html>
