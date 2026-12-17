@@ -201,25 +201,30 @@
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.4px;
+            border-top: 1px solid var(--leap-border);
             border-bottom: 1px solid var(--leap-border);
-            padding: 0.7rem 0.8rem;
+            padding: 0.75rem 1rem;
             white-space: nowrap;
         }
 
         .table-leap tbody td {
-            padding: 0.8rem 0.8rem;
-            font-size: 0.82rem;
+            padding: 0.85rem 1rem;
+            font-size: 0.83rem;
             border-bottom: 1px solid #f1f5f9;
             vertical-align: middle;
         }
 
+        .table-leap tbody tr:last-child td {
+            border-bottom: none;
+        }
+
         .table-leap tbody tr:hover { background-color: #f8faff; }
 
-        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
-        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
-        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
-        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
-        .badge-soft-purple  { background-color: #f3e8ff; color: #7e22ce; font-weight: 600; font-size: 0.72rem; padding: 0.3rem 0.68rem; }
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; font-size: 0.72rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; font-size: 0.72rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; font-size: 0.72rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; font-size: 0.72rem; padding: 0.32rem 0.72rem; }
+        .badge-soft-purple  { background-color: #f3e8ff; color: #7e22ce; font-weight: 600; font-size: 0.72rem; padding: 0.32rem 0.72rem; }
 
         .btn-leap-primary {
             background-color: var(--leap-blue);
@@ -233,7 +238,7 @@
             color: #ffffff;
         }
 
-        /* Fill-in-the-Blank (Modul A-05) */
+        /* Fill-in-the-Blank */
         .fill-blank-box {
             background: linear-gradient(180deg, #f8faff 0%, #eff6ff 100%);
             border: 1.5px dashed #93c5fd;
@@ -317,42 +322,23 @@
                     </div>
                 </div>
 
-                <!-- Role Switcher Dropdown -->
                 <div class="dropdown">
-                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
-                        <i class="bi bi-person text-secondary"></i>
+                    <button type="button" class="role-switcher-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Berpindah mode peran">
+                        <i class="bi bi-person text-secondary" aria-hidden="true"></i>
                         <span>Karyawan</span>
-                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
-                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
-                        <li>
-                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="absen.html">
-                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
-                                <i class="bi bi-check2"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
-                                <i class="bi bi-shield-check text-primary"></i>
-                                <span>Kadiv HRD</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
-                                <i class="bi bi-person-plus text-success"></i>
-                                <span>Rekrutmen &amp; Onboarding</span>
-                            </a>
-                        </li>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li><a class="dropdown-item active" href="index.html"><i class="bi bi-person text-primary me-2"></i>Karyawan</a></li>
+                        <li><a class="dropdown-item" href="pic.html"><i class="bi bi-person-badge-fill text-primary me-2"></i>PIC — Tugas PIC</a></li>
                     </ul>
                 </div>
 
                 <!-- User Profile Dropdown -->
                 <div class="dropdown">
                     <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="user-avatar-soft">CA</span>
+                        <span class="user-avatar-soft">OH</span>
                         <div class="lh-sm d-none d-sm-block">
-                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Ohim</div>
                             <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
                         </div>
                         <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
@@ -360,8 +346,8 @@
 
                     <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
                         <li class="px-3 py-2 border-bottom mb-1">
-                            <div class="fw-bold small text-dark">Coba Akun</div>
-                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                            <div class="fw-bold small text-dark">Ohim</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-2026-042 &bull; Karyawan</div>
                         </li>
                         <li>
                             <a class="dropdown-item small py-2" href="profil.html">
@@ -426,6 +412,12 @@
                             <span>SOP &amp; Dokumen</span>
                         </a>
                     </li>
+                    <li class="nav-item d-none" data-resign-nav>
+                        <a class="nav-link" href="resign.html">
+                            <i class="bi bi-box-arrow-left"></i>
+                            <span>Resign</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -441,8 +433,8 @@
                 <div class="portal-card p-3 p-lg-4">
                     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                         <div>
-                            <h2 class="h6 fw-bold text-dark mb-0.5">Riwayat Kehadiran</h2>
-                            <p class="text-muted small mb-0">Rekaman kehadiran harian, keterangan, dan jejak audit verifikasi HRD</p>
+                            <h2 class="h6 fw-bold text-dark mb-1">Riwayat Kehadiran</h2>
+                            <p class="text-muted small mb-0">Rekaman kehadiran harian dan jejak audit verifikasi HRD</p>
                         </div>
 
                         <div class="d-flex flex-wrap align-items-center gap-2">
@@ -465,20 +457,19 @@
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-search"></i>
                         </span>
-                        <input type="text" id="filterSearch" class="form-control bg-light border-start-0 rounded-end-3 shadow-none" placeholder="Cari tanggal atau keterangan kehadiran..." oninput="renderHistoryTable()">
+                        <input type="text" id="filterSearch" class="form-control bg-light border-start-0 rounded-end-3 shadow-none" placeholder="Cari tanggal atau status kehadiran..." oninput="renderHistoryTable()">
                     </div>
 
-                    <div class="table-responsive">
+                    <div class="table-responsive border rounded-3">
                         <table class="table table-leap align-middle mb-0">
                             <thead>
                                 <tr>
-                                    <th>Tanggal</th>
-                                    <th>Masuk</th>
-                                    <th>Pulang</th>
-                                    <th>Durasi / Jam</th>
-                                    <th>Keterangan</th>
-                                    <th>Status</th>
-                                    <th class="text-end">Aksi</th>
+                                    <th style="width: 20%;">Tanggal</th>
+                                    <th style="width: 14%;">Masuk</th>
+                                    <th style="width: 14%;">Pulang</th>
+                                    <th style="width: 16%;">Durasi / Jam</th>
+                                    <th style="width: 18%;">Status</th>
+                                    <th class="text-end" style="width: 18%;">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="historyTableBody">
@@ -493,7 +484,7 @@
                 </div>
             </div>
 
-            <!-- RINGKASAN BULAN INI (disembunyikan, sama seperti sebelumnya) -->
+            <!-- RINGKASAN BULAN INI (disembunyikan) -->
             <div class="col-lg-4 d-none">
                 <div class="portal-card p-3 p-lg-4">
                     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -523,7 +514,7 @@
                     </div>
 
                     <div class="pt-3 border-top">
-                        <div class="d-flex justify-content-between align-items-center mb-2.5">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="text-muted small">Sisa Tabungan Jam Kerja</span>
                             <span class="fw-bold text-dark small">8 jam 30 mnt</span>
                         </div>
@@ -542,43 +533,28 @@
 
     <!-- 3. MODALS -->
 
-    <!-- MODAL 1: Form Laporan Lupa Absen (Modul A-05) -->
+    <!-- MODAL 1: Form Laporan Lupa Absen -->
     <div class="modal fade" id="modalLupaAbsenA05" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg">
             <div class="modal-content border-0 rounded-4 shadow">
                 <div class="modal-header border-bottom px-4 py-3">
-                    <div class="d-flex align-items-center gap-2">
-                        <h5 class="modal-title fw-bold fs-6 mb-0">Form Laporan Lupa Absen (Modul A-05)</h5>
-                        <span class="badge rounded-pill badge-soft-primary">Laporan saja</span>
-                    </div>
+                    <h5 class="modal-title fw-bold fs-6 mb-0">Form Laporan Lupa Absen</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form onsubmit="submitFormA05(event)">
                     <div class="modal-body p-4">
                         <input type="hidden" id="a05TargetRowId" value="">
-                        <div class="fill-blank-box mb-3">
-                            <span>"Saya</span>
-                            <select id="fbJenisA05" class="inline-blank-select">
-                                <option value="Lupa Clock-In Pagi" selected>Lupa Clock-In Pagi</option>
-                                <option value="Lupa Clock-Out Sore">Lupa Clock-Out Sore</option>
-                            </select>
+                        <div class="fill-blank-box">
+                            <span>"Saya lupa absen</span>
+                            <input type="hidden" id="fbJenisA05" value="Lupa Absen">
                             <span>pada tanggal <strong id="fbDateLabelA05">Jum, 13 Nov 2026</strong> dikarenakan</span>
                             <input type="text" id="fbReasonA05" class="inline-blank-input inline-blank-reason" placeholder="Langsung mengajar sesi pagi sehingga lupa check-in" required>
                             <span>."</span>
                         </div>
-
-                        <div class="p-3 rounded-3 bg-light border small">
-                            <div class="fw-bold text-dark mb-1">
-                                <i class="bi bi-shield-lock text-primary me-1"></i>Jejak Audit Otomatis
-                            </div>
-                            <p class="text-secondary mb-0" style="font-size: 0.77rem;">
-                                Timestamp laporan, lokasi GPS, dan alamat IP dicatat untuk audit. Laporan ini tidak mengubah jam presensi atau status kehadiran. Check-in setelah pukul 08:15 WIB tetap berstatus <strong>Terlambat</strong>.
-                            </p>
-                        </div>
                     </div>
-                    <div class="modal-footer border-top bg-light px-4 py-2.5">
+                    <div class="modal-footer border-top bg-light px-4 py-2">
                         <button type="button" class="btn btn-light border btn-sm px-3" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-leap-primary btn-sm px-4 fw-semibold">Kirim Laporan (A-05)</button>
+                        <button type="submit" class="btn btn-leap-primary btn-sm px-4 fw-semibold">Kirim Laporan</button>
                     </div>
                 </form>
             </div>
@@ -590,10 +566,7 @@
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content border-0 rounded-4 shadow">
                 <div class="modal-header border-bottom px-4 py-3">
-                    <div>
-                        <h5 class="modal-title fw-bold fs-6 mb-0" id="detailAuditTitle">Detail Kehadiran</h5>
-                        <small class="text-muted">Jejak Audit Sistem &amp; Lokasi Presensi</small>
-                    </div>
+                    <h5 class="modal-title fw-bold fs-6 mb-0" id="detailAuditTitle">Detail Kehadiran</h5>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body p-4 small" id="detailAuditBody">
@@ -637,7 +610,7 @@
                                 </tr>
                                 <tr>
                                     <td class="ps-3 py-2 fw-semibold">04 Nov 2026</td>
-                                    <td>Flexi Pulang Cepat (Tukar Saldo Jam)</td>
+                                    <td>Pulang Cepat (Tukar Saldo Jam)</td>
                                     <td class="text-danger fw-bold">-1 jam 10 mnt</td>
                                     <td class="pe-3 text-end fw-bold">6 jam 50 mnt</td>
                                 </tr>
@@ -668,15 +641,15 @@
                 </div>
                 <div class="modal-body p-4 small">
                     <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
-                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">OH</span>
                         <div>
-                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
-                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                            <div class="fw-bold fs-6 text-dark">Ohim</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-2026-042</strong></div>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
-                        <span class="text-muted">Entitas &amp; Divisi</span>
-                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                        <span class="text-muted">Divisi</span>
+                        <span class="fw-semibold text-dark">IT</span>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
                         <span class="text-muted">Status Kontrak</span>
@@ -684,7 +657,7 @@
                     </div>
                     <div class="d-flex justify-content-between py-2">
                         <span class="text-muted">Atasan Langsung</span>
-                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                        <span class="fw-semibold text-dark">Kadiv IT (Rina W.)</span>
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-light px-4 py-2">
@@ -756,7 +729,6 @@
                 clockOut: '17:05',
                 duration: '8j 11m',
                 tabunganDiff: '+11m',
-                keterangan: 'WFO Normal & Kelas Digital Pagi',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -771,7 +743,6 @@
                 clockOut: '18:42',
                 duration: '9j 40m',
                 tabunganDiff: '+1j 40m',
-                keterangan: 'WFO + Lembur Evaluasi Kelas Malam',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -786,7 +757,6 @@
                 clockOut: '17:03',
                 duration: 'Belum dihitung',
                 tabunganDiff: '-',
-                keterangan: 'Jam masuk belum tercatat',
                 statusFilter: 'Belum Tercatat',
                 statusLabel: 'Belum Tercatat',
                 a05Reported: false,
@@ -802,7 +772,6 @@
                 clockOut: '17:25',
                 duration: '8j 03m',
                 tabunganDiff: '0m',
-                keterangan: 'WFO Normal (Terlambat 7 mnt dari batas 08:15)',
                 statusFilter: 'Terlambat',
                 statusLabel: 'Terlambat',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -817,7 +786,6 @@
                 clockOut: '17:04',
                 duration: '5j 59m',
                 tabunganDiff: '-2j 01m',
-                keterangan: 'Clock-In tercatat pukul 11:05 WIB (melewati batas 08:15)',
                 statusFilter: 'Terlambat',
                 statusLabel: 'Terlambat',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -832,7 +800,6 @@
                 clockOut: '17:02',
                 duration: '8j 05m',
                 tabunganDiff: '+5m',
-                keterangan: 'WFO Normal',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -846,8 +813,7 @@
                 clockIn: '07:58',
                 clockOut: '15:50',
                 duration: '6j 52m',
-                tabunganDiff: '-1j 08m (Flexi)',
-                keterangan: 'WFO + Tukar Saldo Tabungan Jam Pulang Cepat',
+                tabunganDiff: '-1j 08m',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -862,7 +828,6 @@
                 clockOut: '17:06',
                 duration: '8j 15m',
                 tabunganDiff: '+15m',
-                keterangan: 'Dinas Luar — Kunjungan Mitra Sekolah Surabaya Barat',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2891, 112.6754 (Surat Tugas #ST-114)',
@@ -877,7 +842,6 @@
                 clockOut: '17:01',
                 duration: '8j 06m',
                 tabunganDiff: '+6m',
-                keterangan: 'WFO Normal',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -892,7 +856,6 @@
                 clockOut: '17:04',
                 duration: '8j 08m',
                 tabunganDiff: '+8m',
-                keterangan: 'WFO Normal',
                 statusFilter: 'Tepat Waktu',
                 statusLabel: 'Tepat Waktu',
                 gps: '-7.2756, 112.7425 (Kantor LEAP Surabaya)',
@@ -917,7 +880,6 @@
             try {
                 const targetRowId = document.getElementById('a05TargetRowId').value;
                 const jenis = document.getElementById('fbJenisA05').value;
-                const reasonVal = document.getElementById('fbReasonA05').value.trim();
                 const actualSubmitTime = simulatedPeriod === 'pagi' ? '07:55 WIB' : '15:00 WIB';
 
                 const existing = attendanceRecords.find(r => r.id === targetRowId);
@@ -928,7 +890,6 @@
                     return;
                 }
 
-                existing.keterangan = `${jenis} — ${reasonVal}`;
                 if (missingClockIn) {
                     existing.statusFilter = 'Menunggu Verifikasi HRD';
                     existing.statusLabel = 'Menunggu Verifikasi HRD';
@@ -974,7 +935,6 @@
                     const matchStatus = statusVal === 'ALL' || rowStatus === statusVal;
                     const matchQuery = !query ||
                         row.dateStr.toLowerCase().includes(query) ||
-                        row.keterangan.toLowerCase().includes(query) ||
                         rowStatus.toLowerCase().includes(query);
                     return matchMonth && matchStatus && matchQuery;
                 });
@@ -1024,16 +984,13 @@
                                 <div class="text-secondary fw-medium">${escapeHtml(row.duration)}</div>
                                 <div style="font-size: 0.72rem;">${tabunganHtml}</div>
                             </td>
-                            <td class="text-secondary" style="min-width: 170px;">${escapeHtml(row.keterangan)}</td>
-                            <td>
-                                <div class="d-flex flex-column align-items-start">
-                                    <span class="badge rounded-pill ${statusBadgeClass}">${escapeHtml(rowStatus)}</span>
-                                </div>
+                            <td class="text-nowrap">
+                                <span class="badge rounded-pill ${statusBadgeClass}">${escapeHtml(rowStatus)}</span>
                             </td>
                             <td class="text-end text-nowrap">
-                                <div class="d-inline-flex align-items-center gap-1">
+                                <div class="d-inline-flex align-items-center justify-content-end gap-2">
                                     ${laporLupaAbsenBtnHtml}
-                                    <button type="button" class="btn btn-light border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.74rem;" onclick="openDetailAuditById('${escapeHtml(row.id)}')">
+                                    <button type="button" class="btn btn-light border btn-sm rounded-3 px-3 py-1 fw-semibold text-dark" style="font-size: 0.74rem;" onclick="openDetailAuditById('${escapeHtml(row.id)}')">
                                         Detail
                                     </button>
                                 </div>
@@ -1052,35 +1009,19 @@
 
             document.getElementById('detailAuditTitle').textContent = `Detail Kehadiran — ${rec.dateStr}`;
             document.getElementById('detailAuditBody').innerHTML = `
-                <div class="p-3 rounded-3 bg-light border mb-3">
-                    <div class="d-flex justify-content-between py-1.5 border-bottom">
+                <div class="p-3 rounded-3 bg-light border">
+                    <div class="d-flex justify-content-between py-2 border-bottom">
                         <span class="text-muted">Jam Masuk Tercatat</span>
                         <span class="fw-bold text-dark">${rec.clockIn === 'Tidak tercatat' ? escapeHtml(rec.clockIn) : `${escapeHtml(rec.clockIn)} WIB`}</span>
                     </div>
-                    <div class="d-flex justify-content-between py-1.5 border-bottom">
+                    <div class="d-flex justify-content-between py-2 border-bottom">
                         <span class="text-muted">Jam Pulang Tercatat</span>
-                        <span class="fw-bold text-dark">${escapeHtml(rec.clockOut)}</span>
+                        <span class="fw-bold text-dark">${rec.clockOut === 'Belum Check-out' ? escapeHtml(rec.clockOut) : `${escapeHtml(rec.clockOut)} WIB`}</span>
                     </div>
-                    <div class="d-flex justify-content-between py-1.5 border-bottom">
-                        <span class="text-muted">Durasi &amp; Tabungan Jam</span>
-                        <span class="fw-semibold text-primary">${escapeHtml(rec.duration)} (${escapeHtml(rec.tabunganDiff)})</span>
-                    </div>
-                    <div class="d-flex justify-content-between py-1.5">
+                    <div class="d-flex justify-content-between py-2">
                         <span class="text-muted">Status Kehadiran</span>
                         <span class="fw-bold text-dark">${escapeHtml(getAttendanceStatus(rec))}</span>
                     </div>
-                </div>
-
-                <div class="mb-3">
-                    <div class="fw-bold text-dark mb-1">Keterangan Kehadiran</div>
-                    <div class="p-2.5 rounded-3 border bg-white text-secondary">${escapeHtml(rec.keterangan)}</div>
-                </div>
-
-                <div class="p-3 rounded-3 border bg-primary-subtle border-primary-subtle">
-                    <div class="fw-bold text-dark mb-1"><i class="bi bi-shield-lock-fill text-primary me-1"></i>Log Jejak Audit Sistem</div>
-                    <div class="text-secondary mb-1"><strong>Koordinat GPS:</strong> ${escapeHtml(rec.gps)}</div>
-                    ${rec.reportTimestamp ? `<div class="text-secondary mb-1"><strong>Timestamp Laporan A-05:</strong> ${escapeHtml(rec.reportTimestamp)}</div>` : ''}
-                    ${rec.auditNote ? `<div class="text-dark mt-2 pt-2 border-top border-primary-subtle">${escapeHtml(rec.auditNote)}</div>` : ''}
                 </div>
             `;
 
@@ -1092,5 +1033,6 @@
             renderHistoryTable();
         });
     </script>
+    <script src="resign-nav.js"></script>
 </body>
 </html>

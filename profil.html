@@ -36,7 +36,7 @@
             flex-direction: column;
         }
 
-        h1, h2, h3, h4, .font-jakarta {
+        h1, h2, h3, h4, h5, .font-jakarta {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
 
@@ -138,7 +138,6 @@
             object-fit: cover;
         }
 
-        /* Account Dropdown Styling */
         .leap-account-dropdown {
             min-width: 245px;
             border: 1px solid var(--leap-border);
@@ -162,6 +161,14 @@
             background-color: #eff6ff;
             color: var(--leap-primary);
             font-weight: 600;
+        }
+
+        @media (max-width: 575.98px) {
+            .leap-account-dropdown[aria-labelledby="accountDropdownBtn"] {
+                width: 210px;
+                min-width: 0;
+                max-width: calc(100vw - 2rem);
+            }
         }
 
         .leap-blue-navbar {
@@ -202,23 +209,8 @@
             padding: 0.3rem 0.6rem;
         }
 
-        .self-service-edit-form {
-            display: flex;
-            flex: 1 1 auto;
-            flex-direction: column;
-            min-height: 0;
-            overflow: hidden;
-        }
-
-        .self-service-edit-form .modal-body {
-            flex: 1 1 auto;
-            min-height: 0;
-            overflow-y: auto;
-            overscroll-behavior: contain;
-        }
-
         /* =========================================================
-           2. CARDS, HERO BANNER & PROFILE COMPONENTS
+           2. HERO BANNER & CARDS
            ========================================================= */
         .leap-card {
             background-color: #ffffff;
@@ -237,15 +229,15 @@
         }
 
         .profile-avatar-lg {
-            width: 92px;
-            height: 92px;
+            width: 88px;
+            height: 88px;
             border-radius: 20px;
             background-color: rgba(255, 255, 255, 0.16);
             color: #ffffff;
             border: 3px solid rgba(255, 255, 255, 0.45);
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.85rem;
+            font-size: 1.8rem;
             font-weight: 800;
             display: flex;
             align-items: center;
@@ -254,6 +246,62 @@
             overflow: hidden;
         }
 
+        /* =========================================================
+           3. SIDEBAR MENU PROFIL (ADAPTASI REFERENSI LEAP)
+           ========================================================= */
+        .profile-sidebar-card {
+            position: sticky;
+            top: 1.25rem;
+        }
+
+        .sidebar-group-title {
+            font-size: 0.69rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #94a3b8;
+            padding: 0 0.75rem;
+            margin-bottom: 0.45rem;
+        }
+
+        .profile-side-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            padding: 0.58rem 0.8rem;
+            font-size: 0.835rem;
+            font-weight: 500;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            transition: all 0.15s ease;
+            margin-bottom: 0.2rem;
+        }
+
+        .profile-side-btn:hover {
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .profile-side-btn.active {
+            background-color: var(--leap-primary-soft);
+            color: var(--leap-primary);
+            font-weight: 600;
+        }
+
+        .profile-side-btn i {
+            font-size: 1rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* =========================================================
+           4. BUTTONS, READONLY BOXES & BADGES
+           ========================================================= */
         .btn-leap-primary {
             background-color: var(--leap-primary);
             border-color: var(--leap-primary);
@@ -261,7 +309,7 @@
             font-weight: 600;
             font-size: 0.835rem;
             border-radius: 10px;
-            padding: 0.55rem 1.05rem;
+            padding: 0.52rem 1.05rem;
             transition: all 0.15s ease;
         }
 
@@ -278,7 +326,7 @@
             font-weight: 600;
             font-size: 0.835rem;
             border-radius: 10px;
-            padding: 0.55rem 1.05rem;
+            padding: 0.52rem 1.05rem;
             transition: all 0.15s ease;
         }
 
@@ -288,17 +336,29 @@
             color: var(--leap-primary);
         }
 
-        /* Read-Only Field Display Box */
+        .section-sub-header {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--leap-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
         .readonly-field-box {
             background-color: #f8fafc;
             border: 1px solid #edf2f7;
             border-radius: 12px;
-            padding: 0.75rem 0.95rem;
+            padding: 0.78rem 0.92rem;
+            min-height: 4.25rem;
             height: 100%;
         }
 
         .readonly-label {
-            font-size: 0.735rem;
+            font-size: 0.73rem;
             font-weight: 500;
             color: var(--leap-text-muted);
             margin-bottom: 0.2rem;
@@ -306,47 +366,21 @@
         }
 
         .readonly-value {
-            font-size: 0.885rem;
+            font-size: 0.865rem;
             font-weight: 600;
             color: var(--leap-text-main);
             margin-bottom: 0;
             word-break: break-word;
         }
 
-        /* Status Badges */
-        .badge-soft-success {
-            background-color: #dcfce7;
-            color: #15803d;
-            font-weight: 600;
-        }
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; }
+        .badge-soft-secondary { background-color: #f1f5f9; color: #475569; font-weight: 600; }
 
-        .badge-soft-primary {
-            background-color: #dbeafe;
-            color: #1d4ed8;
-            font-weight: 600;
-        }
-
-        .badge-soft-warning {
-            background-color: #fef3c7;
-            color: #b45309;
-            font-weight: 600;
-        }
-
-        .badge-soft-danger {
-            background-color: #fee2e2;
-            color: #b91c1c;
-            font-weight: 600;
-        }
-
-        .badge-soft-secondary {
-            background-color: #f1f5f9;
-            color: #475569;
-            font-weight: 600;
-        }
-
-        /* Empty State Box */
         .empty-state-box {
-            padding: 3rem 1.5rem;
+            padding: 2.75rem 1.5rem;
             text-align: center;
             background-color: #f8fafc;
             border: 1px dashed #cbd5e1;
@@ -354,20 +388,35 @@
         }
 
         .empty-state-icon {
-            width: 54px;
-            height: 54px;
+            width: 52px;
+            height: 52px;
             border-radius: 14px;
             background-color: #eef2ff;
             color: var(--leap-primary);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
-            margin-bottom: 0.85rem;
+            font-size: 1.45rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .self-service-edit-form {
+            display: flex;
+            flex: 1 1 auto;
+            flex-direction: column;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        .self-service-edit-form .modal-body {
+            flex: 1 1 auto;
+            min-height: 0;
+            overflow-y: auto;
+            overscroll-behavior: contain;
         }
 
         /* =========================================================
-           3. OFFBOARDING STEPPER STYLING (AFTER SUBMIT)
+           5. OFFBOARDING STEPPER STYLING
            ========================================================= */
         .offboarding-step-card {
             border: 1px solid #e2e8f0;
@@ -439,33 +488,24 @@
                     </div>
                 </div>
 
-                <!-- Role Switcher (Karyawan) -->
-                <div class="dropdown d-none d-sm-block">
-                    <button class="role-switcher-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
-                        <i class="bi bi-person text-secondary"></i>
+                <!-- Role -->
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Berpindah mode peran">
+                        <i class="bi bi-person text-secondary" aria-hidden="true"></i>
                         <span>Karyawan</span>
-                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3" style="font-size: 0.82rem;">
-                        <li>
-                            <span class="dropdown-item active bg-primary bg-opacity-10 text-primary fw-semibold d-flex justify-content-between align-items-center">
-                                Karyawan <i class="bi bi-check2"></i>
-                            </span>
-                        </li>
-                        <li>
-                            <button class="dropdown-item text-muted" type="button" onclick="showToast('Halaman ini dikhususkan untuk role Karyawan.', 'info')">
-                                Supervisor / PIC
-                            </button>
-                        </li>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li><a class="dropdown-item active" href="index.html"><i class="bi bi-person text-primary me-2"></i>Karyawan</a></li>
+                        <li><a class="dropdown-item" href="pic.html"><i class="bi bi-person-badge-fill text-primary me-2"></i>PIC — Tugas PIC</a></li>
                     </ul>
                 </div>
 
                 <!-- User Account Trigger -->
                 <div class="dropdown">
                     <button class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="accountDropdownBtn">
-                        <div class="leap-avatar-sm" id="headerAvatarSm">CA</div>
+                        <div class="leap-avatar-sm" id="headerAvatarSm">OH</div>
                         <div class="d-none d-sm-block lh-sm">
-                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Ohim</div>
                             <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
                         </div>
                         <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
@@ -473,9 +513,9 @@
 
                     <ul class="dropdown-menu dropdown-menu-end leap-account-dropdown" aria-labelledby="accountDropdownBtn">
                         <li class="px-3.5 py-3 border-bottom bg-white">
-                            <div class="fw-bold text-dark" style="font-size: 0.9rem;">Coba Akun</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.9rem;">Ohim</div>
                             <div class="text-muted mt-0.5" style="font-size: 0.75rem; line-height: 1.35;">
-                                LEAP-MIM-2026-042 •<br>Karyawan
+                                LEAP-2026-042 •<br>Karyawan
                             </div>
                         </li>
                         <li class="py-1 border-bottom">
@@ -549,6 +589,12 @@
                             <span>SOP &amp; Dokumen</span>
                         </a>
                     </li>
+                    <li class="nav-item d-none" data-resign-nav>
+                        <a class="nav-link" href="resign.html">
+                            <i class="bi bi-box-arrow-left"></i>
+                            <span>Resign</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -570,81 +616,147 @@
                         <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">Profil Saya</li>
                     </ol>
                 </nav>
-                <h1 class="h3 fw-bold text-dark mb-1">Profil Karyawan</h1>
-                <p class="text-muted mb-0" style="font-size: 0.85rem;">Kelola informasi kepegawaian, pembaruan data mandiri, serta pengajuan pengunduran diri &amp; offboarding Anda.</p>
+                <h1 class="h3 fw-bold text-dark mb-1">Profil &amp; Data Personal Karyawan</h1>
+                <p class="text-muted mb-0" style="font-size: 0.85rem;">Kelola identitas diri sesuai KTP, administrasi BPJS &amp; payroll, riwayat hidup, dokumen, serta pengajuan offboarding.</p>
             </div>
 
             <div class="align-self-start align-self-md-end">
                 <span class="d-inline-flex align-items-center gap-2 px-3 py-2 bg-white border rounded-pill shadow-xs fw-semibold text-dark" style="font-size: 0.76rem;">
                     <i class="bi bi-shield-check text-primary"></i>
-                    <span>Akses Karyawan • Divisi MIM</span>
+                    <span>Akses Karyawan • Divisi IT</span>
                 </span>
             </div>
         </div>
 
         <!-- =================================================================
-             3. HEADER PROFIL KARYAWAN (HERO BANNER BIRU)
+             3. HERO BANNER PROFIL KARYAWAN
              ================================================================= -->
-        <section class="profile-hero-full p-4 p-md-4.5 mb-4">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3.5 pb-3 border-bottom border-white border-opacity-15">
+        <section class="profile-hero-full p-4 mb-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3 pb-3 border-bottom border-white border-opacity-15">
                 <span class="badge rounded-pill bg-white bg-opacity-15 text-white border border-white border-opacity-25 px-3 py-1.5" style="font-size: 0.73rem;">
                     <i class="bi bi-circle-fill text-success me-1.5" style="font-size: 0.5rem;"></i>
-                    LEAP-MIM-2026-042
+                    LEAP-2026-042
                 </span>
                 <span class="text-white text-opacity-85 fw-medium" style="font-size: 0.76rem;">
-                    Entitas: Mitra Inovasi Mandiri (MIM)
+                    Entitas: LEAP English &amp; Digital Class • Divisi IT
                 </span>
             </div>
 
-            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3.5">
-                <div class="profile-avatar-lg" id="heroAvatarLg">CA</div>
-                <div>
-                    <div class="d-flex flex-wrap align-items-center gap-2">
-                        <h2 class="h4 fw-bold text-white mb-0">Coba Akun</h2>
-                        <span class="text-white text-opacity-75 fw-medium" style="font-size: 0.85rem;">(Panggilan: <strong class="text-white">Coba</strong>)</span>
-                        <span id="heroEmploymentBadge" class="badge rounded-pill bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1" style="font-size: 0.73rem;">
-                            <i class="bi bi-patch-check-fill me-1 text-info"></i>PKWT Aktif
+            <div class="row align-items-center g-3">
+                <div class="col-12">
+                    <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3.5">
+                        <div class="profile-avatar-lg" id="heroAvatarLg">OH</div>
+                        <div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <h2 class="h4 fw-bold text-white mb-0" id="heroFullName">Ohim</h2>
+                                <span class="text-white text-opacity-75 fw-medium" style="font-size: 0.85rem;">(Panggilan: <strong class="text-white" id="heroNickname">Ohim</strong>)</span>
+                                <span id="heroEmploymentBadge" class="badge rounded-pill bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1" style="font-size: 0.73rem;">
+                                    <i class="bi bi-patch-check-fill me-1 text-info"></i>PKWT Aktif
+                                </span>
+                            </div>
+                            <p class="text-white text-opacity-90 fw-semibold mb-2 mt-1" style="font-size: 0.9rem;">
+                                IT Support — <span class="text-warning">Divisi IT</span>
+                            </p>
+                            <div class="d-flex flex-wrap gap-3 text-white text-opacity-80" style="font-size: 0.78rem;">
+                                <span><i class="bi bi-upc-scan me-1 text-info"></i>ID: <strong class="text-white">LEAP-2026-042</strong></span>
+                                <span><i class="bi bi-envelope me-1 text-info"></i><span id="heroOfficeEmail">ohim@leapsurabaya.sch.id</span></span>
+                                <span><i class="bi bi-geo-alt me-1 text-info"></i>Surabaya Pusat</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Alert Revisi A-03 (Muncul jika ada catatan revisi dari validasi) -->
+        <div id="revisionAlertContainer"></div>
+
+        <!-- =================================================================
+             4. LAYOUT 2 KOLOM: SIDEBAR KIRI + PANEL KONTEN KANAN
+             ================================================================= -->
+        <div class="row g-4 align-items-start">
+
+            <!-- KOLOM KIRI: SIDEBAR NAVIGASI DATA PROFIL & RIWAYAT HIDUP -->
+            <div class="col-lg-3">
+                <aside class="leap-card p-3 profile-sidebar-card" aria-label="Menu Data Profil Karyawan">
+                    
+                    <!-- Grup 1: Data Profil Akun -->
+                    <div class="sidebar-group-title mt-1">Data Profil Akun</div>
+                    <button type="button" class="profile-side-btn active" data-tab="personal" onclick="switchProfileTab('personal')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-person-vcard"></i>
+                            <span>Data Personal</span>
                         </span>
-                    </div>
-                    <p class="text-white text-opacity-90 fw-semibold mb-2.5 mt-1" style="font-size: 0.9rem;">
-                        Program &amp; Digital Mentor — <span class="text-warning">Divisi Akademik &amp; Digital (MIM)</span>
-                    </p>
-                    <div class="d-flex flex-wrap gap-3 text-white text-opacity-80" style="font-size: 0.79rem;">
-                        <span><i class="bi bi-upc-scan me-1 text-info"></i>ID: <strong class="text-white">LEAP-MIM-2026-042</strong></span>
-                        <span><i class="bi bi-building me-1 text-info"></i>Entitas: <strong class="text-white">MIM</strong></span>
-                        <span><i class="bi bi-geo-alt me-1 text-info"></i>Surabaya Pusat</span>
-                    </div>
-                </div>
-            </div>
-        </section>
+                        <span class="badge rounded-pill badge-soft-primary" style="font-size: 0.65rem;">KTP</span>
+                    </button>
+                    <button type="button" class="profile-side-btn" data-tab="password" onclick="switchProfileTab('password')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-shield-lock"></i>
+                            <span>Ganti Password</span>
+                        </span>
+                    </button>
 
-        <!-- =================================================================
-             4. BAGIAN 1: INFORMASI PRIBADI KARYAWAN (FLOWCHART A-03)
-             ================================================================= -->
-        <section id="sec-pribadi" class="leap-card p-4 mb-4">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 pb-3 mb-3 border-bottom">
-                <div>
-                    <h3 class="h6 fw-bold text-dark mb-1">Informasi Pribadi Karyawan</h3>
-                    <p class="text-muted mb-0" style="font-size: 0.8rem;">Data identitas, kontak WhatsApp, riwayat pendidikan, pekerjaan, dan sertifikat pelatihan karyawan.</p>
-                </div>
-                <button type="button" class="btn btn-leap-primary align-self-start align-self-sm-center d-inline-flex align-items-center gap-2" onclick="openSelfServiceEditModal()">
-                    <i class="bi bi-pencil-square"></i>
-                    <span>Ubah Data</span>
-                </button>
+                    <hr class="my-2.5 border-secondary-subtle">
+
+                    <!-- Grup 2: Data Riwayat Hidup -->
+                    <div class="sidebar-group-title">Data Riwayat Hidup</div>
+                    <button type="button" class="profile-side-btn" data-tab="pendidikan" onclick="switchProfileTab('pendidikan')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-mortarboard"></i>
+                            <span>Pendidikan</span>
+                        </span>
+                        <span class="badge rounded-pill badge-soft-secondary" id="badgeCountPendidikan" style="font-size: 0.66rem;">2</span>
+                    </button>
+                    <button type="button" class="profile-side-btn" data-tab="keluarga" onclick="switchProfileTab('keluarga')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-people"></i>
+                            <span>Keluarga</span>
+                        </span>
+                        <span class="badge rounded-pill badge-soft-secondary" id="badgeCountKeluarga" style="font-size: 0.66rem;">2</span>
+                    </button>
+                    <button type="button" class="profile-side-btn" data-tab="pekerjaan" onclick="switchProfileTab('pekerjaan')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-briefcase"></i>
+                            <span>Riwayat Pekerjaan</span>
+                        </span>
+                        <span class="badge rounded-pill badge-soft-secondary" id="badgeCountPekerjaan" style="font-size: 0.66rem;">1</span>
+                    </button>
+                    <button type="button" class="profile-side-btn" data-tab="pelatihan" onclick="switchProfileTab('pelatihan')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-award"></i>
+                            <span>Kursus, Seminar &amp; Pelatihan</span>
+                        </span>
+                        <span class="badge rounded-pill badge-soft-secondary" id="badgeCountPelatihan" style="font-size: 0.66rem;">2</span>
+                    </button>
+                    <button type="button" class="profile-side-btn" data-tab="upload" onclick="switchProfileTab('upload')">
+                        <span class="d-flex align-items-center gap-2">
+                            <i class="bi bi-cloud-arrow-up"></i>
+                            <span>Upload</span>
+                        </span>
+                    </button>
+
+                    <hr class="my-2.5 border-secondary-subtle">
+
+                    <!-- Aksi Offboarding / Resign di Bawah Sidebar -->
+                    <button type="button" id="sidebarResignBtn" class="btn btn-outline-danger w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2 py-2" style="font-size: 0.81rem;" onclick="handleResignMenuClick()">
+                        <i class="bi bi-box-arrow-left"></i>
+                        <span>Ajukan Resign</span>
+                    </button>
+
+                </aside>
             </div>
 
-            <div id="revisionAlertContainer"></div>
-            <div id="pribadiContentContainer"></div>
-        </section>
+            <!-- KOLOM KANAN: KONTEN DINAMIS SESUAI TAB SIDEBAR -->
+            <div class="col-lg-9">
+                
+                <!-- Panel Utama Tab Aktif -->
+                <section id="profileMainPanel" class="leap-card p-4 mb-4">
+                    <!-- Dirender dinamis oleh JavaScript sesuai tab aktif -->
+                </section>
 
-        <!-- =================================================================
-             5. BAGIAN 2: TOMBOL AJUKAN RESIGN (HANYA TOMBOL SAJA)
-             ================================================================= -->
-        <section id="sec-resign" class="mb-4">
-            <div id="resignSectionContainer">
-                <!-- Dirender dinamis via JavaScript (Hanya Tombol Ajukan Resign vs Stepper Offboarding) -->
             </div>
-        </section>
+
+        </div>
 
     </main>
 
@@ -664,97 +776,250 @@
     </footer>
 
     <!-- =====================================================================
-         MODAL 1: FORM UBAH DATA DIRI MANDIRI (FLOWCHART A-03)
+         MODAL 1: EDIT DATA PERSONAL LENGKAP (SESUAI REFERENSI & FLOWCHART A-03)
          ===================================================================== -->
-    <div class="modal fade" id="selfServiceEditModal" tabindex="-1" aria-labelledby="selfServiceEditModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal fade" id="personalEditModal" tabindex="-1" aria-labelledby="personalEditModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 rounded-4 shadow-lg">
                 <div class="modal-header border-bottom px-4 py-3">
                     <div>
                         <div class="d-flex align-items-center gap-2">
-                            <span class="badge rounded-pill badge-soft-primary" style="font-size: 0.68rem;">A-03 • Edit Data Diri Mandiri</span>
+                            <span class="badge rounded-pill badge-soft-primary" style="font-size: 0.68rem;">A-03 • Pembaruan Data Personal Mandiri</span>
                         </div>
-                        <h5 class="modal-title fw-bold text-dark mt-1" id="selfServiceEditModalLabel">Pembaruan Data Pribadi &amp; Kompetensi</h5>
-                        <p class="text-muted mb-0" style="font-size: 0.78rem;">Isi data yang ingin diperbarui. Sistem akan memvalidasi format data dan kelengkapan berkas sebelum menyimpan ke Master Data.</p>
+                        <h5 class="modal-title fw-bold text-dark mt-1" id="personalEditModalLabel">Ubah Data Personal Karyawan</h5>
+                        <p class="text-muted mb-0" style="font-size: 0.78rem;">Lengkapi identitas sesuai KTP, kontak, kesehatan, dan administrasi payroll dengan benar.</p>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
 
-                <form id="selfServiceEditForm" class="self-service-edit-form" novalidate onsubmit="handleSelfServiceSubmit(event)">
+                <form id="personalEditForm" class="self-service-edit-form" novalidate onsubmit="handlePersonalSubmit(event)">
                     <div class="modal-body p-4">
-                        <div class="row g-3.5">
-
-                            <div class="col-12">
-                                <label class="form-label small fw-semibold text-dark">1. Foto Profil <span class="text-muted fw-normal">(JPG / PNG, Maks. 2MB)</span></label>
-                                <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 p-3 rounded-3 border bg-light">
-                                    <div class="profile-avatar-lg" id="modalPhotoPreview" style="width: 64px; height: 64px; font-size: 1.25rem; background-color: #dbeafe; color: var(--leap-primary); border-color: #ffffff;">CA</div>
-                                    <div class="flex-grow-1">
-                                        <input class="form-control form-control-sm rounded-3" type="file" id="editPhotoInput" accept=".jpg,.jpeg,.png" onchange="previewModalPhoto(event)">
-                                        <div class="form-text mt-1" style="font-size: 0.73rem;">Kosongkan jika tidak ingin mengganti foto profil saat ini.</div>
-                                    </div>
+                        
+                        <!-- Foto Profil -->
+                        <div class="p-3 rounded-3 border bg-light mb-4">
+                            <label class="form-label small fw-bold text-dark mb-2">Foto Profil Karyawan <span class="text-muted fw-normal">(JPG / PNG, Maks. 2MB)</span></label>
+                            <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3">
+                                <div class="profile-avatar-lg" id="modalPhotoPreview" style="width: 64px; height: 64px; font-size: 1.25rem; background-color: #dbeafe; color: var(--leap-primary); border-color: #ffffff;">OH</div>
+                                <div class="flex-grow-1">
+                                    <input class="form-control form-control-sm rounded-3" type="file" id="editPhotoInput" accept=".jpg,.jpeg,.png" onchange="previewModalPhoto(event)">
+                                    <div class="form-text mt-1" style="font-size: 0.72rem;">Kosongkan jika tidak ingin mengganti foto profil saat ini.</div>
                                 </div>
                             </div>
-
-                            <div class="col-md-6">
-                                <label for="editWhatsappInput" class="form-label small fw-semibold text-dark">2. Nomor WhatsApp Aktif <span class="text-danger">*</span></label>
-                                <input type="tel" class="form-control rounded-3" id="editWhatsappInput" placeholder="Contoh: +62 812-3456-7890" required>
-                                <div class="invalid-feedback">Masukkan nomor WhatsApp yang valid (minimal 10 digit angka).</div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <label for="editEducationInput" class="form-label small fw-semibold text-dark">3. Riwayat Pendidikan Terakhir <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="editEducationInput" placeholder="Jenjang, Jurusan, Institusi & Tahun Lulus" required>
-                                <div class="invalid-feedback">Riwayat pendidikan wajib diisi.</div>
-                            </div>
-
-                            <div class="col-12">
-                                <label for="editWorkInput" class="form-label small fw-semibold text-dark">4. Riwayat Pekerjaan <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="editWorkInput" placeholder="Posisi, Nama Instansi/Perusahaan & Periode" required>
-                                <div class="invalid-feedback">Riwayat pekerjaan wajib diisi.</div>
-                            </div>
-
-                            <div class="col-md-7">
-                                <label for="editCertificateInput" class="form-label small fw-semibold text-dark">5. Sertifikat Kursus / Pelatihan Baru <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control rounded-3" id="editCertificateInput" placeholder="Nama Sertifikasi / Pelatihan & Tahun" required>
-                                <div class="invalid-feedback">Nama sertifikat kursus/pelatihan wajib diisi.</div>
-                            </div>
-
-                            <div class="col-md-5">
-                                <label for="editCertificateFile" class="form-label small fw-semibold text-dark">Berkas Sertifikat <span class="text-muted fw-normal">(PDF/JPG/PNG)</span></label>
-                                <input class="form-control rounded-3" type="file" id="editCertificateFile" accept=".pdf,.jpg,.jpeg,.png">
-                                <div class="form-text" id="currentCertFileLabel" style="font-size: 0.72rem;"></div>
-                            </div>
-
-                            <div class="col-12 pt-2">
-                                <div class="p-3 rounded-3 border bg-light">
-                                    <div class="fw-semibold text-dark mb-1.5" style="font-size: 0.78rem;">
-                                        <i class="bi bi-diagram-3 text-primary me-1"></i>Simulasi Hasil Validasi Sistem (Flowchart A-03):
-                                    </div>
-                                    <div class="d-flex flex-column flex-sm-row gap-2.5" style="font-size: 0.78rem;">
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="validationSimMode" id="simValidOption" value="valid" checked>
-                                            <label class="form-check-label text-dark fw-medium" for="simValidOption">
-                                                <span class="text-success fw-semibold">[Ya]</span> Format &amp; Berkas Valid (ACC &amp; Auto-Update)
-                                            </label>
-                                        </div>
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="validationSimMode" id="simRevisiOption" value="revisi">
-                                            <label class="form-check-label text-dark fw-medium" for="simRevisiOption">
-                                                <span class="text-danger fw-semibold">[Tidak]</span> Berkas Kurang / Perlu Revisi (Kirim Notif)
-                                            </label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
                         </div>
+
+                        <!-- SUB-BAGIAN A: ISI SESUAI KTP -->
+                        <div class="section-sub-header">
+                            <i class="bi bi-card-heading"></i>
+                            <span>A. Isi Sesuai KTP</span>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-4">
+                                <label for="editNik" class="form-label small fw-semibold text-dark">Nomor KTP (NIK) <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editNik" maxlength="16" placeholder="16 digit Nomor KTP" required>
+                                <div class="invalid-feedback">Nomor KTP wajib diisi (16 digit angka).</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editNamaLengkap" class="form-label small fw-semibold text-dark">Nama Lengkap <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editNamaLengkap" placeholder="Masukkan Nama Lengkap" required>
+                                <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editPanggilan" class="form-label small fw-semibold text-dark">Panggilan <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editPanggilan" placeholder="Masukkan Nama Panggilan" required>
+                                <div class="invalid-feedback">Nama panggilan wajib diisi.</div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editKotaLahir" class="form-label small fw-semibold text-dark">Kota Lahir <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editKotaLahir" placeholder="Contoh: Surabaya" required>
+                                <div class="invalid-feedback">Kota lahir wajib diisi.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editTanggalLahir" class="form-label small fw-semibold text-dark">Tanggal Lahir <span class="text-danger">*</span></label>
+                                <input type="date" class="form-control rounded-3" id="editTanggalLahir" required>
+                                <div class="invalid-feedback">Tanggal lahir wajib dipilih.</div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editJenisKelamin" class="form-label small fw-semibold text-dark">Jenis Kelamin <span class="text-danger">*</span></label>
+                                <select class="form-select rounded-3" id="editJenisKelamin" required>
+                                    <option value="Pria">Pria</option>
+                                    <option value="Wanita">Wanita</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-3">
+                                <label for="editGolDarah" class="form-label small fw-semibold text-dark">Golongan Darah</label>
+                                <select class="form-select rounded-3" id="editGolDarah">
+                                    <option value="-">Tidak Tahu / -</option>
+                                    <option value="A">A</option>
+                                    <option value="B">B</option>
+                                    <option value="AB">AB</option>
+                                    <option value="O">O</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editAgama" class="form-label small fw-semibold text-dark">Agama <span class="text-danger">*</span></label>
+                                <select class="form-select rounded-3" id="editAgama" required>
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Buddha">Buddha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editStatusKawin" class="form-label small fw-semibold text-dark">Status Perkawinan <span class="text-danger">*</span></label>
+                                <select class="form-select rounded-3" id="editStatusKawin" onchange="toggleJumlahAnakField()" required>
+                                    <option value="Belum Kawin">Belum Kawin</option>
+                                    <option value="Kawin">Kawin</option>
+                                    <option value="Cerai Hidup">Cerai Hidup</option>
+                                    <option value="Cerai Mati">Cerai Mati</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editJumlahAnak" class="form-label small fw-semibold text-dark">Jumlah Anak <span class="text-muted fw-normal">(jika kawin)</span></label>
+                                <input type="number" min="0" max="15" class="form-control rounded-3" id="editJumlahAnak" placeholder="0">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editKewarganegaraan" class="form-label small fw-semibold text-dark">Kewarganegaraan <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editKewarganegaraan" placeholder="Contoh: WNI" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label for="editAlamatKtp" class="form-label small fw-semibold text-dark">Alamat Sesuai KTP <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editAlamatKtp" placeholder="Masukkan Alamat Lengkap Sesuai KTP" required>
+                                <div class="invalid-feedback">Alamat sesuai KTP wajib diisi.</div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label for="editAlamatTinggal" class="form-label small fw-semibold text-dark mb-0">Alamat Tempat Tinggal Saat Ini <span class="text-danger">*</span></label>
+                                    <div class="form-check mb-0">
+                                        <input class="form-check-input" type="checkbox" id="sameAsKtpCheck" onchange="copyKtpAddress()">
+                                        <label class="form-check-label text-primary fw-medium" for="sameAsKtpCheck" style="font-size: 0.75rem;">
+                                            Sama dengan Alamat KTP
+                                        </label>
+                                    </div>
+                                </div>
+                                <input type="text" class="form-control rounded-3" id="editAlamatTinggal" placeholder="Masukkan Alamat Domisili Saat Ini" required>
+                                <div class="invalid-feedback">Alamat tempat tinggal wajib diisi.</div>
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- SUB-BAGIAN B: DATA LENGKAP (KONTAK, KESEHATAN, PAJAK, BPJS, REKENING & SOSMED) -->
+                        <div class="section-sub-header">
+                            <i class="bi bi-person-lines-fill"></i>
+                            <span>B. Data Lengkap, Kontak, Kesehatan &amp; Administrasi</span>
+                        </div>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-3">
+                                <label for="editAnakKe" class="form-label small fw-semibold text-dark">Anak ke-</label>
+                                <input type="text" class="form-control rounded-3" id="editAnakKe" placeholder="Contoh: 1 dari 2 bersaudara">
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editNoTelepon" class="form-label small fw-semibold text-dark">Nomor Telepon / WA <span class="text-danger">*</span></label>
+                                <input type="tel" class="form-control rounded-3" id="editNoTelepon" placeholder="+62 812-xxxx-xxxx" required>
+                                <div class="invalid-feedback">Nomor telepon aktif wajib diisi.</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editEmailPribadi" class="form-label small fw-semibold text-dark">Email Pribadi <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control rounded-3" id="editEmailPribadi" placeholder="nama@gmail.com" required>
+                                <div class="invalid-feedback">Format email pribadi tidak valid.</div>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="editEmailKantor" class="form-label small fw-semibold text-dark">Email Kantor <span class="text-muted fw-normal">(Opsional)</span></label>
+                                <input type="email" class="form-control rounded-3" id="editEmailKantor" placeholder="nama@leapsurabaya.sch.id">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editHobi" class="form-label small fw-semibold text-dark">Hobi</label>
+                                <input type="text" class="form-control rounded-3" id="editHobi" placeholder="Contoh: Membaca, Olahraga">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editRiwayatPenyakit" class="form-label small fw-semibold text-dark">Riwayat Penyakit</label>
+                                <input type="text" class="form-control rounded-3" id="editRiwayatPenyakit" placeholder="Tulis 'Tidak Ada' jika sehat">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editMobilitas" class="form-label small fw-semibold text-dark">Moda Mobilitas Sehari-hari</label>
+                                <input type="text" class="form-control rounded-3" id="editMobilitas" placeholder="Contoh: Motor Pribadi">
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editNpwp" class="form-label small fw-semibold text-dark">NPWP <span class="text-muted fw-normal">(Wajib, jika punya)</span></label>
+                                <input type="text" class="form-control rounded-3" id="editNpwp" placeholder="__.___.___._-___.___">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editBpjsTk" class="form-label small fw-semibold text-dark">BPJS Ketenagakerjaan <span class="text-muted fw-normal">(jika punya)</span></label>
+                                <input type="text" class="form-control rounded-3" id="editBpjsTk" placeholder="Nomor Kartu KPJ">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editBpjsKes" class="form-label small fw-semibold text-dark">BPJS Kesehatan <span class="text-muted fw-normal">(jika punya)</span></label>
+                                <input type="text" class="form-control rounded-3" id="editBpjsKes" placeholder="Nomor Kartu JKN-KIS">
+                            </div>
+
+                            <div class="col-12">
+                                <label for="editRekening" class="form-label small fw-semibold text-dark">Nomor Rekening Bank Mandiri <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control rounded-3" id="editRekening" placeholder="Masukkan Nomor Rekening Bank Mandiri" required>
+                                <div class="form-text text-muted" style="font-size: 0.72rem;">
+                                    <em>*Untuk bank lain tulis kode bank lalu no. rek. Misal: BCA ditulis <strong>014xxx</strong> (x artinya nomor rekening).</em>
+                                </div>
+                                <div class="invalid-feedback">Nomor rekening payroll wajib diisi.</div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <label for="editLinkedin" class="form-label small fw-semibold text-dark">Link LinkedIn</label>
+                                <input type="text" class="form-control rounded-3" id="editLinkedin" placeholder="linkedin.com/in/username">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editInstagram" class="form-label small fw-semibold text-dark">Link Instagram</label>
+                                <input type="text" class="form-control rounded-3" id="editInstagram" placeholder="instagram.com/username">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="editFacebook" class="form-label small fw-semibold text-dark">Link Facebook <span class="text-muted fw-normal">(Opsional)</span></label>
+                                <input type="text" class="form-control rounded-3" id="editFacebook" placeholder="facebook.com/username">
+                            </div>
+                        </div>
+
+                        <!-- Pernyataan Kebenaran Data (Sesuai Referensi) -->
+                        <div class="form-check p-3 rounded-3 border bg-light ps-5 mb-3">
+                            <input class="form-check-input" type="checkbox" id="personalAccuracyCheck" required>
+                            <label class="form-check-label small fw-medium text-dark" for="personalAccuracyCheck">
+                                Saya menyatakan bahwa semua informasi yang saya berikan dalam formulir ini benar dan dapat dipertanggungjawabkan.
+                            </label>
+                            <div class="invalid-feedback">Centang pernyataan kebenaran informasi sebelum menyimpan data.</div>
+                        </div>
+
+                        <!-- Simulasi Validasi Sistem Flowchart A-03 -->
+                        <div class="p-3 rounded-3 border bg-primary bg-opacity-10 border-primary-subtle">
+                            <div class="fw-semibold text-dark mb-1.5" style="font-size: 0.78rem;">
+                                <i class="bi bi-diagram-3 text-primary me-1"></i>Simulasi Hasil Validasi Sistem (Flowchart A-03):
+                            </div>
+                            <div class="d-flex flex-column flex-sm-row gap-3" style="font-size: 0.78rem;">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="validationSimMode" id="simValidOption" value="valid" checked>
+                                    <label class="form-check-label text-dark fw-medium" for="simValidOption">
+                                        <span class="text-success fw-semibold">[Ya]</span> Format &amp; Data Valid (ACC &amp; Auto-Update Master Data)
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" name="validationSimMode" id="simRevisiOption" value="revisi">
+                                    <label class="form-check-label text-dark fw-medium" for="simRevisiOption">
+                                        <span class="text-danger fw-semibold">[Tidak]</span> Data Kurang / Perlu Revisi (Kirim Notifikasi)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
 
                     <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
                         <button type="button" class="btn btn-leap-outline" data-bs-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-leap-primary d-inline-flex align-items-center gap-2">
-                            <i class="bi bi-send-check"></i>
-                            <span>Ajukan Perubahan Data</span>
+                            <i class="bi bi-check2-circle"></i>
+                            <span>Simpan Perubahan Data</span>
                         </button>
                     </div>
                 </form>
@@ -763,7 +1028,30 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 2: PERINGATAN AWAL & COUNTDOWN 5 DETIK SEBELUM FORM RESIGN
+         MODAL 2: TAMBAH RIWAYAT (PENDIDIKAN / KELUARGA / PEKERJAAN / PELATIHAN)
+         ===================================================================== -->
+    <div class="modal fade" id="historyEntryModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg">
+                <div class="modal-header border-bottom px-4 py-3">
+                    <h5 class="modal-title fw-bold text-dark" id="historyEntryModalTitle">Tambah Data</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+                </div>
+                <form id="historyEntryForm" novalidate onsubmit="handleHistoryEntrySubmit(event)">
+                    <div class="modal-body p-4" id="historyEntryFormBody">
+                        <!-- Konten form dirender dinamis -->
+                    </div>
+                    <div class="modal-footer border-top px-4 py-3 bg-light rounded-bottom-4">
+                        <button type="button" class="btn btn-leap-outline" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-leap-primary">Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL 3: PERINGATAN AWAL & COUNTDOWN 5 DETIK SEBELUM FORM RESIGN
          ===================================================================== -->
     <div class="modal fade" id="resignWarningModal" tabindex="-1" aria-labelledby="resignWarningModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
@@ -799,7 +1087,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 3: FORM PENGAJUAN RESIGN & OFFBOARDING
+         MODAL 4: FORM PENGAJUAN RESIGN & OFFBOARDING
          ===================================================================== -->
     <div class="modal fade" id="resignationModal" tabindex="-1" aria-labelledby="resignationModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
@@ -818,24 +1106,18 @@
                 <form id="resignationForm" class="self-service-edit-form" novalidate onsubmit="handleResignationSubmit(event)">
                     <div class="modal-body p-4">
                         <div class="row g-3">
-
-                            <!-- Tanggal Pengajuan & Last Working Day -->
                             <div class="col-md-6">
                                 <label class="form-label small fw-semibold text-dark">1. Tanggal Pengajuan</label>
                                 <input type="text" class="form-control rounded-3 bg-light" id="resignSubmitDateDisplay" readonly>
-                                <div class="form-text" style="font-size: 0.72rem;">Tanggal hari ini tercatat otomatis oleh sistem.</div>
                             </div>
-
                             <div class="col-md-6">
                                 <label for="lastWorkingDayInput" class="form-label small fw-semibold text-dark">2. Tanggal Efektif Berhenti (Last Working Day) <span class="text-danger">*</span></label>
                                 <input type="date" class="form-control rounded-3" id="lastWorkingDayInput" required onchange="evaluateNoticePeriod()">
                                 <div class="invalid-feedback">Pilih tanggal efektif hari terakhir bekerja.</div>
                             </div>
 
-                            <!-- Indikator Notice Period Dinamis -->
                             <div class="col-12" id="noticePeriodIndicatorBox"></div>
 
-                            <!-- Alasan Resign -->
                             <div class="col-md-6">
                                 <label for="resignReasonSelect" class="form-label small fw-semibold text-dark">3. Alasan Pengunduran Diri <span class="text-danger">*</span></label>
                                 <select class="form-select rounded-3" id="resignReasonSelect" required>
@@ -850,29 +1132,24 @@
                                 <div class="invalid-feedback">Pilih alasan pengunduran diri.</div>
                             </div>
 
-                            <!-- Upload Surat Resign -->
                             <div class="col-md-6">
                                 <label for="resignationLetter" class="form-label small fw-semibold text-dark">4. Surat Pengunduran Diri (Bertanda Tangan) <span class="text-danger">*</span></label>
                                 <input class="form-control rounded-3" type="file" id="resignationLetter" accept=".pdf,.jpg,.jpeg,.png" required>
-                                <div class="form-text" style="font-size: 0.72rem;">Format PDF, JPG, atau PNG (Maks. 5MB).</div>
                                 <div class="invalid-feedback">Unggah file surat pengunduran diri Anda.</div>
                             </div>
 
-                            <!-- Usulan Staf Pengganti -->
                             <div class="col-12">
                                 <label for="replacementProposal" class="form-label small fw-semibold text-dark">5. Usulan Staf Pengganti / Rekomendasi Rekan <span class="text-danger">*</span></label>
-                                <textarea class="form-control rounded-3" id="replacementProposal" rows="2" placeholder="Contoh: Mengusulkan Nabila Putri (Divisi Akademik) untuk memegang kelas Digital Mentor selama masa transisi, atau kualifikasi pengganti yang dibutuhkan..." required></textarea>
+                                <textarea class="form-control rounded-3" id="replacementProposal" rows="2" placeholder="Contoh: Mengusulkan Nabila Putri (Divisi IT) untuk memegang tugas IT Support selama masa transisi..." required></textarea>
                                 <div class="invalid-feedback">Usulan staf pengganti wajib diisi.</div>
                             </div>
 
-                            <!-- Catatan Serah Terima (Handover) -->
                             <div class="col-12">
                                 <label for="handoverNotesInput" class="form-label small fw-semibold text-dark">6. Ringkasan Serah Terima Tugas &amp; Inventaris <span class="text-danger">*</span></label>
-                                <textarea class="form-control rounded-3" id="handoverNotesInput" rows="2" placeholder="Tuliskan daftar pekerjaan berjalan, akun akses kelas, atau aset kantor (laptop/ID card) yang akan diserahterimakan..." required></textarea>
+                                <textarea class="form-control rounded-3" id="handoverNotesInput" rows="2" placeholder="Tuliskan daftar pekerjaan berjalan, akun akses sistem, atau aset kantor yang akan diserahterimakan..." required></textarea>
                                 <div class="invalid-feedback">Ringkasan serah terima tugas wajib diisi.</div>
                             </div>
 
-                            <!-- Konfirmasi Pernyataan -->
                             <div class="col-12 pt-1">
                                 <div class="form-check p-3 rounded-3 border bg-light ps-5">
                                     <input class="form-check-input" type="checkbox" id="resignAgreementCheck" required>
@@ -882,7 +1159,6 @@
                                     <div class="invalid-feedback">Anda harus menyetujui pernyataan ini sebelum mengirim pengajuan.</div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
@@ -899,29 +1175,6 @@
     </div>
 
     <!-- =====================================================================
-         MODAL 4: KONFIRMASI BATALKAN PENGAJUAN RESIGN
-         ===================================================================== -->
-    <div class="modal fade" id="cancelResignModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-sm modal-dialog-centered">
-            <div class="modal-content border-0 rounded-4 shadow-lg text-center p-3">
-                <div class="modal-body">
-                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-warning bg-opacity-15 text-warning" style="width: 52px; height: 52px;">
-                        <i class="bi bi-arrow-counterclockwise fs-4"></i>
-                    </div>
-                    <h5 class="fw-bold text-dark mb-1">Tarik Pengajuan Resign?</h5>
-                    <p class="text-muted small mb-4">Pengajuan pengunduran diri Anda akan dibatalkan dan status kepegawaian kembali menjadi <strong>PKWT Aktif</strong>.</p>
-                    <div class="d-flex justify-content-center gap-2">
-                        <button type="button" class="btn btn-leap-outline w-50" data-bs-dismiss="modal">Tutup</button>
-                        <button type="button" class="btn btn-dark rounded-3 fw-semibold w-50" data-bs-dismiss="modal" onclick="confirmCancelResignation()">
-                            Ya, Batalkan
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
          MODAL 5: KONFIRMASI LOGOUT
          ===================================================================== -->
     <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
@@ -932,7 +1185,7 @@
                         <i class="bi bi-box-arrow-right fs-4"></i>
                     </div>
                     <h5 class="fw-bold text-dark mb-1">Logout dari Portal?</h5>
-                    <p class="text-muted small mb-4">Anda akan keluar dari akun <strong>Coba Akun</strong> (LEAP-MIM-2026-042).</p>
+                    <p class="text-muted small mb-4">Anda akan keluar dari akun <strong>Ohim</strong> (LEAP-2026-042).</p>
                     <div class="d-flex justify-content-center gap-2">
                         <button type="button" class="btn btn-leap-outline w-50" data-bs-dismiss="modal">Batal</button>
                         <button type="button" class="btn btn-danger rounded-3 fw-semibold w-50" data-bs-dismiss="modal" onclick="showToast('Sesi berhasil diakhiri. Mengarahkan ke halaman login...', 'info')">
@@ -944,9 +1197,7 @@
         </div>
     </div>
 
-    <!-- =====================================================================
-         TOAST NOTIFICATION CONTAINER
-         ===================================================================== -->
+    <!-- Toast Container -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;" id="leapToastContainer"></div>
 
     <!-- Bootstrap 5.3.3 Bundle JS -->
@@ -954,59 +1205,192 @@
 
     <script>
         /* =====================================================================
-           DATA DUMMY KARYAWAN & STATE PENGAJUAN RESIGN
+           STATE & MASTER DATA KARYAWAN (LENGKAP SESUAI REFERENSI LEAP)
            ===================================================================== */
+        let activeTab = "personal";
         let isEmptyStateMode = false;
+        let showSensitiveNumbers = false;
         let pendingPhotoDataUrl = null;
         let revisionNote = null;
-
-        // State Pengajuan Resign (null = belum mengajukan)
-        // stage: 1 = Pengajuan Dikirim, 2 = Verifikasi PIC/Atasan, 3 = Persetujuan HRD, 4 = Clearance & Paklaring
         let resignationState = null;
+        let currentHistoryType = null;
+        const RESIGN_STORAGE_KEY = "leap_hris_resignation_state";
+
+        function loadResignationState() {
+            try {
+                const raw = localStorage.getItem(RESIGN_STORAGE_KEY);
+                resignationState = raw ? JSON.parse(raw) : null;
+            } catch (error) {
+                console.error("Gagal memuat status pengajuan resign.", error);
+                resignationState = null;
+            }
+        }
+
+        function saveResignationState(stateObj) {
+            resignationState = stateObj;
+            try {
+                if (stateObj) {
+                    localStorage.setItem(RESIGN_STORAGE_KEY, JSON.stringify(stateObj));
+                } else {
+                    localStorage.removeItem(RESIGN_STORAGE_KEY);
+                }
+            } catch (error) {
+                console.error("Gagal menyimpan status pengajuan resign.", error);
+                return false;
+            }
+
+            window.dispatchEvent(new Event("leap-resignation-state-changed"));
+            return true;
+        }
 
         const employeeData = {
-            pribadi: {
+            driveUrl: "",
+            personal: {
                 photoUrl: null,
-                initials: "CA",
-                namaLengkap: "Coba Akun",
-                namaPanggilan: "Coba",
-                tempatLahir: "Surabaya",
-                tanggalLahir: "15 Agustus 1998",
-                jenisKelamin: "Laki-laki",
-                whatsapp: "+62 812-3456-7890",
-                emailPribadi: "cobaakun.sby@gmail.com",
+                initials: "OH",
+                // Bagian 1: Isi Sesuai KTP
+                nik: "3578041508980002",
+                namaLengkap: "Ohim",
+                panggilan: "Ohim",
+                kotaLahir: "Surabaya",
+                tanggalLahirIso: "1998-08-15",
+                jenisKelamin: "Pria",
+                golonganDarah: "O",
+                agama: "Islam",
+                statusPerkawinan: "Belum Kawin",
+                jumlahAnak: "0",
+                kewarganegaraan: "WNI",
+                alamatKtp: "Jl. Rungkut Asri Tengah No. 24, Kec. Rungkut, Kota Surabaya, Jawa Timur 60293",
                 alamatTinggal: "Jl. Rungkut Asri Tengah No. 24, Kec. Rungkut, Kota Surabaya, Jawa Timur 60293",
-                riwayatPendidikan: "S1 Pendidikan Bahasa Inggris — Universitas Negeri Surabaya (2021)",
-                riwayatPekerjaan: "Digital Content & English Tutor — EduTech Surabaya (2022–2025)",
-                sertifikatPelatihan: "Google Certified Educator Level 2 & Digital Pedagogy (2026)",
-                berkasSertifikat: "Sertifikat_Google_Educator_L2.pdf",
-                expertise: "Digital Pedagogy, English Curriculum, EdTech Facilitation"
-            }
+                // Bagian 2: Lengkap
+                anakKe: "1 dari 2 bersaudara",
+                noTelepon: "+62 812-3456-7890",
+                emailPribadi: "cobaakun.sby@gmail.com",
+                emailKantor: "ohim@leapsurabaya.sch.id",
+                hobi: "Fotografi, Bersepeda, Eksplorasi Teknologi",
+                riwayatPenyakit: "Tidak Ada",
+                mobilitas: "Motor Pribadi",
+                npwp: "94.128.450.2-615.000",
+                bpjsKetenagakerjaan: "21048923104",
+                bpjsKesehatan: "0001482910482",
+                rekeningMandiri: "1420019482710",
+                linkedin: "linkedin.com/in/ohim-leap",
+                instagram: "instagram.com/ohim.sby",
+                facebook: "-",
+                expertise: "IT Infrastructure, Network Support, EdTech Systems"
+            },
+            pendidikan: [
+                {
+                    id: 1,
+                    jenjang: "S1",
+                    institusi: "Universitas Negeri Surabaya",
+                    jurusan: "Teknik Informatika",
+                    tahunLulus: "2021"
+                },
+                {
+                    id: 2,
+                    jenjang: "SMK",
+                    institusi: "SMK Negeri 2 Surabaya",
+                    jurusan: "Teknik Komputer & Jaringan",
+                    tahunLulus: "2017"
+                }
+            ],
+            keluarga: [
+                {
+                    id: 1,
+                    nama: "Hendra Wijaya",
+                    hubungan: "Ayah Kandung",
+                    tanggalLahir: "12 Mei 1968",
+                    pekerjaan: "Wiraswasta",
+                    telepon: "+62 813-3011-2290",
+                    darurat: true
+                },
+                {
+                    id: 2,
+                    nama: "Siti Aminah",
+                    hubungan: "Ibu Kandung",
+                    tanggalLahir: "24 November 1971",
+                    pekerjaan: "Ibu Rumah Tangga",
+                    telepon: "+62 812-3199-8840",
+                    darurat: false
+                }
+            ],
+            pekerjaan: [
+                {
+                    id: 1,
+                    posisi: "Junior IT Support & Lab Assistant",
+                    perusahaan: "EduTech Digital Surabaya",
+                    periode: "2022 – 2025",
+                    deskripsi: "Pemeliharaan jaringan komputer kelas, troubleshooting perangkat ajar, dan dukungan teknis sistem LMS."
+                }
+            ],
+            pelatihan: [
+                {
+                    id: 1,
+                    nama: "Google Workspace & Cloud Administration",
+                    penyelenggara: "Google Cloud Training",
+                    tahun: "2026",
+                    sumber: "Mandiri",
+                    berkas: "Sertifikat_Google_Admin.pdf"
+                },
+                {
+                    id: 2,
+                    nama: "Cybersecurity & Data Privacy Dasar untuk Staf",
+                    penyelenggara: "Internal LEAP Surabaya (Modul D-07)",
+                    tahun: "2026",
+                    sumber: "Sinkron Pelatihan HRIS",
+                    berkas: "E-Cert_LEAP_Cyber2026.pdf"
+                }
+            ]
         };
 
         const notificationsData = [
             {
                 id: 1,
                 title: "Master Data Profil Aktif",
-                desc: "Data diri karyawan terverifikasi pada sistem HRIS Leap Surabaya.",
+                desc: "Data personal karyawan terverifikasi pada sistem HRIS Leap Surabaya.",
                 type: "info",
                 actionable: false
             }
         ];
 
         /* =====================================================================
-           RENDER FUNCTIONS UTAMA
+           HELPER FUNCTIONS (MASKING & DATE)
+           ===================================================================== */
+        function maskValue(val) {
+            if (!val || val === "-") return "-";
+            if (showSensitiveNumbers) return val;
+            const clean = String(val);
+            if (clean.length <= 6) return "••••••";
+            return clean.slice(0, 4) + "••••••••" + clean.slice(-4);
+        }
+
+        function formatDateIndoFromIso(isoStr) {
+            if (!isoStr) return "-";
+            const d = new Date(isoStr);
+            if (isNaN(d.getTime())) return isoStr;
+            return d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        }
+
+        function formatDateIndo(dateObj) {
+            return dateObj.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        }
+
+        /* =====================================================================
+           RENDER MASTER & NAVIGATION
            ===================================================================== */
         function renderAllSections() {
             renderAvatars();
+            renderHeaderHeroInfo();
+            updateSidebarBadges();
             renderNotifications();
             renderRevisionAlert();
-            renderPribadiSection();
-            renderResignSection();
+            renderActiveTabContent();
+            renderResignationStatus();
         }
 
         function renderAvatars() {
-            const p = employeeData.pribadi;
+            const p = employeeData.personal;
             const headerAvatar = document.getElementById("headerAvatarSm");
             const heroAvatar = document.getElementById("heroAvatarLg");
 
@@ -1017,6 +1401,28 @@
                 headerAvatar.textContent = p.initials;
                 heroAvatar.textContent = p.initials;
             }
+        }
+
+        function renderHeaderHeroInfo() {
+            const p = employeeData.personal;
+            document.getElementById("heroFullName").textContent = p.namaLengkap;
+            document.getElementById("heroNickname").textContent = p.panggilan;
+            document.getElementById("heroOfficeEmail").textContent = p.emailKantor || p.emailPribadi;
+        }
+
+        function updateSidebarBadges() {
+            document.getElementById("badgeCountPendidikan").textContent = isEmptyStateMode ? "0" : employeeData.pendidikan.length;
+            document.getElementById("badgeCountKeluarga").textContent = isEmptyStateMode ? "0" : employeeData.keluarga.length;
+            document.getElementById("badgeCountPekerjaan").textContent = isEmptyStateMode ? "0" : employeeData.pekerjaan.length;
+            document.getElementById("badgeCountPelatihan").textContent = isEmptyStateMode ? "0" : employeeData.pelatihan.length;
+        }
+
+        function switchProfileTab(tabName) {
+            activeTab = tabName;
+            document.querySelectorAll(".profile-side-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+            });
+            renderActiveTabContent();
         }
 
         function renderNotifications() {
@@ -1042,7 +1448,7 @@
                         : n.type === "resign"
                             ? `<span class="badge rounded-pill badge-soft-warning mb-1" style="font-size: 0.65rem;">Update Offboarding</span>`
                             : "";
-                const clickAttr = n.actionable ? `onclick="openSelfServiceEditModal()" style="cursor: pointer;"` : "";
+                const clickAttr = n.actionable ? `onclick="openPersonalEditModal()" style="cursor: pointer;"` : "";
 
                 return `
                     <div class="p-2.5 ${borderClass} ${n.actionable ? 'bg-danger bg-opacity-10' : ''}" ${clickAttr}>
@@ -1063,268 +1469,945 @@
             }
 
             container.innerHTML = `
-                <div class="alert alert-warning border-warning-subtle rounded-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3.5" role="alert">
+                <div class="alert alert-warning border-warning-subtle rounded-3 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-4" role="alert">
                     <div class="d-flex align-items-start gap-2.5">
                         <i class="bi bi-exclamation-triangle-fill text-warning fs-5 mt-0.5"></i>
                         <div>
-                            <div class="fw-bold text-dark" style="font-size: 0.84rem;">Pengajuan Perubahan Data Perlu Dilengkapi / Direvisi</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.84rem;">Pengajuan Perubahan Data Perlu Dilengkapi / Direvisi (A-03)</div>
                             <div class="text-dark text-opacity-75 mt-0.5" style="font-size: 0.78rem;">${revisionNote}</div>
                         </div>
                     </div>
-                    <button type="button" class="btn btn-sm btn-warning fw-semibold rounded-3 text-nowrap align-self-start align-self-md-center" onclick="openSelfServiceEditModal()">
+                    <button type="button" class="btn btn-sm btn-warning fw-semibold rounded-3 text-nowrap align-self-start align-self-md-center" onclick="openPersonalEditModal()">
                         <i class="bi bi-pencil-fill me-1"></i>Lengkapi Data
                     </button>
                 </div>
             `;
         }
 
-        function renderPribadiSection() {
-            const container = document.getElementById("pribadiContentContainer");
+        /* =====================================================================
+           RENDER KONTEN PER TAB SIDEBAR
+           ===================================================================== */
+        function renderActiveTabContent() {
+            const panel = document.getElementById("profileMainPanel");
+
+            switch (activeTab) {
+                case "personal":
+                    panel.innerHTML = buildPersonalTabHtml();
+                    break;
+                case "password":
+                    panel.innerHTML = buildPasswordTabHtml();
+                    break;
+                case "pendidikan":
+                    panel.innerHTML = buildPendidikanTabHtml();
+                    break;
+                case "keluarga":
+                    panel.innerHTML = buildKeluargaTabHtml();
+                    break;
+                case "pekerjaan":
+                    panel.innerHTML = buildPekerjaanTabHtml();
+                    break;
+                case "pelatihan":
+                    panel.innerHTML = buildPelatihanTabHtml();
+                    break;
+                case "upload":
+                    panel.innerHTML = buildUploadTabHtml();
+                    document.getElementById("driveLinkInput").value = employeeData.driveUrl;
+                    break;
+            }
+        }
+
+        // TAB 1: DATA PERSONAL (27 FIELD TERSTRUKTUR + SENSOR DATA SENSITIF)
+        function buildPersonalTabHtml() {
             if (isEmptyStateMode) {
-                container.innerHTML = `
+                return `
+                    <div class="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom">
+                        <div>
+                            <h3 class="h6 fw-bold text-dark mb-1">Data Personal Karyawan</h3>
+                            <p class="text-muted mb-0" style="font-size: 0.8rem;">Identitas sesuai KTP, kontak, kesehatan, pajak, BPJS, dan rekening payroll.</p>
+                        </div>
+                    </div>
                     <div class="empty-state-box">
-                        <div class="empty-state-icon"><i class="bi bi-person-exclamation"></i></div>
-                        <h5 class="fw-bold text-dark fs-6 mb-1">Data Profil Belum Lengkap</h5>
-                        <p class="text-muted small mx-auto mb-3" style="max-width: 440px;">
-                            Beberapa informasi pribadi, riwayat pendidikan, atau sertifikat pelatihan Anda belum dilengkapi. Silakan klik tombol di bawah untuk melengkapi data diri.
+                        <div class="empty-state-icon"><i class="bi bi-person-vcard"></i></div>
+                        <h5 class="fw-bold text-dark fs-6 mb-1">Data Personal Belum Lengkap</h5>
+                        <p class="text-muted small mx-auto mb-3" style="max-width: 450px;">
+                            Data KTP, alamat, NPWP, BPJS, dan nomor rekening payroll Anda belum diisi. Silakan lengkapi data personal sekarang.
                         </p>
-                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openSelfServiceEditModal()">
-                            <i class="bi bi-plus-circle me-1"></i>Lengkapi Data Pribadi
+                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openPersonalEditModal()">
+                            <i class="bi bi-plus-circle me-1"></i>Lengkapi Data Personal
                         </button>
                     </div>
                 `;
-                return;
             }
 
-            const p = employeeData.pribadi;
-            container.innerHTML = `
-                <div class="row g-3">
-                    <div class="col-md-6">
+            const p = employeeData.personal;
+            return `
+                <div class="pb-3 mb-4 border-bottom">
+                    <div>
+                        <h3 class="h6 fw-bold text-dark mb-1">Data Personal Karyawan</h3>
+                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Identitas sesuai KTP, informasi kontak, kesehatan, dan administrasi payroll.</p>
+                    </div>
+                    <div class="d-flex flex-wrap justify-content-end gap-2 mt-3">
+                        <button type="button" class="btn btn-leap-outline btn-sm d-inline-flex align-items-center gap-1.5" onclick="toggleSensitiveData()">
+                            <i class="bi ${showSensitiveNumbers ? 'bi-eye-slash' : 'bi-eye'}"></i>
+                            <span>${showSensitiveNumbers ? 'Sembunyikan Nomor Rahasia' : 'Tampilkan NIK/NPWP/Rek'}</span>
+                        </button>
+                        <button type="button" class="btn btn-leap-primary btn-sm d-inline-flex align-items-center gap-1.5" onclick="openPersonalEditModal()">
+                            <i class="bi bi-pencil-square"></i>
+                            <span>Ubah Data</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. ISI SESUAI KTP -->
+                <div class="section-sub-header">
+                    <i class="bi bi-card-heading"></i>
+                    <span>1. Isi Sesuai KTP</span>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Nomor KTP (NIK)</span>
+                            <p class="readonly-value font-monospace">${maskValue(p.nik)}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-4">
                         <div class="readonly-field-box">
                             <span class="readonly-label">Nama Lengkap</span>
                             <p class="readonly-value">${p.namaLengkap}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6 col-xl-4">
                         <div class="readonly-field-box">
-                            <span class="readonly-label">Nama Panggilan</span>
-                            <p class="readonly-value">${p.namaPanggilan}</p>
+                            <span class="readonly-label">Panggilan</span>
+                            <p class="readonly-value">${p.panggilan}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+
+                    <div class="col-12 col-sm-6 col-xl-4">
                         <div class="readonly-field-box">
                             <span class="readonly-label">Tempat, Tanggal Lahir</span>
-                            <p class="readonly-value">${p.tempatLahir}, ${p.tanggalLahir}</p>
+                            <p class="readonly-value">${p.kotaLahir}, ${formatDateIndoFromIso(p.tanggalLahirIso)}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6 col-xl-4">
                         <div class="readonly-field-box">
                             <span class="readonly-label">Jenis Kelamin</span>
                             <p class="readonly-value">${p.jenisKelamin}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6 col-xl-4">
                         <div class="readonly-field-box">
-                            <span class="readonly-label">Nomor WhatsApp</span>
-                            <p class="readonly-value"><i class="bi bi-whatsapp text-success me-1.5"></i>${p.whatsapp}</p>
+                            <span class="readonly-label">Golongan Darah</span>
+                            <p class="readonly-value">${p.golonganDarah}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Agama</span>
+                            <p class="readonly-value">${p.agama}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Status Perkawinan &amp; Jumlah Anak</span>
+                            <p class="readonly-value">${p.statusPerkawinan} ${p.statusPerkawinan !== 'Belum Kawin' ? `(${p.jumlahAnak} Anak)` : ''}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-4">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Kewarganegaraan</span>
+                            <p class="readonly-value">${p.kewarganegaraan}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Alamat Sesuai KTP</span>
+                            <p class="readonly-value fw-medium" style="font-size: 0.83rem;">${p.alamatKtp}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Alamat Tempat Tinggal</span>
+                            <p class="readonly-value fw-medium" style="font-size: 0.83rem;">${p.alamatTinggal}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. DATA LENGKAP (KONTAK, KESEHATAN & MOBILITAS) -->
+                <div class="section-sub-header">
+                    <i class="bi bi-person-lines-fill"></i>
+                    <span>2. Kontak, Kesehatan &amp; Informasi Tambahan</span>
+                </div>
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Nomor Telepon / WhatsApp</span>
+                            <p class="readonly-value"><i class="bi bi-whatsapp text-success me-1"></i>${p.noTelepon}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
                         <div class="readonly-field-box">
                             <span class="readonly-label">Email Pribadi</span>
                             <p class="readonly-value">${p.emailPribadi}</p>
                         </div>
                     </div>
-                    <div class="col-12">
+                    <div class="col-12 col-sm-6 col-xl-3">
                         <div class="readonly-field-box">
-                            <span class="readonly-label">Alamat Tempat Tinggal</span>
-                            <p class="readonly-value">${p.alamatTinggal}</p>
+                            <span class="readonly-label">Email Kantor</span>
+                            <p class="readonly-value text-primary">${p.emailKantor || '-'}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+
+                    <div class="col-12 col-sm-6 col-xl-3">
                         <div class="readonly-field-box">
-                            <span class="readonly-label">Riwayat Pendidikan</span>
-                            <p class="readonly-value">${p.riwayatPendidikan}</p>
+                            <span class="readonly-label">Anak ke-</span>
+                            <p class="readonly-value">${p.anakKe || '-'}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6 col-xl-3">
                         <div class="readonly-field-box">
-                            <span class="readonly-label">Riwayat Pekerjaan</span>
-                            <p class="readonly-value">${p.riwayatPekerjaan}</p>
+                            <span class="readonly-label">Moda Mobilitas Sehari-hari</span>
+                            <p class="readonly-value">${p.mobilitas || '-'}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-12 col-sm-6 col-xl-3">
                         <div class="readonly-field-box">
-                            <span class="readonly-label">Sertifikat Kursus / Pelatihan Terbaru</span>
-                            <p class="readonly-value">${p.sertifikatPelatihan}</p>
-                            <span class="d-inline-flex align-items-center gap-1 text-primary mt-1" style="font-size: 0.74rem; font-weight: 500;">
-                                <i class="bi bi-paperclip"></i>${p.berkasSertifikat}
-                            </span>
+                            <span class="readonly-label">Riwayat Penyakit</span>
+                            <p class="readonly-value">${p.riwayatPenyakit || 'Tidak Ada'}</p>
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="readonly-field-box" style="background-color: #eef2ff; border-color: #dbeafe;">
-                            <span class="readonly-label text-primary fw-semibold">Expertise / Keahlian (Auto-Update Sistem)</span>
-                            <p class="readonly-value text-dark">${p.expertise}</p>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">Hobi</span>
+                            <p class="readonly-value" style="font-size: 0.82rem;">${p.hobi || '-'}</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. ADMINISTRASI PAYROLL, BPJS & MEDIA SOSIAL -->
+                <div class="section-sub-header">
+                    <i class="bi bi-credit-card-2-front"></i>
+                    <span>3. Administrasi Pajak, BPJS, Rekening &amp; Media Sosial</span>
+                </div>
+                <div class="row g-3">
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">NPWP</span>
+                            <p class="readonly-value font-monospace">${maskValue(p.npwp)}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">BPJS Ketenagakerjaan</span>
+                            <p class="readonly-value font-monospace">${maskValue(p.bpjsKetenagakerjaan)}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label">BPJS Kesehatan</span>
+                            <p class="readonly-value font-monospace">${maskValue(p.bpjsKesehatan)}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box" style="background-color: #f0fdf4; border-color: #bbf7d0;">
+                            <span class="readonly-label text-success fw-semibold">No. Rekening Bank Mandiri</span>
+                            <p class="readonly-value font-monospace text-dark">${maskValue(p.rekeningMandiri)}</p>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label"><i class="bi bi-linkedin text-primary me-1"></i>Link LinkedIn</span>
+                            <p class="readonly-value" style="font-size: 0.81rem;">${p.linkedin || '-'}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label"><i class="bi bi-instagram text-danger me-1"></i>Link Instagram</span>
+                            <p class="readonly-value" style="font-size: 0.81rem;">${p.instagram || '-'}</p>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="readonly-field-box">
+                            <span class="readonly-label"><i class="bi bi-facebook text-primary me-1"></i>Link Facebook</span>
+                            <p class="readonly-value" style="font-size: 0.81rem;">${p.facebook || '-'}</p>
                         </div>
                     </div>
                 </div>
             `;
         }
 
-        /* =====================================================================
-           RENDER SECTION RESIGN & OFFBOARDING (HANYA TOMBOL -> STEPPER)
-           ===================================================================== */
-        function renderResignSection() {
-            const sectionEl = document.getElementById("sec-resign");
-            const container = document.getElementById("resignSectionContainer");
-            const heroBadge = document.getElementById("heroEmploymentBadge");
+        // TAB 2: GANTI PASSWORD
+        function buildPasswordTabHtml() {
+            return `
+                <div class="pb-3 mb-4 border-bottom">
+                    <h3 class="h6 fw-bold text-dark mb-1">Ganti Password Akun</h3>
+                    <p class="text-muted mb-0" style="font-size: 0.8rem;">Perbarui kata sandi akun portal HRIS LEAP Surabaya Anda secara berkala demi keamanan data.</p>
+                </div>
 
-            // KONDISI 1: BELUM MENGAJUKAN RESIGN (HANYA TOMBOL AJUKAN RESIGN SAJA)
-            if (!resignationState) {
-                sectionEl.className = "mb-4";
-                sectionEl.removeAttribute("style");
-
-                heroBadge.className = "badge rounded-pill bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1";
-                heroBadge.innerHTML = `<i class="bi bi-patch-check-fill me-1 text-info"></i>PKWT Aktif`;
-
-                container.innerHTML = `
-                    <div class="d-flex justify-content-end">
-                        <button type="button" class="btn btn-outline-danger rounded-3 fw-semibold d-inline-flex align-items-center justify-content-center gap-2" style="font-size: 0.835rem; padding: 0.5rem 1.1rem;" onclick="openResignWarningModal()">
-                            <i class="bi bi-box-arrow-left"></i>
-                            <span>Ajukan Resign</span>
+                <form id="changePasswordForm" class="row g-3" style="max-width: 520px;" novalidate onsubmit="handlePasswordSubmit(event)">
+                    <div class="col-12">
+                        <label for="oldPasswordInput" class="form-label small fw-semibold text-dark">Password Saat Ini <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control rounded-3" id="oldPasswordInput" placeholder="Masukkan password lama" required>
+                        <div class="invalid-feedback">Masukkan password saat ini.</div>
+                    </div>
+                    <div class="col-12">
+                        <label for="newPasswordInput" class="form-label small fw-semibold text-dark">Password Baru <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control rounded-3" id="newPasswordInput" minlength="8" placeholder="Minimal 8 karakter kombinasi huruf & angka" required>
+                        <div class="invalid-feedback">Password baru minimal 8 karakter.</div>
+                    </div>
+                    <div class="col-12">
+                        <label for="confirmPasswordInput" class="form-label small fw-semibold text-dark">Konfirmasi Password Baru <span class="text-danger">*</span></label>
+                        <input type="password" class="form-control rounded-3" id="confirmPasswordInput" placeholder="Ulangi password baru" required>
+                        <div class="invalid-feedback">Konfirmasi password harus sama dengan password baru.</div>
+                    </div>
+                    <div class="col-12 pt-2">
+                        <button type="submit" class="btn btn-leap-primary d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-shield-check"></i>
+                            <span>Simpan Password Baru</span>
                         </button>
                     </div>
+                </form>
+            `;
+        }
+
+        // TAB 3: PENDIDIKAN
+        function buildPendidikanTabHtml() {
+            const list = isEmptyStateMode ? [] : employeeData.pendidikan;
+            const headerHtml = `
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pb-3 mb-4 border-bottom">
+                    <div>
+                        <h3 class="h6 fw-bold text-dark mb-1">Riwayat Pendidikan</h3>
+                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Daftar riwayat pendidikan formal yang telah ditempuh.</p>
+                    </div>
+                    <button type="button" class="btn btn-leap-primary btn-sm align-self-start" onclick="openHistoryModal('pendidikan')">
+                        <i class="bi bi-plus-lg me-1"></i>Tambah Pendidikan
+                    </button>
+                </div>
+            `;
+
+            if (list.length === 0) {
+                return headerHtml + `
+                    <div class="empty-state-box">
+                        <div class="empty-state-icon"><i class="bi bi-mortarboard"></i></div>
+                        <h5 class="fw-bold text-dark fs-6 mb-1">Belum Ada Riwayat Pendidikan</h5>
+                        <p class="text-muted small mb-3">Tambahkan jenjang pendidikan terakhir Anda (SMA/SMK, D3, S1, atau S2).</p>
+                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openHistoryModal('pendidikan')">+ Tambah Pendidikan</button>
+                    </div>
                 `;
+            }
+
+            const rows = list.map(item => `
+                <div class="p-3 rounded-3 border bg-light mb-2.5 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                    <div>
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <span class="badge rounded-pill badge-soft-primary">${item.jenjang}</span>
+                            <span class="fw-bold text-dark" style="font-size: 0.88rem;">${item.institusi}</span>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.79rem;">
+                            Jurusan: <strong class="text-dark">${item.jurusan}</strong> • Lulus Tahun <strong>${item.tahunLulus}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-3 align-self-end align-self-sm-center" title="Hapus" onclick="deleteHistoryItem('pendidikan', ${item.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+
+            return headerHtml + rows;
+        }
+
+        // TAB 4: KELUARGA
+        function buildKeluargaTabHtml() {
+            const list = isEmptyStateMode ? [] : employeeData.keluarga;
+            const headerHtml = `
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pb-3 mb-4 border-bottom">
+                    <div>
+                        <h3 class="h6 fw-bold text-dark mb-1">Data Anggota Keluarga &amp; Kontak Darurat</h3>
+                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Data orang tua, pasangan, atau anak serta kontak darurat karyawan.</p>
+                    </div>
+                    <button type="button" class="btn btn-leap-primary btn-sm align-self-start" onclick="openHistoryModal('keluarga')">
+                        <i class="bi bi-plus-lg me-1"></i>Tambah Anggota Keluarga
+                    </button>
+                </div>
+            `;
+
+            if (list.length === 0) {
+                return headerHtml + `
+                    <div class="empty-state-box">
+                        <div class="empty-state-icon"><i class="bi bi-people"></i></div>
+                        <h5 class="fw-bold text-dark fs-6 mb-1">Belum Ada Data Keluarga</h5>
+                        <p class="text-muted small mb-3">Tambahkan minimal 1 anggota keluarga sebagai kontak darurat (*Emergency Contact*).</p>
+                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openHistoryModal('keluarga')">+ Tambah Anggota Keluarga</button>
+                    </div>
+                `;
+            }
+
+            const cards = list.map(k => `
+                <div class="p-3 rounded-3 border bg-light mb-2.5 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="fw-bold text-dark" style="font-size: 0.88rem;">${k.nama}</span>
+                            <span class="badge rounded-pill badge-soft-secondary">${k.hubungan}</span>
+                            ${k.darurat ? `<span class="badge rounded-pill badge-soft-danger"><i class="bi bi-telephone-fill me-1"></i>Kontak Darurat</span>` : ''}
+                        </div>
+                        <div class="text-muted" style="font-size: 0.78rem;">
+                            Lahir: ${k.tanggalLahir} • Pekerjaan: ${k.pekerjaan} • HP: <strong class="text-dark">${k.telepon}</strong>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-3 align-self-end align-self-sm-center" title="Hapus" onclick="deleteHistoryItem('keluarga', ${k.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+
+            return headerHtml + cards;
+        }
+
+        // TAB 5: RIWAYAT PEKERJAAN
+        function buildPekerjaanTabHtml() {
+            const list = isEmptyStateMode ? [] : employeeData.pekerjaan;
+            const headerHtml = `
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pb-3 mb-4 border-bottom">
+                    <div>
+                        <h3 class="h6 fw-bold text-dark mb-1">Riwayat Pekerjaan</h3>
+                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Pengalaman kerja sebelumnya sebelum bergabung di LEAP Surabaya.</p>
+                    </div>
+                    <button type="button" class="btn btn-leap-primary btn-sm align-self-start" onclick="openHistoryModal('pekerjaan')">
+                        <i class="bi bi-plus-lg me-1"></i>Tambah Riwayat Kerja
+                    </button>
+                </div>
+            `;
+
+            if (list.length === 0) {
+                return headerHtml + `
+                    <div class="empty-state-box">
+                        <div class="empty-state-icon"><i class="bi bi-briefcase"></i></div>
+                        <h5 class="fw-bold text-dark fs-6 mb-1">Belum Ada Riwayat Pekerjaan</h5>
+                        <p class="text-muted small mb-3">Tambahkan pengalaman kerja atau magang sebelumnya jika ada.</p>
+                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openHistoryModal('pekerjaan')">+ Tambah Riwayat Kerja</button>
+                    </div>
+                `;
+            }
+
+            const items = list.map(w => `
+                <div class="p-3 rounded-3 border bg-light mb-2.5 d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2">
+                    <div>
+                        <div class="fw-bold text-dark" style="font-size: 0.88rem;">${w.posisi}</div>
+                        <div class="text-primary fw-semibold" style="font-size: 0.8rem;">${w.perusahaan} <span class="text-muted fw-normal">(${w.periode})</span></div>
+                        <p class="text-muted mb-0 mt-1" style="font-size: 0.78rem;">${w.deskripsi}</p>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-3 align-self-end align-self-sm-start" title="Hapus" onclick="deleteHistoryItem('pekerjaan', ${w.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+
+            return headerHtml + items;
+        }
+
+        // TAB 6: KURSUS, SEMINAR, & PELATIHAN (AUTO-EXPERTISE A-03)
+        function buildPelatihanTabHtml() {
+            const list = isEmptyStateMode ? [] : employeeData.pelatihan;
+            const headerHtml = `
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 pb-3 mb-3 border-bottom">
+                    <div>
+                        <h3 class="h6 fw-bold text-dark mb-1">Kursus, Seminar, &amp; Sertifikat Pelatihan</h3>
+                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Tersinkronisasi otomatis dengan modul Employee Development (D-07) dan memperbarui Expertise.</p>
+                    </div>
+                    <button type="button" class="btn btn-leap-primary btn-sm align-self-start" onclick="openHistoryModal('pelatihan')">
+                        <i class="bi bi-plus-lg me-1"></i>Tambah Sertifikat
+                    </button>
+                </div>
+
+                <div class="p-3 rounded-3 mb-4" style="background-color: #eef2ff; border: 1px solid #dbeafe;">
+                    <div class="text-primary fw-bold" style="font-size: 0.73rem;">EXPERTISE / KEAHLIAN TERDETEKSI SISTEM (AUTO-UPDATE A-03):</div>
+                    <div class="fw-semibold text-dark mt-0.5" style="font-size: 0.84rem;">${isEmptyStateMode ? '-' : employeeData.personal.expertise}</div>
+                </div>
+            `;
+
+            if (list.length === 0) {
+                return headerHtml + `
+                    <div class="empty-state-box">
+                        <div class="empty-state-icon"><i class="bi bi-award"></i></div>
+                        <h5 class="fw-bold text-dark fs-6 mb-1">Belum Ada Sertifikat Pelatihan</h5>
+                        <p class="text-muted small mb-3">Tambahkan sertifikat kursus, seminar, atau pelatihan eksternal Anda.</p>
+                        <button type="button" class="btn btn-leap-primary btn-sm" onclick="openHistoryModal('pelatihan')">+ Tambah Sertifikat</button>
+                    </div>
+                `;
+            }
+
+            const cards = list.map(tr => `
+                <div class="p-3 rounded-3 border bg-light mb-2.5 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+                    <div>
+                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                            <span class="fw-bold text-dark" style="font-size: 0.88rem;">${tr.nama}</span>
+                            <span class="badge rounded-pill ${tr.sumber.includes('Sinkron') ? 'badge-soft-success' : 'badge-soft-primary'}" style="font-size: 0.67rem;">${tr.sumber}</span>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.78rem;">
+                            Penyelenggara: <strong class="text-dark">${tr.penyelenggara}</strong> • Tahun ${tr.tahun}
+                        </div>
+                        <div class="text-primary mt-1" style="font-size: 0.74rem; font-weight: 500;">
+                            <i class="bi bi-paperclip me-1"></i>${tr.berkas}
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-outline-danger rounded-3 align-self-end align-self-sm-center" title="Hapus" onclick="deleteHistoryItem('pelatihan', ${tr.id})">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+            `).join("");
+
+            return headerHtml + cards;
+        }
+
+        // TAB 7: LINK DRIVE DOKUMEN ADMINISTRASI HR
+        function buildUploadTabHtml() {
+            return `
+                <div class="leap-card overflow-hidden">
+                    <div class="px-4 py-3 border-bottom">
+                        <h3 class="h6 fw-bold text-dark mb-0">LINK DRIVE</h3>
+                    </div>
+                    <form id="driveLinkForm" class="p-4" novalidate onsubmit="saveDriveLink(event)">
+                        <p class="small text-dark mb-4">
+                            Buatlah folder baru pada Google Drive dan atur akses berbagi menjadi
+                            <strong>Anyone with the link</strong>.
+                        </p>
+                        <div class="mb-4">
+                            <div class="small fw-semibold text-dark mb-2">ISI DRIVE:</div>
+                            <ol class="small text-dark ps-3 mb-0">
+                                <li>Scan KTP</li>
+                                <li>NPWP (jika ada)</li>
+                                <li>BPJS Kesehatan / Ketenagakerjaan (jika ada)</li>
+                                <li>SIM</li>
+                            </ol>
+                        </div>
+                        <hr class="my-4">
+                        <div class="mb-4">
+                            <label for="driveLinkInput" class="form-label small fw-semibold text-dark">URL Link Drive Anda</label>
+                            <input id="driveLinkInput" type="url" class="form-control" placeholder="Masukkan URL Link Drive Anda di sini" required>
+                            <div class="invalid-feedback">Masukkan URL Google Drive yang valid.</div>
+                        </div>
+                        <button type="submit" class="btn btn-leap-primary w-100 rounded-2 fw-semibold">SIMPAN</button>
+                    </form>
+                </div>
+            `;
+        }
+
+        /* =====================================================================
+           AKSI EDIT DATA PERSONAL (FLOWCHART A-03)
+           ===================================================================== */
+        let personalModalInstance = null;
+
+        function toggleSensitiveData() {
+            showSensitiveNumbers = !showSensitiveNumbers;
+            renderActiveTabContent();
+        }
+
+        function toggleJumlahAnakField() {
+            const status = document.getElementById("editStatusKawin").value;
+            const anakInput = document.getElementById("editJumlahAnak");
+            if (status === "Belum Kawin") {
+                anakInput.value = "0";
+                anakInput.disabled = true;
+            } else {
+                anakInput.disabled = false;
+            }
+        }
+
+        function copyKtpAddress() {
+            const checked = document.getElementById("sameAsKtpCheck").checked;
+            const ktpVal = document.getElementById("editAlamatKtp").value;
+            const tinggalInput = document.getElementById("editAlamatTinggal");
+            if (checked) {
+                tinggalInput.value = ktpVal;
+            }
+        }
+
+        function openPersonalEditModal() {
+            const form = document.getElementById("personalEditForm");
+            form.classList.remove("was-validated");
+
+            const p = employeeData.personal;
+            pendingPhotoDataUrl = p.photoUrl || null;
+
+            const modalPreview = document.getElementById("modalPhotoPreview");
+            if (pendingPhotoDataUrl) {
+                modalPreview.innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Pratinjau Foto">`;
+            } else {
+                modalPreview.textContent = p.initials;
+            }
+
+            document.getElementById("editPhotoInput").value = "";
+            document.getElementById("editNik").value = p.nik;
+            document.getElementById("editNamaLengkap").value = p.namaLengkap;
+            document.getElementById("editPanggilan").value = p.panggilan;
+            document.getElementById("editKotaLahir").value = p.kotaLahir;
+            document.getElementById("editTanggalLahir").value = p.tanggalLahirIso;
+            document.getElementById("editJenisKelamin").value = p.jenisKelamin;
+            document.getElementById("editGolDarah").value = p.golonganDarah;
+            document.getElementById("editAgama").value = p.agama;
+            document.getElementById("editStatusKawin").value = p.statusPerkawinan;
+            document.getElementById("editJumlahAnak").value = p.jumlahAnak;
+            document.getElementById("editKewarganegaraan").value = p.kewarganegaraan;
+            document.getElementById("editAlamatKtp").value = p.alamatKtp;
+            document.getElementById("editAlamatTinggal").value = p.alamatTinggal;
+            document.getElementById("sameAsKtpCheck").checked = (p.alamatKtp === p.alamatTinggal);
+
+            document.getElementById("editAnakKe").value = p.anakKe;
+            document.getElementById("editNoTelepon").value = p.noTelepon;
+            document.getElementById("editEmailPribadi").value = p.emailPribadi;
+            document.getElementById("editEmailKantor").value = p.emailKantor;
+            document.getElementById("editHobi").value = p.hobi;
+            document.getElementById("editRiwayatPenyakit").value = p.riwayatPenyakit;
+            document.getElementById("editMobilitas").value = p.mobilitas;
+            document.getElementById("editNpwp").value = p.npwp;
+            document.getElementById("editBpjsTk").value = p.bpjsKetenagakerjaan;
+            document.getElementById("editBpjsKes").value = p.bpjsKesehatan;
+            document.getElementById("editRekening").value = p.rekeningMandiri;
+            document.getElementById("editLinkedin").value = p.linkedin;
+            document.getElementById("editInstagram").value = p.instagram;
+            document.getElementById("editFacebook").value = p.facebook;
+            document.getElementById("personalAccuracyCheck").checked = false;
+
+            toggleJumlahAnakField();
+
+            if (!personalModalInstance) {
+                personalModalInstance = new bootstrap.Modal(document.getElementById("personalEditModal"));
+            }
+            personalModalInstance.show();
+        }
+
+        function previewModalPhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith("image/")) {
+                showToast("Format foto profil harus berupa gambar (JPG/PNG).", "info");
+                event.target.value = "";
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                pendingPhotoDataUrl = e.target.result;
+                document.getElementById("modalPhotoPreview").innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Pratinjau Foto">`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function handlePersonalSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+
+            const nikInput = document.getElementById("editNik");
+            const nikDigits = nikInput.value.replace(/\D/g, "");
+            nikInput.setCustomValidity(nikDigits.length !== 16 ? "Invalid" : "");
+
+            if (!form.checkValidity()) {
+                form.classList.add("was-validated");
                 return;
             }
 
-            // KONDISI 2: SUDAH MENGAJUKAN RESIGN (TAMPILKAN STEPPER & RINGKASAN)
-            sectionEl.className = "leap-card p-4 mb-4";
-            sectionEl.style.borderColor = "#fecaca";
+            const simMode = document.querySelector('input[name="validationSimMode"]:checked').value;
 
-            const s = resignationState;
-            heroBadge.className = "badge rounded-pill bg-warning bg-opacity-25 text-white border border-warning border-opacity-50 px-2.5 py-1";
-            heroBadge.innerHTML = `<i class="bi bi-hourglass-split me-1 text-warning"></i>Dalam Proses Offboarding`;
+            if (simMode === "revisi") {
+                revisionNote = "Sistem mendeteksi ketidaksesuaian format nomor NPWP / berkas identitas pendukung. Silakan periksa kembali dan ajukan ulang.";
+                notificationsData.unshift({
+                    id: Date.now(),
+                    title: "Revisi Pengajuan Data Personal (A-03)",
+                    desc: revisionNote,
+                    type: "revisi",
+                    actionable: true
+                });
+                personalModalInstance.hide();
+                renderAllSections();
+                showToast("Data perlu revisi. Cek notifikasi lonceng di atas untuk melengkapi.", "info");
+                return;
+            }
 
-            const steps = [
-                { num: 1, title: "Pengajuan Dikirim", desc: `Terkirim pada ${s.submittedAt}` },
-                { num: 2, title: "Verifikasi PIC / Atasan", desc: "Review usulan pengganti & jadwal" },
-                { num: 3, title: "Persetujuan HRD", desc: "Validasi surat & notice period" },
-                { num: 4, title: "Clearance & Paklaring", desc: "Serah terima aset & selesai" }
-            ];
+            const p = employeeData.personal;
+            p.photoUrl = pendingPhotoDataUrl;
+            p.nik = nikDigits;
+            p.namaLengkap = document.getElementById("editNamaLengkap").value.trim();
+            p.panggilan = document.getElementById("editPanggilan").value.trim();
+            p.kotaLahir = document.getElementById("editKotaLahir").value.trim();
+            p.tanggalLahirIso = document.getElementById("editTanggalLahir").value;
+            p.jenisKelamin = document.getElementById("editJenisKelamin").value;
+            p.golonganDarah = document.getElementById("editGolDarah").value;
+            p.agama = document.getElementById("editAgama").value;
+            p.statusPerkawinan = document.getElementById("editStatusKawin").value;
+            p.jumlahAnak = document.getElementById("editJumlahAnak").value || "0";
+            p.kewarganegaraan = document.getElementById("editKewarganegaraan").value.trim();
+            p.alamatKtp = document.getElementById("editAlamatKtp").value.trim();
+            p.alamatTinggal = document.getElementById("editAlamatTinggal").value.trim();
 
-            const stepsHtml = steps.map(st => {
-                let cardClass = "offboarding-step-card";
-                let circleHtml = `<span class="step-circle" style="background-color: #e2e8f0; color: #475569;">${st.num}</span>`;
-                let statusBadge = `<span class="badge rounded-pill badge-soft-secondary" style="font-size: 0.64rem;">Menunggu</span>`;
+            p.anakKe = document.getElementById("editAnakKe").value.trim();
+            p.noTelepon = document.getElementById("editNoTelepon").value.trim();
+            p.emailPribadi = document.getElementById("editEmailPribadi").value.trim();
+            p.emailKantor = document.getElementById("editEmailKantor").value.trim();
+            p.hobi = document.getElementById("editHobi").value.trim();
+            p.riwayatPenyakit = document.getElementById("editRiwayatPenyakit").value.trim();
+            p.mobilitas = document.getElementById("editMobilitas").value.trim();
+            p.npwp = document.getElementById("editNpwp").value.trim() || "-";
+            p.bpjsKetenagakerjaan = document.getElementById("editBpjsTk").value.trim() || "-";
+            p.bpjsKesehatan = document.getElementById("editBpjsKes").value.trim() || "-";
+            p.rekeningMandiri = document.getElementById("editRekening").value.trim();
+            p.linkedin = document.getElementById("editLinkedin").value.trim() || "-";
+            p.instagram = document.getElementById("editInstagram").value.trim() || "-";
+            p.facebook = document.getElementById("editFacebook").value.trim() || "-";
 
-                if (st.num < s.stage || (s.stage === 4 && st.num === 4)) {
-                    cardClass += " step-done";
-                    circleHtml = `<span class="step-circle bg-success text-white"><i class="bi bi-check-lg"></i></span>`;
-                    statusBadge = `<span class="badge rounded-pill badge-soft-success" style="font-size: 0.64rem;">Selesai</span>`;
-                } else if (st.num === s.stage) {
-                    cardClass += " step-active";
-                    circleHtml = `<span class="step-circle bg-primary text-white">${st.num}</span>`;
-                    statusBadge = `<span class="badge rounded-pill badge-soft-primary" style="font-size: 0.64rem;">Proses</span>`;
-                }
+            revisionNote = null;
+            if (isEmptyStateMode) {
+                isEmptyStateMode = false;
+                const toggleBtn = document.getElementById("toggleEmptyStateBtn");
+                toggleBtn.textContent = "Mode Data Lengkap";
+                toggleBtn.classList.replace("btn-warning", "btn-outline-secondary");
+            }
 
-                return `
-                    <div class="col-sm-6 col-lg-3">
-                        <div class="${cardClass}">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                ${circleHtml}
-                                ${statusBadge}
-                            </div>
-                            <div class="fw-bold text-dark" style="font-size: 0.8rem;">${st.title}</div>
-                            <div class="text-muted mt-0.5" style="font-size: 0.72rem;">${st.desc}</div>
-                        </div>
-                    </div>
-                `;
-            }).join("");
+            notificationsData.unshift({
+                id: Date.now(),
+                title: "Data Personal Disetujui & Tersimpan (A-03)",
+                desc: "Master Data Personal karyawan berhasil diperbarui secara otomatis.",
+                type: "success",
+                actionable: false
+            });
 
-            const actionButtonsHtml = s.stage < 4
-                ? `
-                    <div class="d-flex flex-wrap gap-2">
-                        <button type="button" class="btn btn-sm btn-leap-primary d-inline-flex align-items-center gap-1.5" onclick="advanceResignationStage()">
-                            <i class="bi bi-fast-forward-fill"></i>
-                            <span>Simulasi Tahap Berikutnya</span>
-                        </button>
-                        <button type="button" class="btn btn-sm btn-leap-outline text-danger" data-bs-toggle="modal" data-bs-target="#cancelResignModal">
-                            <i class="bi bi-x-circle me-1"></i>Batalkan Pengajuan
-                        </button>
-                    </div>
-                `
-                : `
-                    <div class="d-flex flex-wrap gap-2">
-                        <button type="button" class="btn btn-sm btn-success rounded-3 fw-semibold d-inline-flex align-items-center gap-1.5" onclick="showToast('Mengunduh Surat Keterangan Kerja (Paklaring) LEAP Surabaya...', 'success')">
-                            <i class="bi bi-file-earmark-arrow-down"></i>
-                            <span>Unduh Paklaring (PDF)</span>
-                        </button>
-                        <button type="button" class="btn btn-sm btn-leap-outline" onclick="resetResignationDemo()">
-                            <i class="bi bi-arrow-repeat me-1"></i>Reset Simulasi
-                        </button>
-                    </div>
-                `;
-
-            container.innerHTML = `
-                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 pb-3 mb-3 border-bottom">
-                    <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                            <h3 class="h6 fw-bold text-dark mb-0">Status Pengajuan Resign &amp; Offboarding</h3>
-                            <span class="badge rounded-pill ${s.stage === 4 ? 'badge-soft-success' : 'badge-soft-warning'}" style="font-size: 0.7rem;">
-                                ${s.stage === 4 ? 'Offboarding Selesai' : 'Sedang Diproses'}
-                            </span>
-                        </div>
-                        <p class="text-muted mb-0" style="font-size: 0.8rem;">Nomor Tiket: <strong>${s.ticketId}</strong> • Pantau progres persetujuan dan penyelesaian serah terima Anda.</p>
-                    </div>
-                    ${actionButtonsHtml}
-                </div>
-
-                <!-- 4-Step Progress Tracker -->
-                <div class="row g-2.5 mb-3.5">
-                    ${stepsHtml}
-                </div>
-
-                <!-- Detail Ringkasan Pengajuan -->
-                <div class="row g-2.5">
-                    <div class="col-md-4">
-                        <div class="readonly-field-box">
-                            <span class="readonly-label">Tanggal Efektif Berhenti (Last Working Day)</span>
-                            <p class="readonly-value text-danger">${s.lastWorkingDayFormatted}</p>
-                            <span class="text-muted" style="font-size: 0.71rem;">Notice period: ${s.noticeDays} hari kalender</span>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="readonly-field-box">
-                            <span class="readonly-label">Alasan Pengunduran Diri</span>
-                            <p class="readonly-value">${s.reason}</p>
-                        </div>
-                    </div>
-                    <div class="col-md-4">
-                        <div class="readonly-field-box">
-                            <span class="readonly-label">Lampiran Surat Resign</span>
-                            <p class="readonly-value text-primary"><i class="bi bi-file-earmark-pdf me-1"></i>${s.fileName}</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="readonly-field-box">
-                            <span class="readonly-label">Usulan Staf Pengganti</span>
-                            <p class="readonly-value fw-normal" style="font-size: 0.82rem;">${s.replacement}</p>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="readonly-field-box">
-                            <span class="readonly-label">Catatan Serah Terima (Handover)</span>
-                            <p class="readonly-value fw-normal" style="font-size: 0.82rem;">${s.handover}</p>
-                        </div>
-                    </div>
-                </div>
-            `;
+            personalModalInstance.hide();
+            renderAllSections();
+            showToast("Data personal sesuai & disetujui! Master Data berhasil diperbarui.", "success");
         }
 
         /* =====================================================================
-           LOGIKA PERINGATAN 5 DETIK & FORM PENGAJUAN RESIGN
+           AKSI TAMBAH / HAPUS RIWAYAT (PENDIDIKAN, KELUARGA, KERJA, PELATIHAN)
+           ===================================================================== */
+        let historyModalInstance = null;
+
+        function openHistoryModal(type) {
+            currentHistoryType = type;
+            const form = document.getElementById("historyEntryForm");
+            form.classList.remove("was-validated");
+
+            const titleEl = document.getElementById("historyEntryModalTitle");
+            const bodyEl = document.getElementById("historyEntryFormBody");
+
+            if (type === "pendidikan") {
+                titleEl.textContent = "Tambah Riwayat Pendidikan";
+                bodyEl.innerHTML = `
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Jenjang Pendidikan <span class="text-danger">*</span></label>
+                        <select class="form-select rounded-3" id="histJenjang" required>
+                            <option value="SMA / SMK">SMA / SMK</option>
+                            <option value="D3">D3</option>
+                            <option value="S1" selected>S1</option>
+                            <option value="S2">S2</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nama Institusi / Universitas <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3" id="histInstitusi" placeholder="Contoh: Institut Teknologi Sepuluh Nopember" required>
+                    </div>
+                    <div class="row g-2.5">
+                        <div class="col-8">
+                            <label class="form-label small fw-semibold">Jurusan / Program Studi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control rounded-3" id="histJurusan" placeholder="Contoh: Sistem Informasi" required>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Tahun Lulus <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control rounded-3" id="histTahunLulus" placeholder="2024" required>
+                        </div>
+                    </div>
+                `;
+            } else if (type === "keluarga") {
+                titleEl.textContent = "Tambah Anggota Keluarga";
+                bodyEl.innerHTML = `
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nama Lengkap Anggota Keluarga <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3" id="histKelNama" required>
+                    </div>
+                    <div class="row g-2.5 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Hubungan <span class="text-danger">*</span></label>
+                            <select class="form-select rounded-3" id="histKelHubungan" required>
+                                <option value="Ayah Kandung">Ayah Kandung</option>
+                                <option value="Ibu Kandung">Ibu Kandung</option>
+                                <option value="Suami / Istri">Suami / Istri</option>
+                                <option value="Anak">Anak</option>
+                                <option value="Saudara Kandung">Saudara Kandung</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Tanggal Lahir <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control rounded-3" id="histKelLahir" placeholder="Contoh: 10 Mei 1999" required>
+                        </div>
+                    </div>
+                    <div class="row g-2.5 mb-3">
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Pekerjaan</label>
+                            <input type="text" class="form-control rounded-3" id="histKelKerja" placeholder="Karyawan Swasta">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small fw-semibold">Nomor HP / WA <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control rounded-3" id="histKelHp" placeholder="+62 812-xxxx-xxxx" required>
+                        </div>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="histKelDarurat">
+                        <label class="form-check-label small fw-medium" for="histKelDarurat">Jadikan sebagai Kontak Darurat (Emergency Contact)</label>
+                    </div>
+                `;
+            } else if (type === "pekerjaan") {
+                titleEl.textContent = "Tambah Riwayat Pekerjaan";
+                bodyEl.innerHTML = `
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Jabatan / Posisi <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3" id="histKerjaPosisi" placeholder="Contoh: IT Helpdesk" required>
+                    </div>
+                    <div class="row g-2.5 mb-3">
+                        <div class="col-7">
+                            <label class="form-label small fw-semibold">Nama Perusahaan / Instansi <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control rounded-3" id="histKerjaPerusahaan" required>
+                        </div>
+                        <div class="col-5">
+                            <label class="form-label small fw-semibold">Periode <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control rounded-3" id="histKerjaPeriode" placeholder="2023 – 2025" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Ringkasan Tugas</label>
+                        <textarea class="form-control rounded-3" id="histKerjaDesc" rows="2"></textarea>
+                    </div>
+                `;
+            } else if (type === "pelatihan") {
+                titleEl.textContent = "Tambah Sertifikat Kursus / Pelatihan";
+                bodyEl.innerHTML = `
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nama Kursus / Seminar / Sertifikasi <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control rounded-3" id="histLatihNama" placeholder="Contoh: MikroTik Certified Network Associate (MTCNA)" required>
+                    </div>
+                    <div class="row g-2.5 mb-3">
+                        <div class="col-8">
+                            <label class="form-label small fw-semibold">Penyelenggara <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control rounded-3" id="histLatihPenyelenggara" required>
+                        </div>
+                        <div class="col-4">
+                            <label class="form-label small fw-semibold">Tahun <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control rounded-3" id="histLatihTahun" value="2026" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="form-label small fw-semibold">Unggah Berkas Sertifikat (PDF/JPG/PNG) <span class="text-danger">*</span></label>
+                        <input type="file" class="form-control rounded-3" id="histLatihFile" accept=".pdf,.jpg,.jpeg,.png" required>
+                    </div>
+                `;
+            }
+
+            if (!historyModalInstance) {
+                historyModalInstance = new bootstrap.Modal(document.getElementById("historyEntryModal"));
+            }
+            historyModalInstance.show();
+        }
+
+        function handleHistoryEntrySubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            if (!form.checkValidity()) {
+                form.classList.add("was-validated");
+                return;
+            }
+
+            if (currentHistoryType === "pendidikan") {
+                employeeData.pendidikan.unshift({
+                    id: Date.now(),
+                    jenjang: document.getElementById("histJenjang").value,
+                    institusi: document.getElementById("histInstitusi").value.trim(),
+                    jurusan: document.getElementById("histJurusan").value.trim(),
+                    tahunLulus: document.getElementById("histTahunLulus").value.trim()
+                });
+            } else if (currentHistoryType === "keluarga") {
+                employeeData.keluarga.push({
+                    id: Date.now(),
+                    nama: document.getElementById("histKelNama").value.trim(),
+                    hubungan: document.getElementById("histKelHubungan").value,
+                    tanggalLahir: document.getElementById("histKelLahir").value.trim(),
+                    pekerjaan: document.getElementById("histKelKerja").value.trim() || "-",
+                    telepon: document.getElementById("histKelHp").value.trim(),
+                    darurat: document.getElementById("histKelDarurat").checked
+                });
+            } else if (currentHistoryType === "pekerjaan") {
+                employeeData.pekerjaan.unshift({
+                    id: Date.now(),
+                    posisi: document.getElementById("histKerjaPosisi").value.trim(),
+                    perusahaan: document.getElementById("histKerjaPerusahaan").value.trim(),
+                    periode: document.getElementById("histKerjaPeriode").value.trim(),
+                    deskripsi: document.getElementById("histKerjaDesc").value.trim() || "-"
+                });
+            } else if (currentHistoryType === "pelatihan") {
+                const namaPelatihan = document.getElementById("histLatihNama").value.trim();
+                const fileObj = document.getElementById("histLatihFile").files[0];
+                employeeData.pelatihan.unshift({
+                    id: Date.now(),
+                    nama: namaPelatihan,
+                    penyelenggara: document.getElementById("histLatihPenyelenggara").value.trim(),
+                    tahun: document.getElementById("histLatihTahun").value.trim(),
+                    sumber: "Mandiri",
+                    berkas: fileObj ? fileObj.name : "Sertifikat_Baru.pdf"
+                });
+                // Auto-update Expertise sesuai alur A-03
+                employeeData.personal.expertise += `, ${namaPelatihan.split("(")[0].trim()}`;
+            }
+
+            if (isEmptyStateMode) isEmptyStateMode = false;
+            historyModalInstance.hide();
+            renderAllSections();
+            showToast("Data riwayat berhasil ditambahkan ke profil.", "success");
+        }
+
+        function deleteHistoryItem(type, id) {
+            employeeData[type] = employeeData[type].filter(item => item.id !== id);
+            renderAllSections();
+            showToast("Item data berhasil dihapus.", "info");
+        }
+
+        /* =====================================================================
+           SIMPAN LINK GOOGLE DRIVE & GANTI PASSWORD
+           ===================================================================== */
+        function saveDriveLink(event) {
+            event.preventDefault();
+            const form = event.currentTarget;
+            const input = document.getElementById("driveLinkInput");
+            const driveUrl = input.value.trim();
+
+            input.value = driveUrl;
+            if (!form.checkValidity()) {
+                form.classList.add("was-validated");
+                return;
+            }
+
+            employeeData.driveUrl = driveUrl;
+            form.classList.remove("was-validated");
+            showToast("Link Google Drive berhasil disimpan.", "success");
+        }
+
+        function handlePasswordSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const newPass = document.getElementById("newPasswordInput").value;
+            const confirmPass = document.getElementById("confirmPasswordInput");
+
+            confirmPass.setCustomValidity(newPass !== confirmPass.value ? "Mismatch" : "");
+
+            if (!form.checkValidity()) {
+                form.classList.add("was-validated");
+                return;
+            }
+
+            form.reset();
+            form.classList.remove("was-validated");
+            showToast("Password akun portal berhasil diperbarui.", "success");
+        }
+
+        /* =====================================================================
+           LOGIKA PERINGATAN 5 DETIK & FORM PENGAJUAN RESIGN (OFFBOARDING)
            ===================================================================== */
         let resignWarningModalInstance = null;
         let resignCountdownTimer = null;
@@ -1332,9 +2415,7 @@
 
         function handleResignMenuClick() {
             if (resignationState) {
-                const el = document.getElementById("sec-resign");
-                if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-                showToast("Pengajuan resign Anda sedang dalam proses.", "info");
+                window.location.href = "resign.html";
                 return;
             }
             openResignWarningModal();
@@ -1354,14 +2435,11 @@
                 });
             }
 
-            if (resignCountdownTimer) {
-                clearInterval(resignCountdownTimer);
-            }
+            if (resignCountdownTimer) clearInterval(resignCountdownTimer);
 
             let secondsLeft = 5;
             proceedBtn.disabled = true;
             proceedBtn.textContent = `Tunggu (${secondsLeft}d)`;
-
             resignWarningModalInstance.show();
 
             resignCountdownTimer = setInterval(() => {
@@ -1378,20 +2456,8 @@
         }
 
         function proceedToResignationForm() {
-            if (resignWarningModalInstance) {
-                resignWarningModalInstance.hide();
-            }
-            setTimeout(() => {
-                openResignationModal();
-            }, 220);
-        }
-
-        function formatDateIndo(dateObj) {
-            return dateObj.toLocaleDateString("id-ID", {
-                day: "numeric",
-                month: "long",
-                year: "numeric"
-            });
+            if (resignWarningModalInstance) resignWarningModalInstance.hide();
+            setTimeout(() => openResignationModal(), 220);
         }
 
         function openResignationModal() {
@@ -1402,7 +2468,6 @@
             const today = new Date();
             document.getElementById("resignSubmitDateDisplay").value = formatDateIndo(today);
 
-            // Set default saran tanggal Last Working Day = +30 hari dari hari ini
             const suggestedLwd = new Date();
             suggestedLwd.setDate(today.getDate() + 30);
             const yyyy = suggestedLwd.getFullYear();
@@ -1424,7 +2489,6 @@
         function evaluateNoticePeriod() {
             const lwdVal = document.getElementById("lastWorkingDayInput").value;
             const indicatorBox = document.getElementById("noticePeriodIndicatorBox");
-
             if (!lwdVal) {
                 indicatorBox.innerHTML = "";
                 return 0;
@@ -1458,7 +2522,6 @@
         function handleResignationSubmit(event) {
             event.preventDefault();
             const form = event.target;
-
             if (!form.checkValidity()) {
                 form.classList.add("was-validated");
                 return;
@@ -1470,229 +2533,61 @@
             const noticeDays = evaluateNoticePeriod();
             const fileInput = document.getElementById("resignationLetter");
 
-            resignationState = {
+            const newState = {
                 ticketId: "RSG-LEAP-2026-009",
                 submittedAt: formatDateIndo(today),
+                lastWorkingDayIso: lwdVal,
                 lastWorkingDayFormatted: formatDateIndo(lwdDate),
                 noticeDays: noticeDays,
                 reason: document.getElementById("resignReasonSelect").value,
                 fileName: fileInput.files[0] ? fileInput.files[0].name : "Surat_Pengunduran_Diri.pdf",
                 replacement: document.getElementById("replacementProposal").value.trim(),
                 handover: document.getElementById("handoverNotesInput").value.trim(),
-                stage: 1
+                stage: 1,
+                clearanceChecklist: {
+                    handoverDocs: false,
+                    assetReturn: false,
+                    exitInterview: false
+                }
             };
+            const saved = saveResignationState(newState);
 
             notificationsData.unshift({
                 id: Date.now(),
                 title: "Pengajuan Resign Terkirim (RSG-LEAP-2026-009)",
-                desc: `Menunggu verifikasi PIC/Supervisor. Efektif berhenti: ${resignationState.lastWorkingDayFormatted}.`,
+                desc: `Menunggu verifikasi PIC/Supervisor. Efektif berhenti: ${newState.lastWorkingDayFormatted}.`,
                 type: "resign",
                 actionable: false
             });
 
             resignationModalInstance.hide();
             renderAllSections();
-            showToast("Pengajuan resign berhasil dikirim! Pantau progres offboarding di bawah.", "success");
-        }
-
-        function advanceResignationStage() {
-            if (!resignationState || resignationState.stage >= 4) return;
-            resignationState.stage += 1;
-
-            const stageMessages = {
-                2: {
-                    title: "Diverifikasi PIC / Supervisor",
-                    desc: "Usulan staf pengganti telah disetujui PIC. Diteruskan ke HRD untuk validasi akhir."
-                },
-                3: {
-                    title: "Disetujui HRD • Tahap Clearance",
-                    desc: "Pengajuan resign disetujui HRD. Silakan selesaikan serah terima tugas dan pengembalian inventaris."
-                },
-                4: {
-                    title: "Offboarding Selesai & Paklaring Terbit",
-                    desc: "Seluruh proses clearance selesai. Surat Keterangan Kerja (Paklaring) sudah dapat diunduh."
-                }
-            };
-
-            const info = stageMessages[resignationState.stage];
-            notificationsData.unshift({
-                id: Date.now(),
-                title: info.title,
-                desc: info.desc,
-                type: resignationState.stage === 4 ? "success" : "resign",
-                actionable: false
-            });
-
-            renderAllSections();
-            showToast(`Status diperbarui: ${info.title}`, "success");
-        }
-
-        function confirmCancelResignation() {
-            resignationState = null;
-            notificationsData.unshift({
-                id: Date.now(),
-                title: "Pengajuan Resign Dibatalkan",
-                desc: "Pengajuan pengunduran diri telah ditarik kembali oleh karyawan.",
-                type: "info",
-                actionable: false
-            });
-            renderAllSections();
-            showToast("Pengajuan resign berhasil dibatalkan.", "info");
-        }
-
-        function resetResignationDemo() {
-            resignationState = null;
-            renderAllSections();
-            showToast("Simulasi resign direset ke kondisi awal.", "info");
-        }
-
-        /* =====================================================================
-           ALUR UBAH DATA DIRI MANDIRI (FLOWCHART A-03)
-           ===================================================================== */
-        let selfServiceModalInstance = null;
-        let draftSelfServiceData = null;
-
-        function openSelfServiceEditModal() {
-            const form = document.getElementById("selfServiceEditForm");
-            form.classList.remove("was-validated");
-
-            const source = draftSelfServiceData || employeeData.pribadi;
-            pendingPhotoDataUrl = source.photoUrl || null;
-
-            const modalPreview = document.getElementById("modalPhotoPreview");
-            if (pendingPhotoDataUrl) {
-                modalPreview.innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Pratinjau Foto">`;
-            } else {
-                modalPreview.textContent = employeeData.pribadi.initials;
-            }
-
-            document.getElementById("editPhotoInput").value = "";
-            document.getElementById("editWhatsappInput").value = source.whatsapp;
-            document.getElementById("editEducationInput").value = source.riwayatPendidikan;
-            document.getElementById("editWorkInput").value = source.riwayatPekerjaan;
-            document.getElementById("editCertificateInput").value = source.sertifikatPelatihan;
-            document.getElementById("editCertificateFile").value = "";
-            document.getElementById("currentCertFileLabel").textContent = `Berkas saat ini: ${source.berkasSertifikat}`;
-
-            if (!selfServiceModalInstance) {
-                selfServiceModalInstance = new bootstrap.Modal(document.getElementById("selfServiceEditModal"));
-            }
-            selfServiceModalInstance.show();
-        }
-
-        function previewModalPhoto(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-
-            if (!file.type.startsWith("image/")) {
-                showToast("Format foto profil harus berupa gambar (JPG/PNG).", "info");
-                event.target.value = "";
-                return;
-            }
-
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                pendingPhotoDataUrl = e.target.result;
-                document.getElementById("modalPhotoPreview").innerHTML = `<img src="${pendingPhotoDataUrl}" alt="Pratinjau Foto">`;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function generateAutoExpertise(education, work, certificate) {
-            const combined = `${education} ${work} ${certificate}`.toLowerCase();
-            const tags = ["Digital Pedagogy", "English Curriculum"];
-            if (combined.includes("google") || combined.includes("digital") || combined.includes("tech")) {
-                tags.push("EdTech & Digital Tools");
-            }
-            if (combined.includes("manajemen") || combined.includes("lead") || combined.includes("koordinator")) {
-                tags.push("Academic Coordination");
-            }
-            if (combined.includes("data") || combined.includes("ai") || combined.includes("web")) {
-                tags.push("Digital Literacy & AI");
-            }
-            return [...new Set(tags)].join(", ");
-        }
-
-        function handleSelfServiceSubmit(event) {
-            event.preventDefault();
-            const form = event.target;
-
-            const waInput = document.getElementById("editWhatsappInput");
-            const cleanDigits = waInput.value.replace(/\D/g, "");
-            if (cleanDigits.length < 10) {
-                waInput.setCustomValidity("Invalid");
-            } else {
-                waInput.setCustomValidity("");
-            }
-
-            if (!form.checkValidity()) {
-                form.classList.add("was-validated");
-                return;
-            }
-
-            const updatedValues = {
-                photoUrl: pendingPhotoDataUrl,
-                whatsapp: waInput.value.trim(),
-                riwayatPendidikan: document.getElementById("editEducationInput").value.trim(),
-                riwayatPekerjaan: document.getElementById("editWorkInput").value.trim(),
-                sertifikatPelatihan: document.getElementById("editCertificateInput").value.trim(),
-                berkasSertifikat: document.getElementById("editCertificateFile").files[0]
-                    ? document.getElementById("editCertificateFile").files[0].name
-                    : employeeData.pribadi.berkasSertifikat
-            };
-
-            const simMode = document.querySelector('input[name="validationSimMode"]:checked').value;
-
-            if (simMode === "revisi") {
-                draftSelfServiceData = updatedValues;
-                revisionNote = "Sistem mendeteksi berkas lampiran sertifikat kursus/pelatihan terbaru belum diunggah atau resolusi kurang jelas. Silakan lengkapi berkas pendukung dan ajukan kembali.";
-
-                notificationsData.unshift({
-                    id: Date.now(),
-                    title: "Revisi Pengajuan Data Diri (A-03)",
-                    desc: revisionNote,
-                    type: "revisi",
-                    actionable: true
-                });
-
-                selfServiceModalInstance.hide();
-                renderAllSections();
-                showToast("Data belum lengkap / perlu revisi. Cek notifikasi lonceng di atas untuk melengkapi.", "info");
-                return;
-            }
-
-            Object.assign(employeeData.pribadi, updatedValues);
-            employeeData.pribadi.expertise = generateAutoExpertise(
-                updatedValues.riwayatPendidikan,
-                updatedValues.riwayatPekerjaan,
-                updatedValues.sertifikatPelatihan
+            showToast(
+                saved
+                    ? "Pengajuan resign berhasil dikirim! Pantau progres di halaman Resign."
+                    : "Pengajuan resign aktif, tetapi gagal disinkronkan ke halaman Resign.",
+                saved ? "success" : "info"
             );
+        }
 
-            draftSelfServiceData = null;
-            revisionNote = null;
+        function renderResignationStatus() {
+            const heroBadge = document.getElementById("heroEmploymentBadge");
+            const sideBtn = document.getElementById("sidebarResignBtn");
 
-            if (isEmptyStateMode) {
-                isEmptyStateMode = false;
-                const toggleBtn = document.getElementById("toggleEmptyStateBtn");
-                toggleBtn.textContent = "Mode Data Lengkap";
-                toggleBtn.classList.replace("btn-warning", "btn-outline-secondary");
+            if (!resignationState) {
+                heroBadge.className = "badge rounded-pill bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1";
+                heroBadge.innerHTML = `<i class="bi bi-patch-check-fill me-1 text-info"></i>PKWT Aktif`;
+                sideBtn.innerHTML = `<i class="bi bi-box-arrow-left"></i><span>Ajukan Resign</span>`;
+                return;
             }
 
-            notificationsData.unshift({
-                id: Date.now(),
-                title: "Perubahan Data Diri Disetujui & Tersimpan",
-                desc: "Master Data Karyawan dan Expertise berhasil diperbarui secara otomatis.",
-                type: "success",
-                actionable: false
-            });
-
-            selfServiceModalInstance.hide();
-            renderAllSections();
-            showToast("Data sesuai & disetujui! Master Data Karyawan dan Expertise berhasil diperbarui.", "success");
+            heroBadge.className = "badge rounded-pill bg-warning bg-opacity-25 text-white border border-warning border-opacity-50 px-2.5 py-1";
+            heroBadge.innerHTML = `<i class="bi bi-hourglass-split me-1 text-warning"></i>Dalam Proses Offboarding`;
+            sideBtn.innerHTML = `<i class="bi bi-hourglass-split"></i><span>Status Resign Aktif</span>`;
         }
 
         /* =====================================================================
-           SIMULASI EMPTY STATE & HELPER TOAST
+           SIMULASI EMPTY STATE & TOAST HELPER
            ===================================================================== */
         function toggleEmptyStateSimulation() {
             isEmptyStateMode = !isEmptyStateMode;
@@ -1700,7 +2595,7 @@
             if (isEmptyStateMode) {
                 btn.textContent = "Mode Empty State Aktif";
                 btn.classList.replace("btn-outline-secondary", "btn-warning");
-                showToast("Menampilkan simulasi kondisi Empty State pada informasi pribadi.", "info");
+                showToast("Menampilkan simulasi kondisi data profil belum lengkap.", "info");
             } else {
                 btn.textContent = "Mode Data Lengkap";
                 btn.classList.replace("btn-warning", "btn-outline-secondary");
@@ -1712,7 +2607,6 @@
         function showToast(message, type = "success") {
             const container = document.getElementById("leapToastContainer");
             const toastEl = document.createElement("div");
-
             const iconClass = type === "success" ? "bi-check-circle-fill text-success" : "bi-info-circle-fill text-primary";
 
             toastEl.className = "toast align-items-center bg-white border shadow-sm rounded-3 mb-2";
@@ -1723,9 +2617,7 @@
             toastEl.innerHTML = `
                 <div class="d-flex align-items-center p-2.5">
                     <i class="bi ${iconClass} fs-5 me-2.5 ms-1"></i>
-                    <div class="toast-body p-0 fw-semibold text-dark" style="font-size: 0.81rem;">
-                        ${message}
-                    </div>
+                    <div class="toast-body p-0 fw-semibold text-dark" style="font-size: 0.81rem;">${message}</div>
                     <button type="button" class="btn-close ms-3 me-1" data-bs-dismiss="toast" aria-label="Tutup"></button>
                 </div>
             `;
@@ -1733,13 +2625,20 @@
             container.appendChild(toastEl);
             const toast = new bootstrap.Toast(toastEl, { delay: 3200 });
             toast.show();
-
             toastEl.addEventListener("hidden.bs.toast", () => toastEl.remove());
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            loadResignationState();
             renderAllSections();
         });
+
+        window.addEventListener("storage", event => {
+            if (event.key !== RESIGN_STORAGE_KEY && event.key !== null) return;
+            loadResignationState();
+            renderResignationStatus();
+        });
     </script>
+    <script src="resign-nav.js"></script>
 </body>
 </html>

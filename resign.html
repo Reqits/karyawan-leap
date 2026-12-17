@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resign &amp; Offboarding (A-11) — Portal Karyawan LEAP Surabaya</title>
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons 1.11.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --leap-primary: #3958c8;
+            --leap-primary-dark: #2842a3;
+            --leap-navy: #162a78;
+            --leap-soft: #eef2ff;
+            --leap-bg: #f8fafc;
+            --leap-border: #e2e8f0;
+            --leap-text: #0f172a;
+            --leap-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--leap-bg);
+            color: var(--leap-text);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* =========================================================
+           1. TOP HEADER & NAVBAR PORTAL LEAP SURABAYA
+           ========================================================= */
+        .leap-top-header {
+            background-color: #ffffff;
+            border-bottom: 1px solid var(--leap-border);
+            padding: 0.7rem 0;
+            position: relative;
+            z-index: 1035;
+        }
+
+        .leap-brand-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, #172554, #1d63ed);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            box-shadow: 0 3px 8px rgba(29, 99, 237, 0.2);
+            flex-shrink: 0;
+        }
+
+        .role-switcher-btn, .notification-btn {
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: #334155;
+            transition: all 0.16s ease;
+        }
+
+        .role-switcher-btn {
+            font-size: 0.82rem;
+            font-weight: 500;
+            padding: 0.36rem 0.8rem;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .notification-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .role-switcher-btn:hover, .notification-btn:hover {
+            background-color: #f8fafc;
+            border-color: #94a3b8;
+            color: #0f172a;
+        }
+
+        .notification-dot {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            width: 7px;
+            height: 7px;
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            background-color: #ef4444;
+        }
+
+        .leap-avatar-sm {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .leap-account-dropdown {
+            min-width: 245px;
+            border: 1px solid var(--leap-border);
+            border-radius: 14px;
+            box-shadow: 0 12px 28px -6px rgba(15, 23, 42, 0.14);
+            padding: 0;
+            overflow: hidden;
+            margin-top: 10px !important;
+        }
+
+        .leap-account-dropdown .dropdown-item {
+            padding: 0.65rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+        }
+
+        .leap-account-dropdown .dropdown-item.active-resign-item {
+            background-color: #fef2f2;
+            color: #dc2626;
+            font-weight: 600;
+        }
+
+        .leap-blue-navbar {
+            background-color: var(--leap-primary);
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.14);
+            padding: 0.45rem 0;
+            z-index: 1015;
+        }
+
+        .leap-blue-navbar .nav-link {
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.42rem 0.9rem !important;
+            border-radius: 0.45rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            white-space: nowrap;
+            transition: all 0.16s ease;
+        }
+
+        .leap-blue-navbar a.nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+        }
+
+        .leap-blue-navbar .nav-link.active {
+            background-color: rgba(255, 255, 255, 0.22);
+            color: #ffffff !important;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .leap-blue-navbar .navbar-toggler {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 0.3rem 0.6rem;
+        }
+
+        /* =========================================================
+           2. CARDS, CONTEXT STRIP & BADGES
+           ========================================================= */
+        .leap-card {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+
+        .context-bar {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            border-radius: 14px;
+            padding: 0.9rem 1.2rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.02);
+        }
+
+        .countdown-pill-box {
+            background-color: var(--leap-soft);
+            border: 1px solid #dbeafe;
+            border-radius: 12px;
+            padding: 0.5rem 0.95rem;
+        }
+
+        .countdown-pill-box.pending-box {
+            background-color: #f8fafc;
+            border-color: #e2e8f0;
+        }
+
+        .flow-code-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.66rem;
+            font-weight: 700;
+            padding: 0.14rem 0.42rem;
+            border-radius: 5px;
+            background-color: #e0e7ff;
+            color: #1e3a8a;
+            letter-spacing: 0.02em;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .btn-leap-primary {
+            background-color: var(--leap-primary);
+            border-color: var(--leap-primary);
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 0.835rem;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+        }
+
+        .btn-leap-primary:hover {
+            background-color: var(--leap-primary-dark);
+            border-color: var(--leap-primary-dark);
+            color: #ffffff;
+        }
+
+        .btn-leap-outline {
+            background-color: #ffffff;
+            border: 1px solid var(--leap-border);
+            color: #334155;
+            font-weight: 600;
+            font-size: 0.835rem;
+            border-radius: 10px;
+            padding: 0.5rem 1rem;
+        }
+
+        .btn-leap-outline:hover {
+            background-color: #f8fafc;
+            border-color: #cbd5e1;
+            color: var(--leap-primary);
+        }
+
+        .section-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--leap-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .field-box {
+            background-color: #f8fafc;
+            border: 1px solid #edf2f7;
+            border-radius: 12px;
+            padding: 0.72rem 0.9rem;
+            height: 100%;
+        }
+
+        .field-label {
+            font-size: 0.71rem;
+            font-weight: 500;
+            color: var(--leap-muted);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .field-value {
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin: 0;
+            word-break: break-word;
+        }
+
+        .badge-soft-success { background-color: #dcfce7; color: #15803d; font-weight: 600; }
+        .badge-soft-primary { background-color: #dbeafe; color: #1d4ed8; font-weight: 600; }
+        .badge-soft-warning { background-color: #fef3c7; color: #b45309; font-weight: 600; }
+        .badge-soft-danger  { background-color: #fee2e2; color: #b91c1c; font-weight: 600; }
+        .badge-soft-secondary { background-color: #f1f5f9; color: #475569; font-weight: 600; }
+
+        /* =========================================================
+           3. 4-STAGE STEPPER & OFFBOARDING
+           ========================================================= */
+        .step-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 1199.98px) {
+            .step-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .step-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .step-card {
+            border: 1px solid var(--leap-border);
+            border-radius: 12px;
+            padding: 0.82rem 0.9rem;
+            background-color: #f8fafc;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .step-card.done { background-color: #f0fdf4; border-color: #bbf7d0; }
+        .step-card.active { background-color: #eff6ff; border-color: #93c5fd; box-shadow: 0 4px 12px rgba(57, 88, 200, 0.08); }
+        .step-card.warn { background-color: #fffbeb; border-color: #fcd34d; }
+
+        .step-circle {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            font-size: 0.71rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e2e8f0;
+            color: #475569;
+            flex-shrink: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         1. HEADER PUTIH & NAVBAR BIRU PORTAL LEAP
+         ===================================================================== -->
+    <header class="leap-top-header">
+        <div class="container-xl px-3 px-md-4 d-flex align-items-center justify-content-between gap-2">
+            <a href="index.html" class="d-flex align-items-center gap-2 text-decoration-none">
+                <div class="leap-brand-icon"><i class="bi bi-book-half"></i></div>
+                <div>
+                    <div class="fw-bold text-dark lh-sm" style="font-size: 1.05rem; letter-spacing: -0.2px;">Leap Surabaya</div>
+                    <div class="text-muted lh-sm d-none d-sm-block" style="font-size: 0.71rem;">English &amp; Digital Class &bull; HRIS</div>
+                </div>
+            </a>
+
+            <div class="d-flex align-items-center gap-3">
+                <!-- Notifikasi -->
+                <div class="dropdown">
+                    <button class="notification-btn position-relative" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
+                        <i class="bi bi-bell"></i>
+                        <span id="notifDot" class="notification-dot"></span>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu-end leap-account-dropdown" style="width: 350px;">
+                        <div class="px-3 py-2 border-bottom d-flex justify-content-between align-items-center bg-light">
+                            <span class="fw-bold small text-dark">Notifikasi Offboarding</span>
+                            <span id="notifCount" class="badge rounded-pill badge-soft-primary" style="font-size: 0.68rem;">1 Info</span>
+                        </div>
+                        <div id="notifList" style="max-height: 280px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <button type="button" class="role-switcher-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Berpindah mode peran">
+                        <i class="bi bi-person text-secondary" aria-hidden="true"></i>
+                        <span>Karyawan</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li><a class="dropdown-item active" href="index.html"><i class="bi bi-person text-primary me-2"></i>Karyawan</a></li>
+                        <li><a class="dropdown-item" href="pic.html"><i class="bi bi-person-badge-fill text-primary me-2"></i>PIC — Tugas PIC</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dropdown Akun -->
+                <div class="dropdown">
+                    <button class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="accountBtn">
+                        <div class="leap-avatar-sm">OH</div>
+                        <div class="d-none d-sm-block lh-sm">
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Ohim</div>
+                            <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
+                        </div>
+                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end leap-account-dropdown" aria-labelledby="accountBtn">
+                        <li class="px-3 py-3 border-bottom bg-white">
+                            <div class="fw-bold text-dark" style="font-size: 0.9rem;">Ohim</div>
+                            <div class="text-muted" style="font-size: 0.75rem; line-height: 1.35;">LEAP-2026-042 &bull;<br>IT Support — Divisi IT</div>
+                        </li>
+                        <li class="py-1 border-bottom">
+                            <a class="dropdown-item" href="profil.html"><i class="bi bi-person-circle fs-6 text-primary"></i><span>Profil Saya</span></a>
+                        </li>
+                        <li class="py-1 border-bottom d-none" id="resignAccountMenu">
+                            <a class="dropdown-item active-resign-item" href="resign.html">
+                                <i class="bi bi-box-arrow-left fs-6"></i><span>Pengajuan Resign</span>
+                                <span id="menuBadge" class="badge rounded-pill badge-soft-danger ms-auto d-none" style="font-size: 0.65rem;">Aktif</span>
+                            </a>
+                        </li>
+                        <li class="py-1">
+                            <button class="dropdown-item text-danger" type="button" onclick="showModal('logoutModal')">
+                                <i class="bi bi-box-arrow-right fs-6"></i><span>Logout</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg navbar-dark leap-blue-navbar" aria-label="Navigasi Portal Karyawan">
+        <div class="container-xl px-3 px-md-4">
+            <span class="navbar-brand d-lg-none text-white fw-semibold fs-6 mb-0">Menu Portal</span>
+            <button class="navbar-toggler shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-5"></i>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navMenu">
+                <ul class="navbar-nav flex-wrap justify-content-center gap-1 gap-lg-2 py-2 py-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-grid-fill"></i><span>Dashboard</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="absen.html"><i class="bi bi-calendar2-check"></i><span>Absensi</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="perizinan.html"><i class="bi bi-file-earmark-text"></i><span>Perizinan &amp; Lembur</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="penilaian.html"><i class="bi bi-graph-up-arrow"></i><span>Penilaian KPI</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="pelatihan.html"><i class="bi bi-mortarboard"></i><span>Employee Development</span></a></li>
+                    <li class="nav-item"><a class="nav-link" href="sop.html"><i class="bi bi-journal-bookmark"></i><span>SOP &amp; Dokumen</span></a></li>
+                    <li class="nav-item d-none" id="resignNavItem" data-resign-nav><a class="nav-link active" aria-current="page" href="resign.html"><i class="bi bi-box-arrow-left"></i><span>Resign</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         2. MAIN CONTENT
+         ===================================================================== -->
+    <main class="container-xl py-4 px-3 px-md-4 flex-grow-1">
+
+        <!-- Breadcrumb & Judul -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-3">
+            <div>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb mb-1" style="font-size: 0.78rem;">
+                        <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none text-muted">Portal Karyawan</a></li>
+                        <li class="breadcrumb-item"><a href="profil.html" class="text-decoration-none text-muted">Profil Saya</a></li>
+                        <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">Resign &amp; Offboarding</li>
+                    </ol>
+                </nav>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <h1 class="h3 fw-bold text-dark mb-0">Pengajuan Resign &amp; Offboarding</h1>
+                </div>
+            </div>
+            <a href="profil.html" class="btn btn-leap-outline d-inline-flex align-items-center gap-2 align-self-start align-self-md-end">
+                <i class="bi bi-arrow-left"></i><span>Ke Profil Saya</span>
+            </a>
+        </div>
+
+        <!-- HEADER KONTEKS RINGKAS SATU BARIS -->
+        <section class="context-bar mb-4">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+                <div class="d-flex flex-wrap align-items-center gap-3">
+                    <span id="statusPill" class="badge rounded-pill badge-soft-success px-3 py-2" style="font-size: 0.76rem;">
+                        Status: PKWT Aktif
+                    </span>
+                    <div class="vr d-none d-sm-block text-secondary"></div>
+                    <div style="font-size: 0.82rem;">
+                        <span class="text-muted">Pemohon:</span>
+                        <strong class="text-dark">Ohim</strong> <span class="text-muted">(LEAP-2026-042 &bull; IT Support)</span>
+                    </div>
+                    <div class="vr d-none d-md-block text-secondary"></div>
+                    <div style="font-size: 0.82rem;">
+                        <span class="text-muted">Masa Kerja:</span>
+                        <strong class="text-dark">1 Tahun 11 Bulan</strong>
+                        <span class="text-muted">(sejak 12 Jan 2025)</span>
+                    </div>
+                </div>
+
+                <!-- Kotak Tanggal Last Day Resmi (Diisi Staf HRD pada Flow B-12) -->
+                <div id="contextRightSlot"></div>
+            </div>
+        </section>
+
+        <!-- WORKSPACE DINAMIS: TRACKER RESIGN -->
+        <div id="app"></div>
+
+    </main>
+
+    <footer class="border-top bg-white py-3 mt-auto">
+        <div class="container-xl px-3 px-md-4 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2" style="font-size: 0.76rem;">
+            <span class="text-muted">&copy; 2026 LEAP English &amp; Digital Class Surabaya &bull; Sistem Informasi HRIS</span>
+            <span class="text-muted">Alur Terpadu: A-11 &rarr; D-08 &rarr; B-12 &harr; C-10 &rarr; Sistem</span>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODALS
+         ===================================================================== -->
+    <!-- Modal: Tarik / Batalkan Pengajuan -->
+    <div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg text-center p-3">
+                <div class="modal-body">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-warning bg-opacity-25 text-warning" style="width: 52px; height: 52px;">
+                        <i class="bi bi-arrow-counterclockwise fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Tarik Pengajuan Resign?</h5>
+                    <p class="text-muted small mb-4">Pengajuan akan dibatalkan dan status kepegawaian kembali menjadi <strong>PKWT Aktif</strong>.</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-leap-outline w-50" data-bs-dismiss="modal">Tutup</button>
+                        <button type="button" class="btn btn-dark rounded-3 fw-semibold w-50" onclick="cancelResign()">Ya, Batalkan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Logout -->
+    <div class="modal fade" id="logoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-lg text-center p-3">
+                <div class="modal-body">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-danger bg-opacity-10 text-danger" style="width: 52px; height: 52px;">
+                        <i class="bi bi-box-arrow-right fs-4"></i>
+                    </div>
+                    <h5 class="fw-bold text-dark mb-1">Logout dari Portal?</h5>
+                    <p class="text-muted small mb-4">Anda akan keluar dari akun <strong>Ohim</strong> (LEAP-2026-042).</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-leap-outline w-50" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-danger rounded-3 fw-semibold w-50" data-bs-dismiss="modal" onclick="toast('Sesi berhasil diakhiri. Mengarahkan ke halaman login...', 'info')">Ya, Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090;" id="toastBox"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        /* =====================================================================
+           STATE MANAGEMENT & SINKRONISASI FLOWCHART (A-11, D-08, B-12 <-> C-10)
+           ===================================================================== */
+        const KEY = "leap_hris_resignation_state";
+        let S = null;
+
+        const $ = id => document.getElementById(id);
+        const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+        const parseLocalDate = iso => new Date(`${iso}T00:00:00`);
+        const fmt = d => d.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+        const stamp = () => new Date().toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+
+        // Progres ringkas dibagi menjadi pengajuan, dua tahap verifikasi, dan SK/Paklaring.
+        const STEPS = [
+            { n: 1, t: "Pengajuan Resign" },
+            { n: 2, t: "Tahap 1" },
+            { n: 3, t: "Tahap 2" },
+            { n: 4, t: "SK Paklaring" }
+        ];
+
+        function showModal(id) {
+            const el = $(id);
+            if (!el) return;
+            bootstrap.Modal.getOrCreateInstance(el).show();
+        }
+
+        function hideModal(id) {
+            const el = $(id);
+            if (!el) return;
+            const instance = bootstrap.Modal.getInstance(el);
+            if (instance) instance.hide();
+        }
+
+        function load() {
+            try {
+                const storedState = JSON.parse(localStorage.getItem(KEY) || "null");
+                S = storedState && typeof storedState === "object" && storedState.ticketId ? storedState : null;
+            } catch (e) {
+                console.error("Gagal memuat status pengajuan resign:", e);
+                S = null;
+            }
+            if (S) {
+                S.log = S.log || [{ at: stamp(), code: "A-11", text: "Pengajuan resign & usulan staf pengganti dikirim; notifikasi WA terkirim ke Kadiv Divisi Lain." }];
+                S.status = S.status || "proses";
+                S.note = S.note || "";
+                S.stepDates = S.stepDates || { 1: S.submittedAt };
+                S.officialLwdIso = S.officialLwdIso || S.lastWorkingDayIso || "";
+                S.officialLwdFormatted = S.officialLwdFormatted || S.lastWorkingDayFormatted || "";
+                S.sdmRequestId = S.sdmRequestId || "";
+            }
+        }
+
+        function save() {
+            try {
+                if (S) {
+                    localStorage.setItem(KEY, JSON.stringify(S));
+                } else {
+                    localStorage.removeItem(KEY);
+                }
+            } catch (e) {
+                console.error("Gagal menyimpan state:", e);
+            }
+            window.dispatchEvent(new Event("leap-resignation-state-changed"));
+        }
+
+        function addLog(text, code = "A-11") {
+            if (!S) return;
+            S.log.unshift({ at: stamp(), code, text });
+        }
+
+        const isDone = () => Boolean(S && S.stage === 5 && S.status === "selesai");
+        const getProgressStage = stage => stage === 1 ? 1 : stage === 2 ? 2 : stage <= 4 ? 3 : 4;
+
+        function daysLeft() {
+            if (!S || !S.officialLwdIso) return null;
+            const t = new Date();
+            t.setHours(0, 0, 0, 0);
+            const d = parseLocalDate(S.officialLwdIso);
+            return Math.round((d - t) / 864e5);
+        }
+
+        /* =====================================================================
+           RENDER UTAMA
+           ===================================================================== */
+        function renderPage() {
+            $("resignNavItem")?.classList.toggle("d-none", !S);
+            $("resignAccountMenu")?.classList.toggle("d-none", !S);
+            $("menuBadge")?.classList.toggle("d-none", !S);
+            renderContextHeader();
+            renderNotif();
+            const appEl = $("app");
+            if (appEl) {
+                appEl.innerHTML = S ? renderTrackerView() : renderNoApplicationView();
+            }
+        }
+
+        function renderNoApplicationView() {
+            return `
+                <section class="leap-card p-4 p-md-5 text-center mx-auto" style="max-width: 720px;">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary" style="width: 56px; height: 56px;">
+                        <i class="bi bi-file-earmark-check fs-4"></i>
+                    </div>
+                    <h2 class="h5 fw-bold text-dark mb-2">Belum Ada Pengajuan Resign</h2>
+                    <p class="text-muted mb-4" style="font-size: 0.84rem;">
+                        Pengajuan resign hanya dapat dibuat melalui halaman Profil Saya. Setelah pengajuan dikirim, progres offboarding akan tampil di halaman ini.
+                    </p>
+                    <a href="profil.html" class="btn btn-leap-primary d-inline-flex align-items-center gap-2">
+                        <i class="bi bi-person-circle"></i><span>Buka Profil Saya</span>
+                    </a>
+                </section>
+            `;
+        }
+
+        function renderContextHeader() {
+            const pill = $("statusPill");
+            const rightSlot = $("contextRightSlot");
+            if (!pill || !rightSlot) return;
+
+            if (!S) {
+                pill.className = "badge rounded-pill badge-soft-success px-3 py-2";
+                pill.innerHTML = `<i class="bi bi-check-circle-fill me-1"></i>Status: PKWT Aktif`;
+                rightSlot.innerHTML = `
+                    <div class="countdown-pill-box pending-box d-flex align-items-center gap-2">
+                        <i class="bi bi-calendar2-week text-primary"></i>
+                        <div style="font-size: 0.78rem;">
+                            <span class="text-muted">Tanggal Last Day:</span>
+                            <strong class="text-dark">Diinput Staf HRD saat Verifikasi Tahap 2 (B-12)</strong>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const done = isDone();
+            if (done) {
+                pill.className = "badge rounded-pill badge-soft-primary px-3 py-2";
+                pill.innerHTML = `<i class="bi bi-patch-check-fill me-1"></i>Status: SK Disahkan (Akun LP Nonaktif Pasca-Last Day)`;
+            } else if (S.status === "revisi") {
+                pill.className = "badge rounded-pill badge-soft-warning px-3 py-2";
+                pill.innerHTML = `<i class="bi bi-exclamation-circle-fill me-1"></i>Status: Dikembalikan untuk Revisi (A-11)`;
+            } else {
+                pill.className = "badge rounded-pill badge-soft-warning px-3 py-2";
+                pill.innerHTML = `<i class="bi bi-hourglass-split me-1"></i>Status: Proses Offboarding (Tahap ${getProgressStage(S.stage)}/4)`;
+            }
+
+            if (S.officialLwdIso) {
+                const left = daysLeft();
+                const cdText = left === null ? "-" : left > 0 ? `H-${left} Hari` : left === 0 ? "Hari Terakhir" : "Selesai";
+                rightSlot.innerHTML = `
+                    <div class="countdown-pill-box d-flex align-items-center gap-3">
+                        <div class="text-start">
+                            <div class="text-muted" style="font-size: 0.69rem;">Last Day Resmi (Input Staf HRD B-12)</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.84rem;">${esc(S.officialLwdFormatted)}</div>
+                        </div>
+                        <span class="badge rounded-pill bg-primary px-2.5 py-1.5" style="font-size: 0.74rem;">${cdText}</span>
+                    </div>
+                `;
+            } else {
+                rightSlot.innerHTML = `
+                    <div class="countdown-pill-box pending-box d-flex align-items-center gap-2">
+                        <i class="bi bi-hourglass text-warning"></i>
+                        <div style="font-size: 0.77rem;">
+                            <span class="text-muted">Tanggal Last Day:</span>
+                            <strong class="text-dark">Menunggu Input Staf HRD (B-12)</strong>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderNotif() {
+            const listEl = $("notifList");
+            const countEl = $("notifCount");
+            const dotEl = $("notifDot");
+            if (!listEl || !countEl || !dotEl) return;
+
+            const items = S ? S.log.slice(0, 5) : [{ at: "", code: "A-11", text: "Ajukan pengunduran diri melalui Profil Saya untuk memulai proses offboarding." }];
+            countEl.textContent = `${items.length} Info`;
+            dotEl.classList.toggle("d-none", !S);
+            listEl.innerHTML = items.map((n, i) => `
+                <div class="p-3 ${i < items.length - 1 ? "border-bottom" : ""}">
+                    <div class="d-flex align-items-center gap-1.5 mb-1">
+                        <span class="flow-code-tag">${esc(n.code || "A-11")}</span>
+                        ${n.at ? `<span class="text-muted" style="font-size: 0.69rem;">${esc(n.at)}</span>` : ""}
+                    </div>
+                    <div class="fw-semibold text-dark" style="font-size: 0.78rem;">${esc(n.text)}</div>
+                </div>
+            `).join("");
+        }
+
+        /* =====================================================================
+           LAYAR PELACAKAN OFFBOARDING
+           ===================================================================== */
+        function renderTrackerView() {
+            const s = S;
+            const done = isDone();
+            const canCancel = s.stage <= 2 && !done;
+            const progressStage = getProgressStage(s.stage);
+            const progressDates = [
+                s.stepDates[1],
+                s.stepDates[2],
+                s.stage >= 4 ? s.stepDates[4] || s.stepDates[3] : s.stepDates[3],
+                s.stepDates[5]
+            ];
+
+            const alertHtml = s.status === "revisi"
+                ? `<div class="alert alert-warning d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+                    <div>
+                        <div class="fw-bold small mb-1"><i class="bi bi-exclamation-triangle-fill me-1"></i>Dikembalikan ke A-11 untuk Perbaikan</div>
+                        <div class="small">${esc(s.note)}</div>
+                    </div>
+                    <button type="button" class="btn btn-sm btn-warning fw-semibold align-self-md-center text-nowrap" onclick="resubmitFix()">Kirim Ulang Perbaikan (A-11)</button>
+                   </div>`
+                : "";
+
+            const stepsHtml = STEPS.map(st => {
+                const isDoneStep = st.n < progressStage || (st.n === 4 && done);
+                const isActive = st.n === progressStage && !isDoneStep;
+                let cls = "", chip = ["badge-soft-secondary", "Menunggu"], circle = `<span class="step-circle">${st.n}</span>`;
+
+                if (isDoneStep) {
+                    cls = "done";
+                    chip = ["badge-soft-success", "Selesai"];
+                    circle = `<span class="step-circle bg-success text-white"><i class="bi bi-check-lg"></i></span>`;
+                } else if (isActive) {
+                    if (s.status === "revisi") { cls = "warn"; chip = ["badge-soft-warning", "Revisi"]; }
+                    else { cls = "active"; chip = ["badge-soft-primary", "Proses"]; }
+                    circle = `<span class="step-circle bg-primary text-white">${st.n}</span>`;
+                }
+
+                return `
+                    <div class="step-card ${cls}">
+                        <div>
+                            <div class="d-flex justify-content-between align-items-center gap-1 mb-2">
+                                ${circle}
+                                <span class="badge rounded-pill ${chip[0]}" style="font-size: 0.63rem;">${chip[1]}</span>
+                            </div>
+                            <div class="fw-bold text-dark mb-0.5" style="font-size: 0.8rem;">${st.t}</div>
+                        </div>
+                        <div class="text-muted mt-2 pt-1 border-top" style="font-size: 0.69rem;">
+                            <i class="bi bi-calendar3 me-1"></i>${progressDates[st.n - 1] || "—"}
+                        </div>
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <!-- BLOK ATAS: PROGRES RESIGN 4 TAHAP -->
+                <section class="leap-card p-4 mb-4" style="border-color: ${done ? "#bbf7d0" : "#e2e8f0"};">
+                    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold text-dark mb-1">Progres Pengajuan Resign</h2>
+                            <p class="text-muted mb-0" style="font-size: 0.79rem;">Tiket: <strong>${esc(s.ticketId)}</strong> &bull; Diajukan pada ${esc(s.submittedAt)}</p>
+                        </div>
+                        ${canCancel ? `<button type="button" class="btn btn-sm btn-leap-outline text-danger align-self-start" onclick="showModal('cancelModal')"><i class="bi bi-x-circle me-1"></i>Tarik Pengajuan</button>` : ""}
+                    </div>
+
+                    ${alertHtml}
+
+                    <div class="step-grid">${stepsHtml}</div>
+                </section>
+
+                <!-- BLOK BAWAH: RINGKASAN PENGAJUAN -->
+                <div class="row g-4 mb-4">
+                    <div class="col-12">
+                        <div class="leap-card p-4 h-100">
+                            <div class="section-title"><i class="bi bi-file-text"></i><span>Ringkasan Pengajuan Awal (A-11)</span></div>
+                            <div class="row g-2.5">
+                                <div class="col-sm-6"><div class="field-box"><span class="field-label">Alasan Resign</span><p class="field-value">${esc(s.reason)}</p></div></div>
+                                <div class="col-sm-6"><div class="field-box"><span class="field-label">Surat Pengunduran Diri</span><p class="field-value text-primary"><i class="bi bi-file-earmark-pdf me-1"></i>${esc(s.fileName)}</p></div></div>
+                                <div class="col-12"><div class="field-box"><span class="field-label">Usulan Calon Staf Pengganti</span><p class="field-value fw-normal">${esc(s.replacement)}</p></div></div>
+                                <div class="col-12"><div class="field-box"><span class="field-label">Deklarasi Inventaris &amp; Delegasi</span><p class="field-value fw-normal">${esc(s.handover)} <span class="text-muted">(${esc(s.assets)})</span></p></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            `;
+        }
+
+        function resubmitFix() {
+            S.status = "proses";
+            S.note = "";
+            addLog("Perbaikan pengajuan resign dikirim ulang oleh karyawan.", "A-11");
+            save();
+            renderPage();
+            toast("Perbaikan berhasil dikirim ulang.");
+        }
+
+        function cancelResign() {
+            hideModal("cancelModal");
+            S = null;
+            save();
+            renderPage();
+            toast("Pengajuan resign dibatalkan. Status kembali PKWT Aktif.", "info");
+        }
+
+        function toast(message, type = "success") {
+            const box = $("toastBox");
+            if (!box) return;
+            const el = document.createElement("div");
+            el.className = "toast align-items-center bg-white border shadow-sm rounded-3 mb-2";
+            el.setAttribute("role", "alert");
+            el.innerHTML = `
+                <div class="d-flex align-items-center p-3">
+                    <i class="bi ${type === "success" ? "bi-check-circle-fill text-success" : "bi-info-circle-fill text-primary"} fs-5 me-3"></i>
+                    <div class="toast-body p-0 fw-semibold text-dark" style="font-size: 0.81rem;">${esc(message)}</div>
+                    <button type="button" class="btn-close ms-3" data-bs-dismiss="toast" aria-label="Tutup"></button>
+                </div>
+            `;
+            box.appendChild(el);
+            const t = new bootstrap.Toast(el, { delay: 3400 });
+            t.show();
+            el.addEventListener("hidden.bs.toast", () => el.remove());
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            load();
+            renderPage();
+        });
+        window.addEventListener("storage", e => {
+            if (e.key === KEY) {
+                load();
+                renderPage();
+            }
+        });
+    </script>
+</body>
+</html>

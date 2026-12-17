@@ -432,7 +432,7 @@
                 </div>
             </a>
 
-            <!-- Right: Role Switcher Dropdown + User Profile ('CA' Coba Akun / Karyawan) -->
+            <!-- Right: Role Switcher Dropdown + User Profile ('OH' Ohim / Karyawan) -->
             <div class="d-flex align-items-center gap-3">
                 <div class="dropdown">
                     <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
@@ -460,42 +460,23 @@
                         </a>
                     </div>
                 </div>
-                <!-- Role Switcher Dropdown -->
                 <div class="dropdown">
-                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
-                        <i class="bi bi-person text-secondary"></i>
+                    <button type="button" class="role-switcher-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Berpindah mode peran">
+                        <i class="bi bi-person text-secondary" aria-hidden="true"></i>
                         <span>Karyawan</span>
-                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
-                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
-                        <li>
-                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="perizinan.html">
-                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
-                                <i class="bi bi-check2"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
-                                <i class="bi bi-shield-check text-primary"></i>
-                                <span>Kadiv HRD</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
-                                <i class="bi bi-person-plus text-success"></i>
-                                <span>Rekrutmen &amp; Onboarding</span>
-                            </a>
-                        </li>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li><a class="dropdown-item active" href="index.html"><i class="bi bi-person text-primary me-2"></i>Karyawan</a></li>
+                        <li><a class="dropdown-item" href="pic.html"><i class="bi bi-person-badge-fill text-primary me-2"></i>PIC — Tugas PIC</a></li>
                     </ul>
                 </div>
 
-                <!-- User Profile Avatar + Name & Role Dropdown ('CA' + 'Coba Akun / Karyawan ▾') -->
+                <!-- User Profile Avatar + Name & Role Dropdown ('OH' + 'Ohim / Karyawan ▾') -->
                 <div class="dropdown">
                     <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="user-avatar-soft">CA</span>
+                        <span class="user-avatar-soft">OH</span>
                         <div class="lh-sm d-none d-sm-block">
-                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Ohim</div>
                             <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
                         </div>
                         <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
@@ -503,8 +484,8 @@
 
                     <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
                         <li class="px-3 py-2 border-bottom mb-1">
-                            <div class="fw-bold small text-dark">Coba Akun</div>
-                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                            <div class="fw-bold small text-dark">Ohim</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-2026-042 &bull; Karyawan</div>
                         </li>
                         <li>
                             <a class="dropdown-item small py-2" href="profil.html">
@@ -571,6 +552,12 @@
                             <span>SOP &amp; Dokumen</span>
                         </a>
                     </li>
+                    <li class="nav-item d-none" data-resign-nav>
+                        <a class="nav-link" href="resign.html">
+                            <i class="bi bi-box-arrow-left"></i>
+                            <span>Resign</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -588,9 +575,6 @@
                 <h1 class="h4 fw-bold text-dark mb-1">Perizinan &amp; Lembur</h1>
                 <p class="text-muted small mb-0">Kelola pengajuan sakit, izin pribadi, dan lembur serta pantau status persetujuan dan riwayat pengajuan Anda.</p>
             </div>
-            <span class="badge bg-white text-dark border rounded-pill px-3 py-2 fw-medium shadow-sm" style="font-size: 0.78rem;">
-                <i class="bi bi-calendar3 text-primary me-1.5"></i>Periode: November 2026
-            </span>
         </div>
 
         <!-- ================================================================= -->
@@ -602,7 +586,6 @@
                     <div>
                         <div class="text-muted small fw-semibold mb-1">Tabungan Jam Kerja</div>
                         <div class="fs-4 fw-bold text-dark mb-0">+8 jam 30 mnt</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Surplus lembur &amp; flexi</div>
                     </div>
                     <span class="icon-box-soft bg-info-subtle text-info-emphasis">
                         <i class="bi bi-plus-circle"></i>
@@ -615,7 +598,6 @@
                     <div>
                         <div class="text-muted small fw-semibold mb-1">Hutang Jam Kerja</div>
                         <div class="fs-4 fw-bold text-dark mb-0">-0 jam 15 mnt</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Kekurangan jam kerja</div>
                     </div>
                     <span class="icon-box-soft bg-success-subtle text-success">
                         <i class="bi bi-dash-circle"></i>
@@ -628,7 +610,6 @@
                     <div>
                         <div class="text-muted small fw-semibold mb-1">Menunggu Persetujuan</div>
                         <div class="fs-4 fw-bold text-dark mb-0" id="kpiWaitingCount">2 Pengajuan</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Belum selesai diproses</div>
                     </div>
                     <span class="icon-box-soft bg-warning-subtle text-warning-emphasis">
                         <i class="bi bi-clock-history"></i>
@@ -641,7 +622,6 @@
                     <div>
                         <div class="text-muted small fw-semibold mb-1">Disetujui</div>
                         <div class="fs-4 fw-bold text-dark mb-0" id="kpiApprovedCount">3 Pengajuan</div>
-                        <div class="text-muted" style="font-size: 0.74rem;">Total disetujui bulan ini</div>
                     </div>
                     <span class="icon-box-soft bg-primary-subtle text-primary">
                         <i class="bi bi-check2-circle"></i>
@@ -659,13 +639,17 @@
                 <p class="text-muted small mb-0">Pilih jenis pengajuan dan lengkapi informasi yang diperlukan untuk mengirim permohonan kepada atasan.</p>
             </div>
 
-            <!-- Main Mode Tabs: Perizinan vs Lembur -->
+            <!-- Main Mode Tabs -->
             <div class="main-mode-switcher mb-3" role="tablist">
-                <button type="button" class="main-mode-btn active" data-mode="izin" onclick="switchMainMode('izin', this)">
-                    <i class="bi bi-file-earmark-text"></i>
-                    <span>Perizinan</span>
+                <button type="button" class="main-mode-btn active" data-mode="sakit" aria-selected="true" onclick="switchMainMode('sakit', this)">
+                    <i class="bi bi-heart-pulse"></i>
+                    <span>Sakit</span>
                 </button>
-                <button type="button" class="main-mode-btn" data-mode="lembur" onclick="switchMainMode('lembur', this)">
+                <button type="button" class="main-mode-btn" data-mode="izin" aria-selected="false" onclick="switchMainMode('izin', this)">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Izin Pribadi</span>
+                </button>
+                <button type="button" class="main-mode-btn" data-mode="lembur" aria-selected="false" onclick="switchMainMode('lembur', this)">
                     <i class="bi bi-moon-stars"></i>
                     <span>Lembur</span>
                 </button>
@@ -673,31 +657,6 @@
 
             <!-- PANEL 1: PERIZINAN (SAKIT / IZIN PRIBADI) -->
             <div id="panelPerizinan">
-                <div class="row g-2 g-md-3 mb-4" style="max-width: 780px;">
-                    <div class="col-12 col-md-6">
-                        <button type="button" class="leave-type-card active" data-subtype="sakit" onclick="switchLeaveSubtype('sakit', this)">
-                            <span class="icon-box-soft bg-warning-subtle text-warning-emphasis" style="width: 36px; height: 36px; min-width: 36px; font-size: 1rem;">
-                                <i class="bi bi-heart-pulse"></i>
-                            </span>
-                            <div>
-                                <div class="fw-bold text-dark small">Sakit</div>
-                                <div class="text-muted" style="font-size: 0.72rem;">Wajib surat dokter</div>
-                            </div>
-                        </button>
-                    </div>
-                    <div class="col-12 col-md-6">
-                        <button type="button" class="leave-type-card" data-subtype="izin" onclick="switchLeaveSubtype('izin', this)">
-                            <span class="icon-box-soft bg-primary-subtle text-primary" style="width: 36px; height: 36px; min-width: 36px; font-size: 1rem;">
-                                <i class="bi bi-briefcase"></i>
-                            </span>
-                            <div>
-                                <div class="fw-bold text-dark small">Izin Pribadi</div>
-                                <div class="text-muted" style="font-size: 0.72rem;">Sehari atau beberapa jam</div>
-                            </div>
-                        </button>
-                    </div>
-                </div>
-
                 <!-- FORM B: SAKIT (WAJIB SURAT DOKTER) -->
                 <form id="formSakit" style="max-width: 780px;" novalidate onsubmit="submitSakitForm(event)">
                     <div class="row g-3 mb-3">
@@ -769,12 +728,12 @@
                     <div class="row g-3 mb-3 d-none" id="izinHourlyRow">
                         <div class="col-md-6 field-group">
                             <label class="form-label small fw-semibold text-dark" for="izinStartTime">Jam Mulai Izin</label>
-                            <input type="time" class="form-control form-control-sm rounded-3 py-2" id="izinStartTime" oninput="validateIzin(false)">
+                            <input type="text" class="form-control form-control-sm rounded-3 py-2" id="izinStartTime" placeholder="08:00" maxlength="5" inputmode="numeric" autocomplete="off" oninput="normalizeTimeInput(this); validateIzin(false)">
                             <div class="field-err"></div>
                         </div>
                         <div class="col-md-6 field-group">
                             <label class="form-label small fw-semibold text-dark" for="izinEndTime">Jam Selesai Izin</label>
-                            <input type="time" class="form-control form-control-sm rounded-3 py-2" id="izinEndTime" oninput="validateIzin(false)">
+                            <input type="text" class="form-control form-control-sm rounded-3 py-2" id="izinEndTime" placeholder="17:00" maxlength="5" inputmode="numeric" autocomplete="off" oninput="normalizeTimeInput(this); validateIzin(false)">
                             <div class="field-err"></div>
                         </div>
                     </div>
@@ -881,6 +840,7 @@
                 <button type="button" class="filter-pill-btn" data-filter="w" onclick="setHistoryChip('w', this)">Menunggu Persetujuan</button>
                 <button type="button" class="filter-pill-btn" data-filter="a" onclick="setHistoryChip('a', this)">Disetujui</button>
                 <button type="button" class="filter-pill-btn" data-filter="x" onclick="setHistoryChip('x', this)">Ditolak</button>
+                <button type="button" class="filter-pill-btn" data-filter="v" onclick="setHistoryChip('v', this)">Perlu Revisi</button>
             </div>
 
             <!-- Responsive Table -->
@@ -946,15 +906,15 @@
                 </div>
                 <div class="modal-body p-4 small">
                     <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
-                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">OH</span>
                         <div>
-                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
-                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                            <div class="fw-bold fs-6 text-dark">Ohim</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-2026-042</strong></div>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
-                        <span class="text-muted">Entitas &amp; Divisi</span>
-                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                        <span class="text-muted">Divisi</span>
+                        <span class="fw-semibold text-dark">IT</span>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
                         <span class="text-muted">Status Kontrak</span>
@@ -962,7 +922,7 @@
                     </div>
                     <div class="d-flex justify-content-between py-2">
                         <span class="text-muted">Atasan Langsung</span>
-                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                        <span class="fw-semibold text-dark">Kadiv IT (Rina W.)</span>
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-light px-4 py-2">
@@ -1039,8 +999,14 @@
         }
 
         function timeToMinutes(tStr) {
-            const [h, m] = tStr.split(':');
-            return Number(h) * 60 + Number(m);
+            if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(tStr)) return null;
+            const [h, m] = tStr.split(':').map(Number);
+            return h * 60 + m;
+        }
+
+        function normalizeTimeInput(input) {
+            const digits = input.value.replace(/\D/g, '').slice(0, 4);
+            input.value = digits.length > 2 ? `${digits.slice(0, 2)}:${digits.slice(2)}` : digits;
         }
 
         function toIsoDate(dObj) {
@@ -1076,6 +1042,7 @@
         };
 
         let submissions = [
+            { n: 'PL-2611-009', t: 'Izin Pribadi', c: 'Perizinan', sb: '18 Nov 2026', d: '19 Nov 2026 · 08:00–10:00', du: '2 Jam', s: 'v', r: 'Menghadiri acara keluarga.', st: 'dvnn', tm: ['18 Nov 2026, 10:15', '18 Nov 2026, 11:30', '', ''], nt: 'Mohon tambahkan alasan izin yang lebih spesifik dan sesuaikan jam selesai dengan jadwal kerja.', m: 'nov' },
             { n: 'PL-2611-008', t: 'Lembur', c: 'Lembur', sb: '16 Nov 2026', d: '17 Nov 2026', du: '3 Jam', s: 'w', r: 'Penyusunan materi dan evaluasi kelas digital malam untuk program baru.', st: 'dwnn', tm: ['16 Nov 2026, 15:40', '', '', ''], nt: '', m: 'nov' },
             { n: 'PL-2611-005', t: 'Lembur', c: 'Lembur', sb: '11 Nov 2026', d: '11 Nov 2026', du: '1 jam 40 mnt', s: 'a', r: 'Evaluasi kelas malam dan input nilai peserta.', st: 'dddd', tm: ['11 Nov 2026, 14:05', '11 Nov 2026, 15:30', '12 Nov 2026, 09:10', '12 Nov 2026, 09:10'], nt: '', m: 'nov' },
             { n: 'PL-2611-004', t: 'Izin Pribadi', c: 'Perizinan', sb: '4 Nov 2026', d: '5 Nov 2026', du: '2 Jam', s: 'x', r: 'Mengurus dokumen kendaraan di kantor Samsat.', st: 'drnn', tm: ['4 Nov 2026, 16:20', '5 Nov 2026, 08:15', '', ''], nt: 'Pengajuan ditolak karena jadwal izin bertabrakan dengan kebutuhan operasional divisi (briefing kelas pagi).', m: 'nov' },
@@ -1099,15 +1066,11 @@
         function switchMainMode(mode, btnEl) {
             document.querySelectorAll('.main-mode-btn').forEach(b => b.classList.remove('active'));
             btnEl.classList.add('active');
-            document.getElementById('panelPerizinan').classList.toggle('d-none', mode !== 'izin');
+            document.querySelectorAll('.main-mode-btn').forEach(b => b.setAttribute('aria-selected', String(b === btnEl)));
+            document.getElementById('panelPerizinan').classList.toggle('d-none', mode === 'lembur');
             document.getElementById('panelLembur').classList.toggle('d-none', mode !== 'lembur');
-        }
-
-        function switchLeaveSubtype(subtype, btnEl) {
-            document.querySelectorAll('.leave-type-card').forEach(b => b.classList.remove('active'));
-            btnEl.classList.add('active');
-            document.getElementById('formSakit').classList.toggle('d-none', subtype !== 'sakit');
-            document.getElementById('formIzin').classList.toggle('d-none', subtype !== 'izin');
+            document.getElementById('formSakit').classList.toggle('d-none', mode !== 'sakit');
+            document.getElementById('formIzin').classList.toggle('d-none', mode !== 'izin');
         }
 
         /* ===================================================================== */
@@ -1231,7 +1194,11 @@
             if (isHourlyIzin) {
                 if (!a && strict) m2 = 'Jam mulai wajib diisi.';
                 if (!b && strict) m3 = 'Jam selesai wajib diisi.';
-                if (a && b && timeToMinutes(b) <= timeToMinutes(a)) m3 = 'Jam selesai harus lebih besar daripada jam mulai.';
+                if (a && timeToMinutes(a) === null) m2 = 'Gunakan format jam 24 jam, contoh 08:00.';
+                if (b && timeToMinutes(b) === null) m3 = 'Gunakan format jam 24 jam, contoh 17:00.';
+                if (timeToMinutes(a) !== null && timeToMinutes(b) !== null && timeToMinutes(b) <= timeToMinutes(a)) {
+                    m3 = 'Jam selesai harus lebih besar daripada jam mulai.';
+                }
             }
             if (!r && strict) m4 = 'Alasan izin wajib diisi.';
 
@@ -1239,8 +1206,10 @@
             setFieldError(stEl, m2);
             setFieldError(enEl, m3);
             setFieldError(rEl, m4);
+            const startMinutes = timeToMinutes(a);
+            const endMinutes = timeToMinutes(b);
             document.getElementById('izinDurationPreview').textContent = isHourlyIzin
-                ? (a && b && timeToMinutes(b) > timeToMinutes(a) ? formatMinutes(timeToMinutes(b) - timeToMinutes(a)) : '—')
+                ? (startMinutes !== null && endMinutes !== null && endMinutes > startMinutes ? formatMinutes(endMinutes - startMinutes) : '—')
                 : '1 hari penuh';
             return !(m1 || m2 || m3 || m4);
         }
@@ -1282,11 +1251,11 @@
                         </div>
                         <div class="col-5 col-md-3">
                             <label class="form-label text-muted fw-semibold mb-1" style="font-size: 0.7rem;">Mulai</label>
-                            <input type="time" class="form-control form-control-sm bg-white rounded-3" value="${item.s}" onchange="updateLemburTime(${idx}, 's', this.value)">
+                            <input type="text" class="form-control form-control-sm bg-white rounded-3" value="${item.s}" placeholder="17:00" maxlength="5" inputmode="numeric" autocomplete="off" oninput="normalizeTimeInput(this)" onchange="updateLemburTime(${idx}, 's', this.value)">
                         </div>
                         <div class="col-5 col-md-3">
                             <label class="form-label text-muted fw-semibold mb-1" style="font-size: 0.7rem;">Selesai</label>
-                            <input type="time" class="form-control form-control-sm bg-white rounded-3" value="${item.e}" onchange="updateLemburTime(${idx}, 'e', this.value)">
+                            <input type="text" class="form-control form-control-sm bg-white rounded-3" value="${item.e}" placeholder="19:00" maxlength="5" inputmode="numeric" autocomplete="off" oninput="normalizeTimeInput(this)" onchange="updateLemburTime(${idx}, 'e', this.value)">
                         </div>
                         <div class="col-2 col-md-2 d-flex align-items-center justify-content-end gap-2">
                             <span class="fw-bold text-primary small text-nowrap lembur-row-dur"></span>
@@ -1337,8 +1306,14 @@
                 if (!item.s || !item.e) {
                     if (strict) err = 'Jam mulai dan jam selesai wajib diisi.';
                 } else {
-                    diff = timeToMinutes(item.e) - timeToMinutes(item.s);
-                    if (diff <= 0) err = 'Jam selesai harus lebih besar daripada jam mulai.';
+                    const startMinutes = timeToMinutes(item.s);
+                    const endMinutes = timeToMinutes(item.e);
+                    if (startMinutes === null || endMinutes === null) {
+                        err = 'Gunakan format jam 24 jam, contoh 17:00.';
+                    } else {
+                        diff = endMinutes - startMinutes;
+                        if (diff <= 0) err = 'Jam selesai harus lebih besar daripada jam mulai.';
+                    }
                 }
                 rowEl.querySelector('.lembur-row-dur').textContent = diff > 0 ? formatMinutes(diff) : '—';
                 setFieldError(rowEl, err);
@@ -1543,5 +1518,6 @@
             updateKpiCounters();
         });
     </script>
+    <script src="resign-nav.js"></script>
 </body>
 </html>

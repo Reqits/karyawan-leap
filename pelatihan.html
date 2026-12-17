@@ -446,7 +446,7 @@
                 <span class="brand-title fw-bold text-dark" style="font-size: 1.06rem; letter-spacing: -0.2px;">Leap Surabaya</span>
             </a>
 
-            <!-- Right: Role Switcher Dropdown + User Profile ('CA' Coba Akun / Karyawan) -->
+            <!-- Right: Role Switcher Dropdown + User Profile ('OH' Ohim / Karyawan) -->
             <div class="d-flex align-items-center gap-3">
                 <div class="dropdown">
                     <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
@@ -474,42 +474,23 @@
                         </a>
                     </div>
                 </div>
-                <!-- Role Switcher Dropdown -->
                 <div class="dropdown">
-                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
-                        <i class="bi bi-person text-secondary"></i>
+                    <button type="button" class="role-switcher-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Berpindah mode peran">
+                        <i class="bi bi-person text-secondary" aria-hidden="true"></i>
                         <span>Karyawan</span>
-                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 215px;">
-                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
-                        <li>
-                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="pelatihan.html">
-                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
-                                <i class="bi bi-check2"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
-                                <i class="bi bi-shield-check text-primary"></i>
-                                <span>Kadiv HRD</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
-                                <i class="bi bi-person-plus text-success"></i>
-                                <span>Rekrutmen &amp; Onboarding</span>
-                            </a>
-                        </li>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li><a class="dropdown-item active" href="index.html"><i class="bi bi-person text-primary me-2"></i>Karyawan</a></li>
+                        <li><a class="dropdown-item" href="pic.html"><i class="bi bi-person-badge-fill text-primary me-2"></i>PIC — Tugas PIC</a></li>
                     </ul>
                 </div>
 
-                <!-- User Profile Avatar + Name & Role Dropdown ('CA' + 'Coba Akun / Karyawan ▾') -->
+                <!-- User Profile Avatar + Name & Role Dropdown ('OH' + 'Ohim / Karyawan ▾') -->
                 <div class="dropdown">
                     <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="user-avatar-soft">CA</span>
+                        <span class="user-avatar-soft">OH</span>
                         <div class="lh-sm d-none d-sm-block">
-                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Ohim</div>
                             <div class="text-muted" style="font-size: 0.73rem;">Karyawan</div>
                         </div>
                         <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
@@ -517,8 +498,8 @@
 
                     <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
                         <li class="px-3 py-2 border-bottom mb-1">
-                            <div class="fw-bold small text-dark">Coba Akun</div>
-                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                            <div class="fw-bold small text-dark">Ohim</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-2026-042 &bull; Karyawan</div>
                         </li>
                         <li>
                             <a class="dropdown-item small py-2" href="profil.html">
@@ -583,6 +564,12 @@
                         <a class="nav-link" href="sop.html">
                             <i class="bi bi-journal-bookmark"></i>
                             <span>SOP &amp; Dokumen</span>
+                        </a>
+                    </li>
+                    <li class="nav-item d-none" data-resign-nav>
+                        <a class="nav-link" href="resign.html">
+                            <i class="bi bi-box-arrow-left"></i>
+                            <span>Resign</span>
                         </a>
                     </li>
                 </ul>
@@ -863,10 +850,20 @@
 
                         <div class="mb-3">
                             <label for="inputSkemaPembiayaan" class="form-label fw-semibold">Skema Pembiayaan <span class="text-danger">*</span></label>
-                            <select id="inputSkemaPembiayaan" class="form-select rounded-3" required>
+                            <select id="inputSkemaPembiayaan" class="form-select rounded-3" onchange="toggleSubsidyFields()" required>
                                 <option value="Mandiri" selected>Mandiri</option>
                                 <option value="Bersubsidi">Bersubsidi</option>
                             </select>
+                        </div>
+
+                        <div id="subsidyFields" class="mb-3 d-none">
+                            <label for="inputPersentaseSubsidi" class="form-label fw-semibold">Persentase Subsidi <span class="text-danger">*</span></label>
+                            <select id="inputPersentaseSubsidi" class="form-select rounded-3">
+                                <option value="50" selected>50%</option>
+                                <option value="75">75%</option>
+                                <option value="100">100%</option>
+                            </select>
+                            <div class="text-muted mt-1" style="font-size: 0.72rem;">Persentase subsidi akan ditinjau oleh HR saat pengajuan diproses.</div>
                         </div>
 
                         <!-- Row 6: Manfaat Pelatihan -->
@@ -1053,15 +1050,15 @@
                 </div>
                 <div class="modal-body p-4 small">
                     <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
-                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">OH</span>
                         <div>
-                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
-                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                            <div class="fw-bold fs-6 text-dark">Ohim</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-2026-042</strong></div>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
-                        <span class="text-muted">Entitas &amp; Divisi</span>
-                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                        <span class="text-muted">Divisi</span>
+                        <span class="fw-semibold text-dark">IT</span>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
                         <span class="text-muted">Status Kontrak</span>
@@ -1069,7 +1066,7 @@
                     </div>
                     <div class="d-flex justify-content-between py-2">
                         <span class="text-muted">Atasan Langsung</span>
-                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                        <span class="fw-semibold text-dark">Kadiv IT (Rina W.)</span>
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-light px-4 py-2">
@@ -1088,7 +1085,7 @@
                 <div class="modal-header border-bottom px-4 py-3">
                     <div>
                         <h5 class="modal-title fw-bold fs-6 mb-0">Direktori Karyawan LEAP Surabaya</h5>
-                        <small class="text-muted">Informasi kontak tim lintas entitas MIM &amp; MUM</small>
+                        <small class="text-muted">Informasi kontak tim lintas divisi IT, BUSDEV, dan MARKETING</small>
                     </div>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
@@ -1099,27 +1096,23 @@
                                 <tr>
                                     <th class="ps-3 py-2">Nama</th>
                                     <th class="py-2">Divisi / Jabatan</th>
-                                    <th class="py-2">Entitas</th>
                                     <th class="pe-3 py-2">Email Kantor</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td class="ps-3 py-2 fw-bold text-dark">Coba Akun</td>
-                                    <td>Program &amp; Digital Mentor</td>
-                                    <td><span class="badge rounded-pill badge-soft-primary">MIM</span></td>
-                                    <td class="pe-3 text-muted">coba.akun@leapsurabaya.sch.id</td>
+                                    <td class="ps-3 py-2 fw-bold text-dark">Ohim</td>
+                                    <td>IT Support</td>
+                                    <td class="pe-3 text-muted">ohim@leapsurabaya.sch.id</td>
                                 </tr>
                                 <tr>
                                     <td class="ps-3 py-2 fw-bold text-dark">Rina Wijaya</td>
-                                    <td>Kadiv Akademik &amp; Bahasa</td>
-                                    <td><span class="badge rounded-pill badge-soft-primary">MIM</span></td>
+                                    <td>Kadiv IT</td>
                                     <td class="pe-3 text-muted">rina.w@leapsurabaya.sch.id</td>
                                 </tr>
                                 <tr>
                                     <td class="ps-3 py-2 fw-bold text-dark">Zumrotul Fatma Rahmayanti</td>
-                                    <td>HR &amp; General Affairs</td>
-                                    <td><span class="badge rounded-pill badge-soft-primary">MIM</span></td>
+                                    <td>Marketing Specialist</td>
                                     <td class="pe-3 text-muted">rahma@leapsurabaya.sch.id</td>
                                 </tr>
                             </tbody>
@@ -1187,7 +1180,7 @@
                 id: 'hrd_01',
                 name: 'Pelatihan Keselamatan & Kesiapsiagaan Kerja',
                 batch: 'Batch Q4 Akademik',
-                division: 'Seluruh Divisi MIM',
+                division: 'Seluruh Divisi',
                 category: 'Soft Skill',
                 assignedRole: 'Kadiv HRD',
                 assignedBy: 'Hendra Wijaya',
@@ -1207,9 +1200,9 @@
                 id: 'hrd_02',
                 name: 'Workshop Implementasi Sistem Absensi Baru',
                 batch: 'Batch Migrasi Sistem',
-                division: 'Akademik & Digital',
+                division: 'IT',
                 category: 'Technical Skill',
-                assignedRole: 'Kadiv Akademik',
+                assignedRole: 'Kadiv IT',
                 assignedBy: 'Rina Wijaya',
                 organizer: 'Mekari University',
                 method: 'Online',
@@ -1270,11 +1263,11 @@
                 reportSubmitted: false,
                 status: 'Menunggu Approval',
                 stageHint: 'Tahap 2/4: Persetujuan Atasan',
-                notes: 'Pengajuan telah dikirim dan saat ini menunggu peninjauan oleh Kadiv Akademik (Rina W.).',
+                notes: 'Pengajuan telah dikirim dan saat ini menunggu peninjauan oleh Kadiv IT (Rina W.).',
                 rejectionReason: '',
                 timeline: [
-                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '12 Nov 2026, 09:20 WIB' },
-                    { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu tinjauan kebutuhan & relevansi oleh Kadiv Akademik', state: 'waiting', date: 'Sedang ditinjau' },
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Ohim', state: 'done', date: '12 Nov 2026, 09:20 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu tinjauan kebutuhan & relevansi oleh Kadiv IT', state: 'waiting', date: 'Sedang ditinjau' },
                     { step: 3, label: 'Persetujuan HR', desc: 'Pemeriksaan kebijakan & pagu pelatihan oleh HR', state: 'pending', date: '-' },
                     { step: 4, label: 'Keputusan Akhir', desc: 'Penetapan status akhir pengajuan', state: 'pending', date: '-' }
                 ]
@@ -1294,18 +1287,18 @@
                 period: 'November 2026',
                 cost: 2400000,
                 link: 'https://ets-partner.id/toefl-instructor-bootcamp',
-                reason: 'Meningkatkan standar evaluasi skor TOEFL ITP siswa kelas persiapan studi luar negeri di divisi Akademik MIM.',
+                reason: 'Meningkatkan kompetensi pengembangan pembelajaran digital untuk mendukung kebutuhan divisi IT.',
                 benefit: 'Penguasaan rubrik penilaian listening & structure terkini serta sesi sharing 90 menit bagi seluruh pengajar bahasa Inggris LEAP.',
                 fundingScheme: 'Menunggu keputusan HR',
                 reimbalancePlan: 'Adakan sesi sharing 90 menit tentang rubrik listening dan structure untuk seluruh pengajar bahasa Inggris LEAP.',
                 reportSubmitted: false,
                 status: 'Sedang Ditinjau',
                 stageHint: 'Tahap 3/4: Persetujuan HR',
-                notes: 'Disetujui oleh Kadiv Akademik (Rina W.) pada 15 Nov 2026. Saat ini sedang diperiksa oleh HR untuk skema subsidi pelatihan.',
+                notes: 'Disetujui oleh Kadiv IT (Rina W.) pada 15 Nov 2026. Saat ini sedang diperiksa oleh HR untuk skema subsidi pelatihan.',
                 rejectionReason: '',
                 timeline: [
-                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '14 Nov 2026, 11:10 WIB' },
-                    { step: 2, label: 'Persetujuan Atasan', desc: 'Disetujui Kadiv Akademik (Rina W.)', state: 'done', date: '15 Nov 2026, 15:40 WIB' },
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Ohim', state: 'done', date: '14 Nov 2026, 11:10 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Disetujui Kadiv IT (Rina W.)', state: 'done', date: '15 Nov 2026, 15:40 WIB' },
                     { step: 3, label: 'Persetujuan HR', desc: 'HR memeriksa kesesuaian anggaran & kebijakan ikatan dinas', state: 'current', date: 'Sedang ditinjau' },
                     { step: 4, label: 'Keputusan Akhir', desc: 'Menunggu pengesahan akhir', state: 'pending', date: '-' }
                 ]
@@ -1332,11 +1325,11 @@
                 reportSubmitted: false,
                 status: 'Disetujui',
                 stageHint: 'Tahap 4/4: Selesai',
-                notes: 'Disetujui penuh oleh Kadiv Akademik dan HR (Subsidi 100%). Sertifikat kelulusan telah diverifikasi.',
+                notes: 'Disetujui penuh oleh Kadiv IT dan HR (Subsidi 100%). Sertifikat kelulusan telah diverifikasi.',
                 rejectionReason: '',
                 timeline: [
-                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '20 Okt 2026, 10:05 WIB' },
-                    { step: 2, label: 'Persetujuan Atasan', desc: 'Disetujui Kadiv Akademik (Rina W.)', state: 'done', date: '22 Okt 2026, 14:15 WIB' },
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Ohim', state: 'done', date: '20 Okt 2026, 10:05 WIB' },
+                    { step: 2, label: 'Persetujuan Atasan', desc: 'Disetujui Kadiv IT (Rina W.)', state: 'done', date: '22 Okt 2026, 14:15 WIB' },
                     { step: 3, label: 'Persetujuan HR', desc: 'Disetujui HR — Skema Subsidi Penuh 100%', state: 'done', date: '25 Okt 2026, 11:30 WIB' },
                     { step: 4, label: 'Keputusan Akhir', desc: 'Pengajuan dinyatakan Disetujui', state: 'done', date: '25 Okt 2026, 11:30 WIB' }
                 ]
@@ -1366,7 +1359,7 @@
                 notes: 'Keputusan HR & Atasan pada 19 Sep 2026: Dialihkan ke program pelatihan internal di Surabaya.',
                 rejectionReason: 'Pelaksanaan berlangsung di luar kota (Jakarta) pada hari efektif mengajar dan melebihi pagu anggaran pelatihan triwulan ini. Karyawan disarankan mengikuti pelatihan serupa yang diselenggarakan di Surabaya atau secara Online.',
                 timeline: [
-                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '15 Sep 2026, 13:45 WIB' },
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Ohim', state: 'done', date: '15 Sep 2026, 13:45 WIB' },
                     { step: 2, label: 'Persetujuan Atasan', desc: 'Catatan Atasan: Jadwal bentrok dengan pekan evaluasi kelas', state: 'done', date: '17 Sep 2026, 16:00 WIB' },
                     { step: 3, label: 'Persetujuan HR', desc: 'Ditolak oleh HR berdasarkan evaluasi anggaran & jadwal operasional', state: 'rejected', date: '19 Sep 2026, 11:20 WIB' },
                     { step: 4, label: 'Keputusan Akhir', desc: 'Pengajuan dinyatakan Ditolak', state: 'rejected', date: '19 Sep 2026, 11:20 WIB' }
@@ -1877,7 +1870,10 @@
                     document.getElementById('inputEstimasiBiaya').value = existing.cost;
                     document.getElementById('inputLinkPelatihan').value = existing.link === '-' ? '' : existing.link;
                     document.getElementById('inputAlasanPengajuan').value = existing.reason;
-                    document.getElementById('inputSkemaPembiayaan').value = existing.fundingScheme || 'Mandiri';
+                    const isSubsidized = String(existing.fundingScheme || '').includes('Subsidi');
+                    document.getElementById('inputSkemaPembiayaan').value = isSubsidized ? 'Bersubsidi' : 'Mandiri';
+                    const subsidyMatch = String(existing.fundingScheme || '').match(/(\d+)%/);
+                    document.getElementById('inputPersentaseSubsidi').value = subsidyMatch ? subsidyMatch[1] : '50';
                     document.getElementById('inputManfaatPelatihan').value = existing.benefit;
                     document.getElementById('inputRencanaPengimbasan').value = existing.reimbalancePlan || '';
                 }
@@ -1887,6 +1883,8 @@
                 document.getElementById('inputMetodePelatihan').value = 'Online';
                 document.getElementById('inputEstimasiBiaya').value = '';
             }
+
+            toggleSubsidyFields();
 
             const modalEl = document.getElementById('modalFormPelatihan');
             const modalBody = modalEl.querySelector('.modal-body');
@@ -1909,9 +1907,16 @@
                 link: document.getElementById('inputLinkPelatihan').value.trim(),
                 reason: document.getElementById('inputAlasanPengajuan').value.trim(),
                 fundingScheme: document.getElementById('inputSkemaPembiayaan').value,
+                subsidyPercent: document.getElementById('inputPersentaseSubsidi').value,
                 benefit: document.getElementById('inputManfaatPelatihan').value.trim(),
                 reimbalancePlan: document.getElementById('inputRencanaPengimbasan').value.trim()
             };
+        }
+
+        function toggleSubsidyFields() {
+            const isSubsidized = document.getElementById('inputSkemaPembiayaan').value === 'Bersubsidi';
+            document.getElementById('subsidyFields').classList.toggle('d-none', !isSubsidized);
+            document.getElementById('inputPersentaseSubsidi').required = isSubsidized;
         }
 
         function handleSaveDraftTraining() {
@@ -1946,7 +1951,9 @@
                 link: vals.link || '-',
                 reason: vals.reason || '-',
                 benefit: vals.benefit || '-',
-                fundingScheme: vals.fundingScheme || 'Mandiri',
+                fundingScheme: vals.fundingScheme === 'Bersubsidi'
+                    ? `Subsidi Perusahaan ${vals.subsidyPercent}%`
+                    : 'Mandiri',
                 reimbalancePlan: vals.reimbalancePlan || '-',
                 status: 'Draft',
                 stageHint: 'Belum dikirim (Draft)',
@@ -2023,14 +2030,16 @@
                 link: vals.link || '-',
                 reason: vals.reason,
                 benefit: vals.benefit,
-                fundingScheme: vals.fundingScheme,
+                fundingScheme: vals.fundingScheme === 'Bersubsidi'
+                    ? `Subsidi Perusahaan ${vals.subsidyPercent}%`
+                    : 'Mandiri',
                 reimbalancePlan: vals.reimbalancePlan,
                 status: 'Menunggu Approval',
                 stageHint: 'Tahap 2/4: Persetujuan Atasan',
                 notes: 'Pengajuan berhasil dikirim dan sedang menunggu peninjauan dari Atasan Divisi.',
                 rejectionReason: '',
                 timeline: [
-                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Coba Akun', state: 'done', date: '18 Nov 2026, 15:32 WIB' },
+                    { step: 1, label: 'Pengajuan Dikirim', desc: 'Formulir pengajuan dikirim oleh Ohim', state: 'done', date: '18 Nov 2026, 15:32 WIB' },
                     { step: 2, label: 'Persetujuan Atasan', desc: 'Menunggu tinjauan kebutuhan & relevansi oleh Atasan Divisi', state: 'waiting', date: 'Sedang ditinjau' },
                     { step: 3, label: 'Persetujuan HR', desc: 'Pemeriksaan kebijakan pelatihan oleh HR', state: 'pending', date: '-' },
                     { step: 4, label: 'Keputusan Akhir', desc: 'Penetapan status akhir pengajuan', state: 'pending', date: '-' }
@@ -2149,23 +2158,17 @@
                 <div class="row g-3 mb-3">
                     <div class="col-md-6">
                         <div class="fw-bold text-dark mb-1">Alasan Pengajuan</div>
-                        <div class="p-2.5 rounded-3 border bg-white text-secondary h-100" style="line-height: 1.55;">${item.reason}</div>
+                        <div class="p-3 rounded-3 border bg-white text-secondary h-100 text-break" style="line-height: 1.55;">${item.reason}</div>
                     </div>
                     <div class="col-md-6">
                         <div class="fw-bold text-dark mb-1">Manfaat Pelatihan</div>
-                        <div class="p-2.5 rounded-3 border bg-white text-secondary h-100" style="line-height: 1.55;">${item.benefit}</div>
+                        <div class="p-3 rounded-3 border bg-white text-secondary h-100 text-break" style="line-height: 1.55;">${item.benefit}</div>
                     </div>
                 </div>
 
                 <div class="mb-3">
                     <div class="fw-bold text-dark mb-1">Rencana Pengimbasan</div>
-                    <div class="p-2.5 rounded-3 border bg-white text-secondary" style="line-height: 1.55;">${item.reimbalancePlan || '-'}</div>
-                </div>
-
-                <!-- Catatan Atasan / HR -->
-                <div class="p-3 rounded-3 border bg-primary-subtle border-primary-subtle mb-3">
-                    <div class="fw-bold text-dark mb-1"><i class="bi bi-chat-left-text-fill text-primary me-1"></i>Catatan dari Atasan / HR</div>
-                    <p class="text-dark mb-0" style="font-size: 0.79rem; line-height: 1.5;">${item.notes}</p>
+                    <div class="p-3 rounded-3 border bg-white text-secondary text-break" style="line-height: 1.55;">${item.reimbalancePlan || '-'}</div>
                 </div>
 
                 <!-- Progress Persetujuan (4 Tahap) -->
@@ -2203,5 +2206,6 @@
             updateAssignmentBadge();
         });
     </script>
+    <script src="resign-nav.js"></script>
 </body>
 </html>

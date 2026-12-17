@@ -226,36 +226,11 @@
         .badge-soft-secondary { background-color: #f1f5f9; color: #475569; font-weight: 600; font-size: 0.7rem; padding: 0.28rem 0.62rem; }
 
         /* ===================================================================== */
-        /* 5. FILE ICONS & FAVORITE BUTTON                                      */
+        /* 5. FILE ICONS                                                        */
         /* ===================================================================== */
         .file-badge-pdf  { background-color: #fee2e2; color: #dc2626; }
         .file-badge-docx { background-color: #dbeafe; color: #2563eb; }
         .file-badge-xlsx { background-color: #dcfce7; color: #16a34a; }
-
-        .fav-star-btn {
-            border: 1px solid transparent;
-            background: transparent;
-            color: #94a3b8;
-            width: 30px;
-            height: 30px;
-            border-radius: 0.5rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.15s ease;
-            flex-shrink: 0;
-        }
-
-        .fav-star-btn:hover {
-            background-color: #fef9c3;
-            color: #ca8a04;
-        }
-
-        .fav-star-btn.is-fav {
-            color: #eab308;
-            background-color: #fefce8;
-            border-color: #fef08a;
-        }
 
         /* ===================================================================== */
         /* 6. TABLE, PREVIEW PAPER & VERSION TIMELINE                            */
@@ -345,7 +320,7 @@
                 </div>
             </a>
 
-            <!-- Right: Role Switcher Dropdown + User Profile ('CA' Coba Akun / Karyawan) -->
+            <!-- Right: Role Switcher Dropdown + User Profile ('OH' Ohim / Karyawan) -->
             <div class="d-flex align-items-center gap-3">
                 <div class="dropdown">
                     <button type="button" class="notification-btn position-relative" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifikasi">
@@ -374,39 +349,21 @@
                     </div>
                 </div>
                 <div class="dropdown">
-                    <button type="button" class="role-switcher-btn" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Ganti Peran Portal">
-                        <i class="bi bi-person text-secondary"></i>
+                    <button type="button" class="role-switcher-btn dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false" title="Berpindah mode peran">
+                        <i class="bi bi-person text-secondary" aria-hidden="true"></i>
                         <span>Karyawan</span>
-                        <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.65rem;"></i>
                     </button>
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm border rounded-3 mt-2 py-1.5" style="min-width: 210px;">
-                        <li class="px-3 py-1 text-muted fw-semibold" style="font-size: 0.7rem; letter-spacing: 0.3px;">PILIH PERAN PORTAL</li>
-                        <li>
-                            <a class="dropdown-item small py-2 active d-flex align-items-center justify-content-between" href="sop.html">
-                                <span><i class="bi bi-person-badge me-2"></i>Karyawan</span>
-                                <i class="bi bi-check2"></i>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="dashboard-kadiv-hrd.html">
-                                <i class="bi bi-shield-check text-primary"></i>
-                                <span>Kadiv HRD</span>
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item small py-2 d-flex align-items-center gap-2" href="rekrutmen-onboarding.html">
-                                <i class="bi bi-person-plus text-success"></i>
-                                <span>Rekrutmen &amp; Onboarding</span>
-                            </a>
-                        </li>
+                    <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
+                        <li><a class="dropdown-item active" href="index.html"><i class="bi bi-person text-primary me-2"></i>Karyawan</a></li>
+                        <li><a class="dropdown-item" href="pic.html"><i class="bi bi-person-badge-fill text-primary me-2"></i>PIC — Tugas PIC</a></li>
                     </ul>
                 </div>
 
                 <div class="dropdown">
                     <button type="button" class="btn btn-link text-decoration-none p-0 d-flex align-items-center gap-2 text-start border-0 shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
-                        <span class="user-avatar-soft">CA</span>
+                        <span class="user-avatar-soft">OH</span>
                         <div class="lh-sm d-none d-sm-block">
-                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Coba Akun</div>
+                            <div class="fw-bold text-dark" style="font-size: 0.86rem;">Ohim</div>
                             <div class="text-muted" style="font-size: 0.74rem;">Karyawan</div>
                         </div>
                         <i class="bi bi-caret-down-fill text-secondary ms-1" style="font-size: 0.68rem;"></i>
@@ -414,8 +371,8 @@
 
                     <ul class="dropdown-menu dropdown-menu-end shadow border rounded-3 mt-2 py-2" style="min-width: 215px;">
                         <li class="px-3 py-2 border-bottom mb-1">
-                            <div class="fw-bold small text-dark">Coba Akun</div>
-                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-MIM-2026-042 &bull; Karyawan</div>
+                            <div class="fw-bold small text-dark">Ohim</div>
+                            <div class="text-muted" style="font-size: 0.73rem;">LEAP-2026-042 &bull; Karyawan</div>
                         </li>
                         <li>
                             <a class="dropdown-item small py-2" href="profil.html">
@@ -482,6 +439,12 @@
                             <span>SOP &amp; Dokumen</span>
                         </a>
                     </li>
+                    <li class="nav-item d-none" data-resign-nav>
+                        <a class="nav-link" href="resign.html">
+                            <i class="bi bi-box-arrow-left"></i>
+                            <span>Resign</span>
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -500,7 +463,7 @@
                 <p class="text-muted small mb-0">Temukan dan akses berbagai SOP, kebijakan, serta dokumen perusahaan yang dibutuhkan untuk mendukung pekerjaan Anda.</p>
             </div>
             <span class="badge bg-white text-dark border rounded-pill px-3 py-2 fw-medium shadow-sm" style="font-size: 0.78rem;">
-                <i class="bi bi-shield-lock text-primary me-1.5"></i>Akses Karyawan &bull; Divisi MIM
+                <i class="bi bi-shield-lock text-primary me-1.5"></i>Akses Karyawan &bull; Divisi IT
             </span>
         </section>
 
@@ -542,8 +505,8 @@
             </div>
 
             <!-- Search, Filter & Sort Toolbar -->
-            <div class="row g-2 mb-3">
-                <div class="col-12 col-lg-4">
+            <div class="row g-2 mb-3 align-items-center">
+                <div class="col-12 col-md-8">
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
                             <i class="bi bi-search"></i>
@@ -551,40 +514,12 @@
                         <input type="search" id="docSearchInput" class="form-control bg-light border-start-0 rounded-end-3 shadow-none" placeholder="Cari nama dokumen atau kata kunci..." oninput="renderDocumentTable()">
                     </div>
                 </div>
-                <div class="col-6 col-md-3 col-lg-2">
-                    <select id="filterCategory" class="form-select form-select-sm bg-light rounded-3" aria-label="Filter Kategori" onchange="renderDocumentTable()">
-                        <option value="all">Semua Kategori</option>
-                        <option value="SOP Perusahaan">SOP Perusahaan</option>
-                        <option value="Peraturan Perusahaan">Peraturan Perusahaan</option>
-                        <option value="Panduan Kerja">Panduan Kerja</option>
-                        <option value="Formulir">Formulir</option>
-                        <option value="Dokumen HR">Dokumen HR</option>
-                        <option value="Dokumen Divisi">Dokumen Divisi</option>
-                    </select>
-                </div>
-                <div class="col-6 col-md-3 col-lg-2">
-                    <select id="filterDivision" class="form-select form-select-sm bg-light rounded-3" aria-label="Filter Divisi" onchange="renderDocumentTable()">
-                        <option value="all">Semua Divisi</option>
-                        <option value="Semua Divisi">Umum (Lintas Divisi)</option>
-                        <option value="Akademik & Digital (MIM)">Akademik &amp; Digital (MIM)</option>
-                        <option value="Operasional (MUM)">Operasional (MUM)</option>
-                        <option value="HR & GA">HR &amp; GA</option>
-                    </select>
-                </div>
-                <div class="col-6 col-md-3 col-lg-2">
-                    <select id="filterFormat" class="form-select form-select-sm bg-light rounded-3" aria-label="Filter Format" onchange="renderDocumentTable()">
-                        <option value="all">Semua Format</option>
-                        <option value="PDF">PDF</option>
-                        <option value="DOCX">DOCX</option>
-                        <option value="XLSX">XLSX</option>
-                    </select>
-                </div>
-                <div class="col-6 col-md-3 col-lg-2">
+                <div class="col-12 col-md-4">
                     <select id="sortDocs" class="form-select form-select-sm bg-light rounded-3" aria-label="Urutkan Dokumen" onchange="renderDocumentTable()">
-                        <option value="newest">Terbaru Diperbarui</option>
-                        <option value="oldest">Terlama Diperbarui</option>
-                        <option value="az">Nama (A – Z)</option>
-                        <option value="za">Nama (Z – A)</option>
+                        <option value="newest">Terbaru</option>
+                        <option value="oldest">Terlama</option>
+                        <option value="az">Nama A – Z</option>
+                        <option value="za">Nama Z – A</option>
                     </select>
                 </div>
             </div>
@@ -594,14 +529,10 @@
                 <table class="table table-leap align-middle mb-0">
                     <thead>
                         <tr>
-                            <th style="width: 36px;"></th>
                             <th>Nama Dokumen</th>
                             <th>Kategori</th>
                             <th>Divisi Terkait</th>
-                            <th>Format</th>
-                            <th>Ukuran</th>
                             <th>Diperbarui</th>
-                            <th>Versi</th>
                             <th class="text-end">Aksi</th>
                         </tr>
                     </thead>
@@ -633,15 +564,15 @@
                 </div>
                 <div class="modal-body p-4 small">
                     <div class="d-flex align-items-center gap-3 p-3 rounded-3 bg-light border mb-3">
-                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">CA</span>
+                        <span class="user-avatar-soft" style="width: 46px; height: 46px; font-size: 1rem;">OH</span>
                         <div>
-                            <div class="fw-bold fs-6 text-dark">Coba Akun</div>
-                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-MIM-2026-042</strong></div>
+                            <div class="fw-bold fs-6 text-dark">Ohim</div>
+                            <div class="text-muted">Karyawan &bull; LEAP ID: <strong>LEAP-2026-042</strong></div>
                         </div>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
-                        <span class="text-muted">Entitas &amp; Divisi</span>
-                        <span class="fw-semibold text-dark">MIM &bull; Akademik &amp; Digital</span>
+                        <span class="text-muted">Divisi</span>
+                        <span class="fw-semibold text-dark">IT</span>
                     </div>
                     <div class="d-flex justify-content-between py-2 border-bottom">
                         <span class="text-muted">Status Kontrak</span>
@@ -649,7 +580,7 @@
                     </div>
                     <div class="d-flex justify-content-between py-2">
                         <span class="text-muted">Atasan Langsung</span>
-                        <span class="fw-semibold text-dark">Kadiv Akademik (Rina W.)</span>
+                        <span class="fw-semibold text-dark">Kadiv IT (Rina W.)</span>
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-light px-4 py-2">
@@ -687,6 +618,7 @@
         const DOCUMENTS = [
             {
                 id: 'DOC-001',
+                link: 'https://example.com/sop/DOC-001',
                 title: 'SOP Absensi, Kehadiran & Keterlambatan Karyawan',
                 category: 'SOP Perusahaan',
                 division: 'Semua Divisi',
@@ -711,6 +643,7 @@
             },
             {
                 id: 'DOC-002',
+                link: 'https://example.com/sop/DOC-002',
                 title: 'Peraturan Perusahaan & Kode Etik Karyawan 2026',
                 category: 'Peraturan Perusahaan',
                 division: 'Semua Divisi',
@@ -733,6 +666,7 @@
             },
             {
                 id: 'DOC-003',
+                link: 'https://example.com/sop/DOC-003',
                 title: 'SOP Pengajuan Cuti, Izin Sakit & Lembur',
                 category: 'SOP Perusahaan',
                 division: 'Semua Divisi',
@@ -755,6 +689,7 @@
             },
             {
                 id: 'DOC-004',
+                link: 'https://example.com/sop/DOC-004',
                 title: 'Panduan Pengisian Self-Assessment Penilaian KPI',
                 category: 'Panduan Kerja',
                 division: 'Semua Divisi',
@@ -776,15 +711,16 @@
             },
             {
                 id: 'DOC-005',
+                link: 'https://example.com/sop/DOC-005',
                 title: 'Formulir Berita Acara Serah Terima Inventaris IT',
                 category: 'Formulir',
-                division: 'HR & GA',
+                division: 'IT',
                 format: 'DOCX',
                 size: '420 KB',
                 publishedAt: '2025-06-12',
                 updatedAt: '2026-09-14',
                 version: 'v1.4',
-                publisher: 'General Affairs & IT Support',
+                publisher: 'IT Support',
                 tag: '',
                 description: 'Template resmi serah terima perangkat laptop, headset kelas digital, dan aset kantor lainnya untuk karyawan baru maupun pengembalian aset.',
                 previewSections: [
@@ -796,15 +732,16 @@
             },
             {
                 id: 'DOC-006',
+                link: 'https://example.com/sop/DOC-006',
                 title: 'Template Laporan Evaluasi & Kehadiran Kelas Digital',
                 category: 'Formulir',
-                division: 'Akademik & Digital (MIM)',
+                division: 'IT',
                 format: 'XLSX',
                 size: '615 KB',
                 publishedAt: '2026-02-01',
                 updatedAt: '2026-11-10',
                 version: 'v2.1',
-                publisher: 'Kadiv Akademik & Digital (MIM)',
+                publisher: 'Kadiv IT',
                 tag: 'Baru',
                 description: 'Spreadsheet rekapitulasi nilai evaluasi bulanan, persentase kehadiran peserta kelas, serta catatan perkembangan pembelajaran.',
                 previewSections: [
@@ -816,15 +753,16 @@
             },
             {
                 id: 'DOC-007',
+                link: 'https://example.com/sop/DOC-007',
                 title: 'SOP Penyelenggaraan Kelas Hybrid & Modul Digital',
                 category: 'Dokumen Divisi',
-                division: 'Akademik & Digital (MIM)',
+                division: 'IT',
                 format: 'PDF',
                 size: '1,7 MB',
                 publishedAt: '2025-08-20',
                 updatedAt: '2026-10-05',
                 version: 'v2.0',
-                publisher: 'Kadiv Akademik & Digital (MIM)',
+                publisher: 'Kadiv IT',
                 tag: '',
                 description: 'Standar persiapan ruang kelas, pengecekan perangkat audio-visual sebelum sesi dimulai, dan unggah rekaman materi ke LMS internal.',
                 previewSections: [
@@ -836,6 +774,7 @@
             },
             {
                 id: 'DOC-008',
+                link: 'https://example.com/sop/DOC-008',
                 title: 'Kebijakan Pengajuan Pelatihan & Ikatan Dinas Kompetensi',
                 category: 'Dokumen HR',
                 division: 'Semua Divisi',
@@ -856,15 +795,16 @@
             },
             {
                 id: 'DOC-009',
+                link: 'https://example.com/sop/DOC-009',
                 title: 'Panduan Klaim Reimbursement Biaya Operasional & Perjalanan',
                 category: 'Dokumen HR',
-                division: 'HR & GA',
+                division: 'BUSDEV',
                 format: 'DOCX',
                 size: '530 KB',
                 publishedAt: '2025-09-02',
                 updatedAt: '2026-08-19',
                 version: 'v1.3',
-                publisher: 'Finance & HRGA',
+                publisher: 'Finance & BUSDEV',
                 tag: '',
                 description: 'Tata cara pengumpulan bukti kuitansi resmi, batas waktu pengajuan klaim bulanan, dan format rincian biaya operasional lapangan.',
                 previewSections: [
@@ -876,15 +816,16 @@
             },
             {
                 id: 'DOC-010',
+                link: 'https://example.com/sop/DOC-010',
                 title: 'SOP Penerimaan Siswa Baru & Koordinasi Jadwal Operasional',
                 category: 'Dokumen Divisi',
-                division: 'Operasional (MUM)',
+                division: 'BUSDEV',
                 format: 'PDF',
                 size: '1,2 MB',
                 publishedAt: '2025-11-03',
                 updatedAt: '2026-09-30',
                 version: 'v1.6',
-                publisher: 'Kadiv Operasional (MUM)',
+                publisher: 'Kadiv BUSDEV',
                 tag: '',
                 description: 'Alur koordinasi front-office, penempatan kelas siswa baru, serta sinkronisasi jadwal penggunaan ruang belajar.',
                 previewSections: [
@@ -899,9 +840,6 @@
         /* =====================================================================
            2. STATE & HELPERS
            ===================================================================== */
-        const FAV_STORAGE_KEY = 'leap-sop-favorites-v1';
-        let favoriteIds = loadFavorites();
-
         const $ = (s, r) => (r || document).querySelector(s);
 
         function esc(s) {
@@ -913,21 +851,6 @@
             const [y, m, d] = iso.split('-').map(Number);
             const months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
             return `${d} ${months[m - 1]} ${y}`;
-        }
-
-        function loadFavorites() {
-            try {
-                const raw = localStorage.getItem(FAV_STORAGE_KEY);
-                if (raw) {
-                    const parsed = JSON.parse(raw);
-                    if (Array.isArray(parsed)) return parsed;
-                }
-            } catch (e) {}
-            return ['DOC-001', 'DOC-004'];
-        }
-
-        function saveFavorites() {
-            try { localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(favoriteIds)); } catch (e) {}
         }
 
         function getFormatBadge(fmt) {
@@ -988,7 +911,7 @@
         }
 
         /* =====================================================================
-           4. RENDER: DOKUMEN TERBARU & DOKUMEN FAVORIT
+           4. RENDER: DOKUMEN TERBARU
            ===================================================================== */
         function renderRecentDocs() {
             const recent = DOCUMENTS.filter(d => d.tag === 'Baru' || d.tag === 'Diperbarui');
@@ -1009,15 +932,15 @@
                             <div class="min-w-0">
                                 <div class="fw-bold text-dark small text-truncate">${esc(d.title)}</div>
                                 <div class="text-muted" style="font-size: 0.72rem;">
-                                    ${esc(d.category)} &bull; Diperbarui ${fmtDate(d.updatedAt)} &bull; <strong>${esc(d.version)}</strong>
+                                    ${esc(d.category)} &bull; Diperbarui ${fmtDate(d.updatedAt)}
                                 </div>
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-2 flex-shrink-0">
                             ${tagBadge}
-                            <button type="button" class="btn btn-white bg-white border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.73rem;" onclick="openDocumentDetail('${d.id}')">
+                            <a href="${esc(d.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-white bg-white border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.73rem;">
                                 Lihat
-                            </button>
+                            </a>
                         </div>
                     </div>
                 `;
@@ -1029,17 +952,11 @@
            ===================================================================== */
         window.renderDocumentTable = function () {
             const query = $('#docSearchInput').value.trim().toLowerCase();
-            const catVal = $('#filterCategory').value;
-            const divVal = $('#filterDivision').value;
-            const fmtVal = $('#filterFormat').value;
             const sortVal = $('#sortDocs').value;
 
             let filtered = DOCUMENTS.filter(d => {
-                const matchCat = catVal === 'all' || d.category === catVal;
-                const matchDiv = divVal === 'all' || d.division === divVal;
-                const matchFmt = fmtVal === 'all' || d.format === fmtVal;
                 const matchQ = !query || `${d.title} ${d.category} ${d.division} ${d.description}`.toLowerCase().includes(query);
-                return matchCat && matchDiv && matchFmt && matchQ;
+                return matchQ;
             });
 
             filtered.sort((a, b) => {
@@ -1050,23 +967,20 @@
                 return 0;
             });
 
-            $('#directoryHeading').textContent = catVal === 'all' ? 'Daftar Dokumen Perusahaan' : `Kategori: ${catVal}`;
+            $('#directoryHeading').textContent = 'Daftar Dokumen Perusahaan';
             $('#docResultCounter').textContent = `Menampilkan ${filtered.length} dari ${DOCUMENTS.length} dokumen`;
 
             const tbody = $('#documentTableBody');
             if (!filtered.length) {
-                const emptyTitle = (catVal !== 'all' && !query && divVal === 'all' && fmtVal === 'all')
-                    ? 'Belum ada dokumen dalam kategori ini.'
-                    : 'Dokumen tidak ditemukan.';
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="9" class="text-center py-5">
+                        <td colspan="5" class="text-center py-5">
                             <span class="icon-box-soft bg-primary-subtle text-primary mb-2">
                                 <i class="bi bi-folder-x"></i>
                             </span>
-                            <div class="fw-bold text-dark small mb-1">${emptyTitle}</div>
-                            <div class="text-muted small mb-3">Coba ubah kata kunci pencarian atau atur ulang filter kategori dan divisi.</div>
-                            <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-semibold" onclick="resetAllFilters()">Reset Filter</button>
+                            <div class="fw-bold text-dark small mb-1">Dokumen tidak ditemukan.</div>
+                            <div class="text-muted small mb-3">Coba ubah kata kunci pencarian atau pilih urutan lain.</div>
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-3 px-3 fw-semibold" onclick="resetAllFilters()">Reset Pencarian</button>
                         </td>
                     </tr>
                 `;
@@ -1075,7 +989,6 @@
 
             tbody.innerHTML = filtered.map(d => {
                 const fmt = getFormatBadge(d.format);
-                const isFav = favoriteIds.includes(d.id);
                 const tagHtml = d.tag === 'Baru'
                     ? '<span class="badge rounded-pill badge-soft-success ms-1">Baru</span>'
                     : d.tag === 'Diperbarui'
@@ -1085,34 +998,24 @@
                 return `
                     <tr>
                         <td>
-                            <button type="button" class="fav-star-btn ${isFav ? 'is-fav' : ''}" title="${isFav ? 'Hapus dari favorit' : 'Tandai favorit'}" onclick="toggleFavorite('${d.id}')">
-                                <i class="bi ${isFav ? 'bi-star-fill' : 'bi-star'}"></i>
-                            </button>
-                        </td>
-                        <td>
                             <div class="d-flex align-items-center gap-2.5">
                                 <span class="icon-box-soft ${fmt.cls}" style="width: 34px; height: 34px; min-width: 34px; font-size: 0.95rem;">
                                     <i class="bi ${fmt.icon}"></i>
                                 </span>
                                 <div>
-                                    <div class="fw-bold text-dark">${esc(d.title)} ${tagHtml}</div>
+                                    <span class="fw-bold text-dark">${esc(d.title)}</span>
+                                    ${tagHtml}
                                     <div class="text-muted" style="font-size: 0.72rem;">${esc(d.publisher)}</div>
                                 </div>
                             </div>
                         </td>
                         <td><span class="badge rounded-pill badge-soft-secondary">${esc(d.category)}</span></td>
                         <td class="text-nowrap">${esc(d.division)}</td>
-                        <td><span class="fw-bold small text-dark">${esc(d.format)}</span></td>
-                        <td class="text-muted text-nowrap">${esc(d.size)}</td>
                         <td class="text-nowrap">${fmtDate(d.updatedAt)}</td>
-                        <td><span class="badge bg-light text-dark border fw-semibold">${esc(d.version)}</span></td>
                         <td class="text-end text-nowrap">
-                            <button type="button" class="btn btn-light border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark me-1" style="font-size: 0.74rem;" onclick="openDocumentDetail('${d.id}')">
+                            <a href="${esc(d.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-light border btn-sm rounded-3 px-3 fw-semibold text-dark">
                                 <i class="bi bi-eye me-1"></i>Lihat
-                            </button>
-                            <button type="button" class="btn btn-leap-primary btn-sm rounded-3 px-2.5 py-1 fw-semibold" style="font-size: 0.74rem;" onclick="downloadDocument('${d.id}')">
-                                <i class="bi bi-download me-1"></i>Unduh
-                            </button>
+                            </a>
                         </td>
                     </tr>
                 `;
@@ -1121,40 +1024,17 @@
 
         window.resetAllFilters = function () {
             $('#docSearchInput').value = '';
-            $('#filterCategory').value = 'all';
-            $('#filterDivision').value = 'all';
-            $('#filterFormat').value = 'all';
             $('#sortDocs').value = 'newest';
             renderDocumentTable();
         };
 
         /* =====================================================================
-           7. FAVORITES, DOWNLOAD & DETAIL PREVIEW MODAL
+           7. DETAIL PREVIEW MODAL
            ===================================================================== */
-        window.toggleFavorite = function (docId) {
-            const idx = favoriteIds.indexOf(docId);
-            if (idx > -1) {
-                favoriteIds.splice(idx, 1);
-                triggerToast('Dokumen dihapus dari daftar favorit.', 'dark');
-            } else {
-                favoriteIds.push(docId);
-                triggerToast('Dokumen ditambahkan ke daftar favorit.', 'warning');
-            }
-            saveFavorites();
-            renderDocumentTable();
-        };
-
-        window.downloadDocument = function (docId) {
-            const d = DOCUMENTS.find(x => x.id === docId);
-            if (!d) return;
-            triggerToast(`Mengunduh "${d.title} (${d.version}).${d.format.toLowerCase()}"...`, 'success');
-        };
-
         window.openDocumentDetail = function (docId) {
             const d = DOCUMENTS.find(x => x.id === docId);
             if (!d) return;
             const fmt = getFormatBadge(d.format);
-            const isFav = favoriteIds.includes(d.id);
 
             $('#modalDocumentContent').innerHTML = `
                 <div class="modal-header border-bottom px-4 py-3">
@@ -1164,7 +1044,7 @@
                         </span>
                         <div class="min-w-0">
                             <h5 class="modal-title fw-bold fs-6 mb-0 text-truncate">${esc(d.title)}</h5>
-                            <small class="text-muted">${esc(d.category)} &bull; ${esc(d.version)} &bull; ${esc(d.format)} (${esc(d.size)})</small>
+                            <small class="text-muted">${esc(d.publisher)}</small>
                         </div>
                     </div>
                     <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -1260,16 +1140,8 @@
                     </div>
                 </div>
 
-                <div class="modal-footer border-top bg-light px-4 py-2 d-flex justify-content-between">
-                    <button type="button" class="btn btn-outline-warning text-dark btn-sm px-3 fw-semibold" onclick="toggleFavorite('${d.id}'); openDocumentDetail('${d.id}');">
-                        <i class="bi ${isFav ? 'bi-star-fill text-warning' : 'bi-star'} me-1"></i>${isFav ? 'Tersimpan di Favorit' : 'Tandai Favorit'}
-                    </button>
-                    <div class="d-flex gap-2">
-                        <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Tutup</button>
-                        <button type="button" class="btn btn-leap-primary btn-sm px-4 fw-semibold" onclick="downloadDocument('${d.id}')">
-                            <i class="bi bi-download me-1.5"></i>Unduh Dokumen
-                        </button>
-                    </div>
+                <div class="modal-footer border-top bg-light px-4 py-2 d-flex justify-content-end">
+                    <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Tutup</button>
                 </div>
             `;
 
@@ -1283,5 +1155,6 @@
         });
     })();
     </script>
+    <script src="resign-nav.js"></script>
 </body>
 </html>
