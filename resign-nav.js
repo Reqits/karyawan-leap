@@ -18,14 +18,53 @@
         document.querySelectorAll('[data-resign-nav]').forEach(item => {
             item.classList.toggle('d-none', !isVisible);
         });
+
+        document.querySelectorAll('[data-account-resign-menu]').forEach(item => {
+            item.classList.toggle('d-none', false);
+            const badge = item.querySelector('[data-resign-badge]');
+            if (badge) badge.classList.toggle('d-none', !isVisible);
+        });
+    }
+
+    function ensureAccountResignMenu() {
+        if (document.getElementById('accountResignMenu') || document.getElementById('resignAccountMenu')) return;
+
+        const profileLink = document.querySelector('a[href="profil.html"]');
+        if (!profileLink) return;
+
+        const profileItem = profileLink.closest('li');
+        if (!profileItem) return;
+
+        const resignItem = document.createElement('li');
+        resignItem.setAttribute('data-account-resign-menu', '');
+        resignItem.className = 'py-1 border-bottom';
+
+        resignItem.innerHTML = `
+            <a class="dropdown-item text-danger d-flex align-items-center gap-2" href="resign.html">
+                <i class="bi bi-box-arrow-left fs-6"></i>
+                <span>Pengajuan Resign</span>
+                <span class="badge rounded-pill badge-soft-danger ms-auto d-none" data-resign-badge style="font-size: 0.65rem;">Aktif</span>
+            </a>
+        `;
+
+        if (profileItem.nextElementSibling) {
+            profileItem.parentNode.insertBefore(resignItem, profileItem.nextElementSibling);
+        } else {
+            profileItem.parentNode.appendChild(resignItem);
+        }
+    }
+
+    function initializeResignMenus() {
+        ensureAccountResignMenu();
+        updateResignNavigation();
     }
 
     window.addEventListener('storage', updateResignNavigation);
     window.addEventListener('leap-resignation-state-changed', updateResignNavigation);
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', updateResignNavigation);
+        document.addEventListener('DOMContentLoaded', initializeResignMenus);
     } else {
-        updateResignNavigation();
+        initializeResignMenus();
     }
 })();

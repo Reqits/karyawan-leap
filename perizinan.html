@@ -657,7 +657,7 @@
 
             <!-- PANEL 1: PERIZINAN (SAKIT / IZIN PRIBADI) -->
             <div id="panelPerizinan">
-                <!-- FORM B: SAKIT (WAJIB SURAT DOKTER) -->
+                <!-- FORM B: SAKIT -->
                 <form id="formSakit" style="max-width: 780px;" novalidate onsubmit="submitSakitForm(event)">
                     <div class="row g-3 mb-3">
                         <div class="col-md-6 field-group">
@@ -679,7 +679,7 @@
                     </div>
 
                     <div class="mb-3 field-group">
-                        <label class="form-label small fw-semibold text-dark">Surat Dokter <span class="text-danger fw-normal">(wajib)</span></label>
+                        <label class="form-label small fw-semibold text-dark">Surat Dokter</label>
                         <label class="upload-dropzone-leap" id="sakitDropzone" for="sakitFileInput">
                             <span class="icon-box-soft bg-primary-subtle text-primary mb-2">
                                 <i class="bi bi-cloud-arrow-up"></i>
@@ -1145,21 +1145,17 @@
             const startEl = document.getElementById('sakitStart');
             const endEl   = document.getElementById('sakitEnd');
             const reasonEl = document.getElementById('sakitReason');
-            const dzEl     = document.getElementById('sakitDropzone');
             const a = startEl.value, b = endEl.value, r = reasonEl.value.trim();
-            let m1 = '', m2 = '', m3 = '', m4 = '';
+            let m1 = '', m2 = '', m3 = '';
 
             if (!a && strict) m1 = 'Tanggal mulai sakit wajib diisi.';
             if (!b && strict) m2 = 'Tanggal selesai sakit wajib diisi.';
             if (a && b && b < a) m2 = 'Tanggal selesai tidak boleh lebih awal daripada tanggal mulai.';
             if (!r && strict) m3 = 'Keterangan sakit wajib diisi.';
-            if (!doctorFileName && strict) m4 = 'Surat dokter wajib diunggah untuk pengajuan sakit.';
-
             setFieldError(startEl, m1);
             setFieldError(endEl, m2);
             setFieldError(reasonEl, m3);
-            setFieldError(dzEl, m4);
-            return !(m1 || m2 || m3 || m4);
+            return !(m1 || m2 || m3);
         }
 
         function submitSakitForm(e) {

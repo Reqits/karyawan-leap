@@ -525,10 +525,11 @@
                                 <span class="badge rounded-pill badge-soft-primary ms-auto" style="font-size: 0.65rem;">Aktif</span>
                             </a>
                         </li>
-                        <li class="py-1 border-bottom">
-                            <button class="dropdown-item text-danger" type="button" onclick="handleResignMenuClick()">
+                        <li class="py-1 border-bottom" id="accountResignMenu">
+                            <button class="dropdown-item text-danger" type="button" onclick="handleResignMenuClick()" id="accountResignBtn">
                                 <i class="bi bi-box-arrow-left fs-6"></i>
-                                <span>Pengajuan Resign</span>
+                                <span id="accountResignLabel">Pengajuan Resign</span>
+                                <span class="badge rounded-pill badge-soft-danger ms-auto d-none" id="accountResignBadge" style="font-size: 0.65rem;">Aktif</span>
                             </button>
                         </li>
                         <li class="py-1">
@@ -733,14 +734,6 @@
                             <i class="bi bi-cloud-arrow-up"></i>
                             <span>Upload</span>
                         </span>
-                    </button>
-
-                    <hr class="my-2.5 border-secondary-subtle">
-
-                    <!-- Aksi Offboarding / Resign di Bawah Sidebar -->
-                    <button type="button" id="sidebarResignBtn" class="btn btn-outline-danger w-100 rounded-3 fw-semibold d-flex align-items-center justify-content-center gap-2 py-2" style="font-size: 0.81rem;" onclick="handleResignMenuClick()">
-                        <i class="bi bi-box-arrow-left"></i>
-                        <span>Ajukan Resign</span>
                     </button>
 
                 </aside>
@@ -2572,18 +2565,21 @@
 
         function renderResignationStatus() {
             const heroBadge = document.getElementById("heroEmploymentBadge");
-            const sideBtn = document.getElementById("sidebarResignBtn");
+            const accountResignLabel = document.getElementById("accountResignLabel");
+            const accountResignBadge = document.getElementById("accountResignBadge");
 
             if (!resignationState) {
                 heroBadge.className = "badge rounded-pill bg-success bg-opacity-25 text-white border border-success border-opacity-50 px-2.5 py-1";
                 heroBadge.innerHTML = `<i class="bi bi-patch-check-fill me-1 text-info"></i>PKWT Aktif`;
-                sideBtn.innerHTML = `<i class="bi bi-box-arrow-left"></i><span>Ajukan Resign</span>`;
+                if (accountResignLabel) accountResignLabel.textContent = "Pengajuan Resign";
+                if (accountResignBadge) accountResignBadge.classList.add("d-none");
                 return;
             }
 
             heroBadge.className = "badge rounded-pill bg-warning bg-opacity-25 text-white border border-warning border-opacity-50 px-2.5 py-1";
             heroBadge.innerHTML = `<i class="bi bi-hourglass-split me-1 text-warning"></i>Dalam Proses Offboarding`;
-            sideBtn.innerHTML = `<i class="bi bi-hourglass-split"></i><span>Status Resign Aktif</span>`;
+            if (accountResignLabel) accountResignLabel.textContent = "Pengajuan Resign";
+            if (accountResignBadge) accountResignBadge.classList.remove("d-none");
         }
 
         /* =====================================================================

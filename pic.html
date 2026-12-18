@@ -924,10 +924,9 @@
               <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
                 <h2 class="h6 fw-bold mb-0 d-flex align-items-center gap-2 text-dark">
                   <i class="bi bi-folder2-open" style="color: var(--primary);"></i>
-                  Referensi Requisition &amp; Berkas Pelamar
+                  Berkas Pelamar
                 </h2>
               </div>
-              <p class="text-muted mb-3" style="font-size: 0.77rem;">Kebutuhan SDM dari Kadiv dan akses cepat ke folder Google Drive pelamar.</p>
 
               <div class="mb-3">
                 <div class="kv-row">
@@ -976,8 +975,6 @@
                 </h2>
                 <span class="pill-badge badge-pending flex-shrink-0" id="dSchedBadge">Terjadwal</span>
               </div>
-              <p class="text-muted mb-3" style="font-size: 0.77rem;">Jadwal resmi yang ditetapkan oleh Staf HRD.</p>
-
               <div class="d-flex align-items-start gap-3 mb-3">
                 <div class="date-tile">
                   <div class="date-tile-day" id="dSchedDay">18</div>
@@ -1002,10 +999,6 @@
                 <div class="kv-row">
                   <span class="kv-key">Pewawancara</span>
                   <span class="kv-val" id="dInterviewer">—</span>
-                </div>
-                <div class="kv-row">
-                  <span class="kv-key">Ditetapkan oleh</span>
-                  <span class="kv-val">Staf HRD</span>
                 </div>
               </div>
             </section>
@@ -1047,6 +1040,17 @@
                 <span class="d-block rec-desc">Belum sesuai dengan kebutuhan teknis maupun kriteria divisi saat ini.</span>
               </span>
             </button>
+          </div>
+
+          <div class="row g-2 align-items-end mt-3">
+            <div class="col-sm-5 col-md-4">
+              <label for="picScoreInput" class="form-label fw-semibold text-secondary mb-1" style="font-size: 0.8rem;">Skor PIC (1–100)</label>
+              <input type="number" class="form-control rounded-3" id="picScoreInput" min="1" max="100" step="1" inputmode="numeric" placeholder="Masukkan skor">
+              <div class="text-danger small mt-1 d-none" id="picScoreError">Masukkan skor bilangan bulat 1–100.</div>
+            </div>
+            <div class="col-sm">
+              <div class="small fw-semibold text-primary pb-2" id="picScorePreview">Skor PIC: —/100</div>
+            </div>
           </div>
 
           <!-- Catatan PIC -->
@@ -1131,6 +1135,10 @@
               <span class="kv-key">Keputusan PIC</span>
               <span class="kv-val" id="confirmRecVal">—</span>
             </div>
+            <div class="kv-row">
+              <span class="kv-key">Skor PIC</span>
+              <span class="kv-val" id="confirmScoreVal">—/100</span>
+            </div>
             <div class="kv-row d-none" id="confirmNoteRow">
               <span class="kv-key">Catatan PIC</span>
               <span class="kv-val text-start fw-normal" style="max-width: 65%;" id="confirmNoteVal">—</span>
@@ -1166,7 +1174,7 @@
     (() => {
       'use strict';
 
-      const STORAGE_PREFIX = 'leap_pic_splitview_v1_';
+      const STORAGE_PREFIX = 'leap_pic_splitview_v3_';
 
       /* ===================================================================
          DATA CONTOH 3 KANDIDAT (SESUAI SPESIFIKASI)
@@ -1200,7 +1208,7 @@
             method: 'Offline'
           },
           interviewer: 'Ohim (PIC Pewawancara)',
-          defaultState: { status: 'pending', draftRec: null, submittedRec: null, note: '', submittedAt: null }
+          defaultState: { status: 'submitted', draftRec: 'Direkomendasikan', submittedRec: 'Direkomendasikan', draftScore: 88, submittedScore: 88, note: '', submittedAt: '18 Des 2026, 11.20 WIB' }
         },
         {
           id: 'PEL-2026-084',
@@ -1215,7 +1223,7 @@
           education: 'S1 Desain Komunikasi Visual',
           experience: '3 Tahun',
           address: 'Jl. Contoh No. 24, Surabaya',
-          reqBy: 'Kadiv Produk',
+          reqBy: 'Kadiv Finance',
           reqReason: 'Redesign sistem absensi & portal pendaftaran siswa baru',
           jobType: 'Full Time (Hybrid Surabaya)',
           schedule: {
@@ -1230,7 +1238,7 @@
             method: 'Online'
           },
           interviewer: 'Ohim (PIC Pewawancara)',
-          defaultState: { status: 'pending', draftRec: null, submittedRec: null, note: '', submittedAt: null }
+          defaultState: { status: 'submitted', draftRec: 'Tidak Direkomendasikan', submittedRec: 'Tidak Direkomendasikan', draftScore: 55, submittedScore: 55, note: 'Belum memenuhi kriteria utama untuk posisi ini.', submittedAt: '18 Des 2026, 11.30 WIB' }
         },
         {
           id: 'PEL-2026-076',
@@ -1260,7 +1268,7 @@
             method: 'Offline'
           },
           interviewer: 'Ohim (PIC Pewawancara)',
-          defaultState: { status: 'submitted', draftRec: 'Direkomendasikan', submittedRec: 'Direkomendasikan', note: '', submittedAt: '15 Des 2026, 11.20 WIB' }
+          defaultState: { status: 'pending', draftRec: null, submittedRec: null, draftScore: null, submittedScore: null, note: '', submittedAt: null }
         }
       ];
 
@@ -1326,6 +1334,10 @@
 
       function getActiveCandidate() {
         return CANDIDATES.find(c => c.id === activeId) || null;
+      }
+
+      function isValidPicScore(score) {
+        return Number.isInteger(Number(score)) && Number(score) >= 1 && Number(score) <= 100;
       }
 
       function getRecBadgeClass(rec) {
@@ -1489,6 +1501,16 @@
           btn.disabled = isSubmitted;
         });
 
+        const scoreInput = document.getElementById('picScoreInput');
+        const scoreValue = isSubmitted ? st.submittedScore : st.draftScore;
+        const scoreIsValid = isValidPicScore(scoreValue);
+        scoreInput.value = scoreValue ?? '';
+        scoreInput.disabled = isSubmitted;
+        document.getElementById('picScorePreview').textContent = scoreIsValid
+          ? `Skor PIC: ${Number(scoreValue)}/100`
+          : 'Skor PIC: —/100';
+        document.getElementById('picScoreError').classList.add('d-none');
+
         const recStateBadge = document.getElementById('dRecStateBadge');
         const noteInput = document.getElementById('picNoteInput');
         const footerStatus = document.getElementById('recFooterStatus');
@@ -1501,7 +1523,7 @@
         if (isSubmitted) {
           recStateBadge.className = 'pill-badge badge-yes';
           recStateBadge.textContent = 'Terkirim';
-          footerStatus.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i><span>Terkirim ke HRD pada <strong>${st.submittedAt}</strong></span>`;
+          footerStatus.innerHTML = `<i class="bi bi-check-circle-fill text-success"></i><span>Terkirim ke HRD pada <strong>${st.submittedAt}</strong> &bull; Skor PIC: <strong>${st.submittedScore}/100</strong></span>`;
           saveDraftBtn.classList.add('d-none');
           submitRecBtn.classList.add('d-none');
         } else if (currentRec) {
@@ -1510,7 +1532,7 @@
           footerStatus.innerHTML = `<i class="bi bi-cloud-check text-primary"></i><span>Draf tersimpan otomatis &bull; Pilihan: <strong>${currentRec}</strong></span>`;
           saveDraftBtn.classList.remove('d-none');
           submitRecBtn.classList.remove('d-none');
-          submitRecBtn.disabled = false;
+          submitRecBtn.disabled = !scoreIsValid;
         } else {
           recStateBadge.className = 'pill-badge badge-prio-normal';
           recStateBadge.textContent = 'Belum dipilih';
@@ -1592,6 +1614,24 @@
         });
       });
 
+      document.getElementById('picScoreInput').addEventListener('input', (e) => {
+        const c = getActiveCandidate();
+        if (!c) return;
+        const st = getCandidateState(c);
+        if (st.status === 'submitted') return;
+
+        const rawScore = e.target.value;
+        st.draftScore = rawScore === '' ? null : Number(rawScore);
+        saveCandidateState(c.id, st);
+
+        const scoreIsValid = isValidPicScore(st.draftScore);
+        document.getElementById('picScorePreview').textContent = scoreIsValid
+          ? `Skor PIC: ${st.draftScore}/100`
+          : 'Skor PIC: —/100';
+        document.getElementById('picScoreError').classList.toggle('d-none', rawScore === '' || scoreIsValid);
+        document.getElementById('submitRecBtn').disabled = !st.draftRec || !scoreIsValid;
+      });
+
       // Auto-save Catatan Kondisional
       document.getElementById('picNoteInput').addEventListener('input', (e) => {
         const c = getActiveCandidate();
@@ -1609,6 +1649,8 @@
         if (!c) return;
         const st = getCandidateState(c);
         st.note = document.getElementById('picNoteInput').value;
+        const rawScore = document.getElementById('picScoreInput').value;
+        st.draftScore = rawScore === '' ? null : Number(rawScore);
         saveCandidateState(c.id, st);
         renderDetail();
         showToast(`Draf penilaian ${c.name} disimpan di browser.`, 'info');
@@ -1619,10 +1661,11 @@
         const c = getActiveCandidate();
         if (!c) return;
         const st = getCandidateState(c);
-        if (!st.draftRec) return;
+        if (!st.draftRec || !isValidPicScore(st.draftScore)) return;
 
         document.getElementById('confirmCandName').textContent = c.name;
         document.getElementById('confirmRecVal').textContent = st.draftRec;
+        document.getElementById('confirmScoreVal').textContent = `${st.draftScore}/100`;
         const noteText = (st.draftRec === 'Dipertimbangkan' || st.draftRec === 'Tidak Direkomendasikan')
           ? (st.note || '').trim()
           : '';
@@ -1641,10 +1684,11 @@
         const c = getActiveCandidate();
         if (!c) return;
         const st = getCandidateState(c);
-        if (!st.draftRec) return;
+        if (!st.draftRec || !isValidPicScore(st.draftScore)) return;
 
         st.status = 'submitted';
         st.submittedRec = st.draftRec;
+        st.submittedScore = Number(st.draftScore);
         st.note = (st.submittedRec === 'Dipertimbangkan' || st.submittedRec === 'Tidak Direkomendasikan')
           ? (st.note || '').trim()
           : '';
@@ -1698,7 +1742,7 @@
           `DTSTART:${c.schedule.startIcs}`,
           `DTEND:${c.schedule.endIcs}`,
           `SUMMARY:Wawancara PIC - ${c.name} (${c.position})`,
-          `DESCRIPTION:Divisi: ${c.division}\\nKode Pelamar: #${c.id}\\nRequisition: ${c.reqCode}\\nMetode: ${c.schedule.method}\\nDitetapkan oleh: Staf HRD`,
+          `DESCRIPTION:Divisi: ${c.division}\\nKode Pelamar: #${c.id}\\nRequisition: ${c.reqCode}\\nMetode: ${c.schedule.method}\\nDitetapkan oleh: PIC Pewawancara`,
           `LOCATION:${c.schedule.location}`,
           'END:VEVENT',
           'END:VCALENDAR'

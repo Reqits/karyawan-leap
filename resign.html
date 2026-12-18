@@ -411,7 +411,7 @@
                         <li class="py-1 border-bottom">
                             <a class="dropdown-item" href="profil.html"><i class="bi bi-person-circle fs-6 text-primary"></i><span>Profil Saya</span></a>
                         </li>
-                        <li class="py-1 border-bottom d-none" id="resignAccountMenu">
+                        <li class="py-1 border-bottom" id="resignAccountMenu">
                             <a class="dropdown-item active-resign-item" href="resign.html">
                                 <i class="bi bi-box-arrow-left fs-6"></i><span>Pengajuan Resign</span>
                                 <span id="menuBadge" class="badge rounded-pill badge-soft-danger ms-auto d-none" style="font-size: 0.65rem;">Aktif</span>
@@ -641,7 +641,6 @@
            ===================================================================== */
         function renderPage() {
             $("resignNavItem")?.classList.toggle("d-none", !S);
-            $("resignAccountMenu")?.classList.toggle("d-none", !S);
             $("menuBadge")?.classList.toggle("d-none", !S);
             renderContextHeader();
             renderNotif();
@@ -882,5 +881,6 @@
             }
         });
     </script>
+    <script src="resign-nav.js"></script>
 </body>
 </html>

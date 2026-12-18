@@ -473,27 +473,7 @@
         <section class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-4" id="summaryCards"></section>
 
         <!-- ================================================================= -->
-        <!-- SECTION B: DOKUMEN TERBARU                                      -->
-        <!-- ================================================================= -->
-        <section class="row g-3 mb-4">
-            <!-- Dokumen Terbaru -->
-            <div class="col-12">
-                <div class="portal-card p-3 p-lg-4 h-100">
-                    <div class="d-flex justify-content-between align-items-center mb-3">
-                        <div>
-                            <h2 class="h6 fw-bold text-dark mb-0.5">Dokumen Terbaru &amp; Diperbarui</h2>
-                            <p class="text-muted small mb-0">Kebijakan dan SOP yang baru ditambahkan atau direvisi.</p>
-                        </div>
-                        <span class="badge rounded-pill badge-soft-primary" id="recentBadgeCount">4 Dokumen</span>
-                    </div>
-                    <div class="d-flex flex-column gap-2" id="recentDocsList"></div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- ================================================================= -->
-        <!-- SECTION D: PENCARIAN, FILTER & DAFTAR DOKUMEN PERUSAHAAN          -->
+        <!-- SECTION B: PENCARIAN, FILTER & DAFTAR DOKUMEN PERUSAHAAN          -->
         <!-- ================================================================= -->
         <section class="portal-card p-3 p-lg-4" id="documentDirectorySection">
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -911,44 +891,7 @@
         }
 
         /* =====================================================================
-           4. RENDER: DOKUMEN TERBARU
-           ===================================================================== */
-        function renderRecentDocs() {
-            const recent = DOCUMENTS.filter(d => d.tag === 'Baru' || d.tag === 'Diperbarui');
-            $('#recentBadgeCount').textContent = `${recent.length} Dokumen`;
-
-            $('#recentDocsList').innerHTML = recent.map(d => {
-                const fmt = getFormatBadge(d.format);
-                const tagBadge = d.tag === 'Baru'
-                    ? '<span class="badge rounded-pill badge-soft-success">Baru</span>'
-                    : '<span class="badge rounded-pill badge-soft-primary">Diperbarui</span>';
-
-                return `
-                    <div class="p-2.5 px-3 rounded-3 bg-light border d-flex align-items-center justify-content-between gap-2">
-                        <div class="d-flex align-items-center gap-2.5 min-w-0">
-                            <span class="icon-box-soft ${fmt.cls}" style="width: 36px; height: 36px; min-width: 36px; font-size: 1rem;">
-                                <i class="bi ${fmt.icon}"></i>
-                            </span>
-                            <div class="min-w-0">
-                                <div class="fw-bold text-dark small text-truncate">${esc(d.title)}</div>
-                                <div class="text-muted" style="font-size: 0.72rem;">
-                                    ${esc(d.category)} &bull; Diperbarui ${fmtDate(d.updatedAt)}
-                                </div>
-                            </div>
-                        </div>
-                        <div class="d-flex align-items-center gap-2 flex-shrink-0">
-                            ${tagBadge}
-                            <a href="${esc(d.link)}" target="_blank" rel="noopener noreferrer" class="btn btn-white bg-white border btn-sm rounded-3 px-2.5 py-1 fw-semibold text-dark" style="font-size: 0.73rem;">
-                                Lihat
-                            </a>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        /* =====================================================================
-           6. RENDER: TABEL DAFTAR DOKUMEN + FILTER + SORTING
+           4. RENDER: TABEL DAFTAR DOKUMEN + FILTER + SORTING
            ===================================================================== */
         window.renderDocumentTable = function () {
             const query = $('#docSearchInput').value.trim().toLowerCase();
@@ -1150,7 +1093,6 @@
 
         document.addEventListener('DOMContentLoaded', () => {
             renderSummaryCards();
-            renderRecentDocs();
             renderDocumentTable();
         });
     })();
