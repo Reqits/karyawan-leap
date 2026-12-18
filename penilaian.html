@@ -1265,7 +1265,7 @@
 
             let html = '';
 
-            // 3 Info Meta Boxes
+            // Info meta boxes
             if (isSelf) {
                 html += `
                     <div class="row g-3 mb-4">
@@ -1292,19 +1292,13 @@
             } else {
                 html += `
                     <div class="row g-3 mb-4">
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="p-3 rounded-3 bg-light border h-100">
                                 <div class="text-muted fw-semibold mb-1" style="font-size: 0.73rem;"><i class="bi bi-person-badge me-2"></i>Atasan yang Dinilai</div>
                                 <div class="fw-bold text-dark small">${esc(div.supervisor)}</div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <div class="p-3 rounded-3 bg-light border h-100">
-                                <div class="text-muted fw-semibold mb-1" style="font-size: 0.73rem;"><i class="bi bi-shield-lock me-2"></i>Sifat Penilaian</div>
-                                <div class="fw-bold text-dark small">Rahasia (Untuk Evaluasi Atasan)</div>
-                            </div>
-                        </div>
-                        <div class="col-md-4">
+                        <div class="col-md-6">
                             <div class="p-3 rounded-3 bg-light border h-100">
                                 <div class="text-muted fw-semibold mb-1" style="font-size: 0.73rem;"><i class="bi bi-clock-history me-2"></i>Batas Pengisian</div>
                                 <div class="fw-bold text-dark small">${esc(CONFIG.period.deadline)}</div>

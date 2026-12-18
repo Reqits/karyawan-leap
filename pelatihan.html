@@ -704,13 +704,6 @@
                 </button>
             </div>
 
-            <!-- Subtle SOP Note Footer -->
-            <div class="px-4 py-2.5 bg-light border-top d-flex align-items-start gap-2 text-muted" style="font-size: 0.74rem;">
-                <i class="bi bi-info-circle text-primary mt-0.5"></i>
-                <span>
-                    <strong>Alur Persetujuan Pelatihan:</strong> Pengajuan Dikirim &rarr; Persetujuan Atasan &rarr; Persetujuan HR &rarr; Keputusan Akhir (dapat disesuaikan dengan SOP perusahaan). Klik tombol <strong>Detail</strong> pada baris pengajuan untuk memantau progres lengkap.
-                </span>
-            </div>
         </section>
         </div>
 
@@ -815,13 +808,13 @@
                                 <label for="inputTanggalMulai" class="form-label fw-semibold">Tanggal Mulai <span class="text-danger">*</span></label>
                                 <input type="date" id="inputTanggalMulai" class="form-control rounded-3 mb-2" required>
                                 <label for="inputJamMulai" class="form-label fw-semibold mb-1">Jam Mulai <span class="text-danger">*</span></label>
-                                <input type="time" id="inputJamMulai" class="form-control rounded-3" required>
+                                <input type="text" id="inputJamMulai" class="form-control rounded-3" inputmode="text" placeholder="HH:MM (24 jam)" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Gunakan format 24 jam, contoh 14:30" autocomplete="off" required>
                             </div>
                             <div class="col-sm-4">
                                 <label for="inputTanggalSelesai" class="form-label fw-semibold">Tanggal Selesai <span class="text-danger">*</span></label>
                                 <input type="date" id="inputTanggalSelesai" class="form-control rounded-3 mb-2" required>
                                 <label for="inputJamSelesai" class="form-label fw-semibold mb-1">Jam Selesai <span class="text-danger">*</span></label>
-                                <input type="time" id="inputJamSelesai" class="form-control rounded-3" required>
+                                <input type="text" id="inputJamSelesai" class="form-control rounded-3" inputmode="text" placeholder="HH:MM (24 jam)" maxlength="5" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" title="Gunakan format 24 jam, contoh 14:30" autocomplete="off" required>
                             </div>
                             <div class="col-sm-4">
                                 <label for="inputEstimasiBiaya" class="form-label fw-semibold">Estimasi Biaya (Rp) <span class="text-danger">*</span></label>
@@ -971,9 +964,9 @@
                                 <div class="text-muted" style="font-size: 0.73rem;">Metode</div>
                                 <div class="fw-semibold text-dark" id="assignmentDetailMethod"></div>
                             </div>
-                            <div class="col-sm-6">
-                                <div class="text-muted" style="font-size: 0.73rem;">Batch &amp; Divisi</div>
-                                <div class="fw-semibold text-dark"><span id="assignmentDetailBatch"></span> &bull; <span id="assignmentDetailDivision"></span></div>
+                            <div class="col-12">
+                                <div class="text-muted mb-1" style="font-size: 0.73rem;">Relevansi</div>
+                                <div class="fw-semibold text-dark" id="assignmentDetailRelevance"></div>
                             </div>
                             <div class="col-sm-6">
                                 <div class="text-muted" style="font-size: 0.73rem;">Jadwal</div>
@@ -989,14 +982,6 @@
                                 <span id="assignmentDetailClassLinkUnavailable" class="text-muted"></span>
                             </div>
                         </div>
-                    </div>
-                    <div class="p-3 rounded-3 border mb-3">
-                        <div class="fw-bold text-dark mb-1"><i class="bi bi-clipboard-check text-primary me-1"></i>Instruksi Atasan / HRD</div>
-                        <p class="text-secondary mb-0" id="assignmentDetailInstructions" style="line-height: 1.55;"></p>
-                    </div>
-                    <div class="p-3 rounded-3 border bg-primary-subtle border-primary-subtle">
-                        <div class="fw-bold text-dark mb-1"><i class="bi bi-people text-primary me-1"></i>Target Pengimbasan</div>
-                        <p class="text-dark mb-0" id="assignmentDetailSharingTarget" style="line-height: 1.55;"></p>
                     </div>
                 </div>
                 <div class="modal-footer border-top bg-light rounded-bottom-4 px-4 py-2.5 d-flex justify-content-between align-items-center">
@@ -1181,6 +1166,7 @@
                 name: 'Pelatihan Keselamatan & Kesiapsiagaan Kerja',
                 batch: 'Batch Q4 Akademik',
                 division: 'Seluruh Divisi',
+                relevance: 'Mendukung kesiapsiagaan karyawan dalam mengenali risiko dan merespons keadaan darurat di tempat kerja.',
                 category: 'Soft Skill',
                 assignedRole: 'Kadiv HRD',
                 assignedBy: 'Hendra Wijaya',
@@ -1188,8 +1174,6 @@
                 method: 'Offline',
                 location: 'Pusat Pelatihan K3 eksternal, Surabaya',
                 classLink: '',
-                instructions: 'Registrasi di lokasi penyelenggara 15 menit sebelum pelatihan. Bawa kartu identitas dan gunakan pakaian kerja.',
-                sharingTarget: 'Bagikan ringkasan prosedur keselamatan kepada tim atau divisi masing-masing.',
                 startDate: '2026-12-02',
                 endDate: '2026-12-02',
                 startTime: '09:00',
@@ -1201,6 +1185,7 @@
                 name: 'Workshop Implementasi Sistem Absensi Baru',
                 batch: 'Batch Migrasi Sistem',
                 division: 'IT',
+                relevance: 'Membantu tim menguasai sistem absensi baru agar proses migrasi dan penerapannya berjalan lancar.',
                 category: 'Technical Skill',
                 assignedRole: 'Kadiv IT',
                 assignedBy: 'Rina Wijaya',
@@ -1208,8 +1193,6 @@
                 method: 'Online',
                 location: 'Kelas virtual melalui Zoom',
                 classLink: '',
-                instructions: 'Pastikan perangkat dan koneksi internet siap. Tautan kelas akan dibagikan penyelenggara sebelum sesi.',
-                sharingTarget: 'Dampingi rekan satu divisi menggunakan alur absensi baru setelah sesi.',
                 startDate: '2026-11-28',
                 endDate: '2026-11-28',
                 startTime: '13:00',
@@ -1221,6 +1204,7 @@
                 name: 'Sertifikasi Pertolongan Pertama pada Kecelakaan (P3K)',
                 batch: 'Batch Sertifikasi P3K 2026',
                 division: 'Seluruh Karyawan',
+                relevance: 'Mempersiapkan karyawan memberikan pertolongan pertama sambil menunggu bantuan medis saat terjadi kecelakaan kerja.',
                 category: 'Technical Skill',
                 assignedRole: 'Staf HRD',
                 assignedBy: 'Zumrotul Fatma Rahmayanti',
@@ -1228,8 +1212,6 @@
                 method: 'Offline',
                 location: 'Tempat uji kompetensi mitra, Surabaya',
                 classLink: '',
-                instructions: 'Bawa identitas karyawan dan ikuti seluruh asesmen praktik pertolongan pertama.',
-                sharingTarget: 'Bagikan prosedur dasar P3K dan respons kondisi darurat kepada rekan kerja.',
                 startDate: '2026-11-10',
                 endDate: '2026-11-10',
                 startTime: '08:30',
@@ -1431,6 +1413,10 @@
             return `${formatDateIndo(startIso)} - ${formatDateIndo(endIso)}${timeRange}`;
         }
 
+        function isValid24HourTime(value) {
+            return /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/.test(value);
+        }
+
         function getTrainingProgressHtml(timeline = []) {
             let progressStage = 0;
             let progressClass = '';
@@ -1621,12 +1607,9 @@
             document.getElementById('assignmentDetailAssignedBy').textContent = `${item.assignedRole} — ${item.assignedBy}`;
             document.getElementById('assignmentDetailOrganizer').textContent = item.organizer || 'Belum diinformasikan';
             document.getElementById('assignmentDetailMethod').textContent = item.method || 'Belum diinformasikan';
-            document.getElementById('assignmentDetailBatch').textContent = item.batch;
-            document.getElementById('assignmentDetailDivision').textContent = item.division;
+            document.getElementById('assignmentDetailRelevance').textContent = item.relevance || 'Belum ada keterangan relevansi.';
             document.getElementById('assignmentDetailSchedule').textContent = formatScheduleRange(item.startDate, item.endDate, item.startTime, item.endTime);
             document.getElementById('assignmentDetailLocation').textContent = item.location || 'Lokasi belum diinformasikan oleh HRD.';
-            document.getElementById('assignmentDetailInstructions').textContent = item.instructions || 'Instruksi belum diinformasikan oleh HRD.';
-            document.getElementById('assignmentDetailSharingTarget').textContent = item.sharingTarget || 'Target pengimbasan belum diinformasikan oleh HRD.';
 
             const classLink = document.getElementById('assignmentDetailClassLink');
             const classLinkUnavailable = document.getElementById('assignmentDetailClassLinkUnavailable');
@@ -1992,6 +1975,15 @@
             if (!vals.name || !vals.category || !vals.organizer || !vals.method || !vals.startDate || !vals.startTime || !vals.endDate || !vals.endTime || vals.costRaw === '' || !vals.reason || !vals.benefit || !vals.reimbalancePlan) {
                 alertMsg.textContent = 'Mohon lengkapi semua field bertanda bintang (*) sebelum mengirim pengajuan pelatihan.';
                 alertEl.classList.remove('d-none');
+                return;
+            }
+
+            if (!isValid24HourTime(vals.startTime) || !isValid24HourTime(vals.endTime)) {
+                alertMsg.textContent = 'Masukkan jam dengan format 24 jam HH:MM, contoh 14:30.';
+                alertEl.classList.remove('d-none');
+                document.getElementById(
+                    !isValid24HourTime(vals.startTime) ? 'inputJamMulai' : 'inputJamSelesai'
+                ).focus();
                 return;
             }
 

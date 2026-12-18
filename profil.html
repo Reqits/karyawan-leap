@@ -2407,10 +2407,6 @@
         let resignationModalInstance = null;
 
         function handleResignMenuClick() {
-            if (resignationState) {
-                window.location.href = "resign.html";
-                return;
-            }
             openResignWarningModal();
         }
 
@@ -2544,6 +2540,11 @@
                 }
             };
             const saved = saveResignationState(newState);
+            if (!saved) {
+                resignationState = null;
+                showToast("Pengajuan resign gagal disimpan. Silakan coba lagi.", "info");
+                return;
+            }
 
             notificationsData.unshift({
                 id: Date.now(),
@@ -2553,14 +2554,7 @@
                 actionable: false
             });
 
-            resignationModalInstance.hide();
-            renderAllSections();
-            showToast(
-                saved
-                    ? "Pengajuan resign berhasil dikirim! Pantau progres di halaman Resign."
-                    : "Pengajuan resign aktif, tetapi gagal disinkronkan ke halaman Resign.",
-                saved ? "success" : "info"
-            );
+            window.location.href = "resign.html";
         }
 
         function renderResignationStatus() {
@@ -2627,6 +2621,13 @@
         document.addEventListener("DOMContentLoaded", () => {
             loadResignationState();
             renderAllSections();
+
+            const profileUrl = new URL(window.location.href);
+            if (profileUrl.searchParams.get("openResignForm") === "1") {
+                profileUrl.searchParams.delete("openResignForm");
+                window.history.replaceState({}, "", profileUrl.toString());
+                handleResignMenuClick();
+            }
         });
 
         window.addEventListener("storage", event => {

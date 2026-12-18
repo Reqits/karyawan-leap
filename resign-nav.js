@@ -2,6 +2,7 @@
     'use strict';
 
     const RESIGN_STORAGE_KEY = 'leap_hris_resignation_state';
+    const RESIGN_FORM_URL = 'profil.html?openResignForm=1';
 
     function hasActiveResignation() {
         try {
@@ -40,7 +41,7 @@
         resignItem.className = 'py-1 border-bottom';
 
         resignItem.innerHTML = `
-            <a class="dropdown-item text-danger d-flex align-items-center gap-2" href="resign.html">
+            <a class="dropdown-item text-danger d-flex align-items-center gap-2" href="${RESIGN_FORM_URL}">
                 <i class="bi bi-box-arrow-left fs-6"></i>
                 <span>Pengajuan Resign</span>
                 <span class="badge rounded-pill badge-soft-danger ms-auto d-none" data-resign-badge style="font-size: 0.65rem;">Aktif</span>
@@ -54,8 +55,15 @@
         }
     }
 
+    function updateAccountResignLinks() {
+        document.querySelectorAll('[data-account-resign-menu] a, #resignAccountMenu a').forEach(link => {
+            link.href = RESIGN_FORM_URL;
+        });
+    }
+
     function initializeResignMenus() {
         ensureAccountResignMenu();
+        updateAccountResignLinks();
         updateResignNavigation();
     }
 

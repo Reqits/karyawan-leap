@@ -453,13 +453,6 @@
                         </div>
                     </div>
 
-                    <div class="input-group input-group-sm mb-3">
-                        <span class="input-group-text bg-light border-end-0 text-muted rounded-start-3">
-                            <i class="bi bi-search"></i>
-                        </span>
-                        <input type="text" id="filterSearch" class="form-control bg-light border-start-0 rounded-end-3 shadow-none" placeholder="Cari tanggal atau status kehadiran..." oninput="renderHistoryTable()">
-                    </div>
-
                     <div class="table-responsive border rounded-3">
                         <table class="table table-leap align-middle mb-0">
                             <thead>
@@ -925,7 +918,6 @@
             try {
                 const monthVal = document.getElementById('filterMonth').value;
                 const statusVal = document.getElementById('filterStatus').value;
-                const query = document.getElementById('filterSearch').value.toLowerCase().trim();
                 const tbody = document.getElementById('historyTableBody');
                 const emptyState = document.getElementById('tableEmptyState');
 
@@ -933,10 +925,7 @@
                     const matchMonth = row.month === monthVal;
                     const rowStatus = getAttendanceStatus(row);
                     const matchStatus = statusVal === 'ALL' || rowStatus === statusVal;
-                    const matchQuery = !query ||
-                        row.dateStr.toLowerCase().includes(query) ||
-                        rowStatus.toLowerCase().includes(query);
-                    return matchMonth && matchStatus && matchQuery;
+                    return matchMonth && matchStatus;
                 });
 
                 if (filtered.length === 0) {
